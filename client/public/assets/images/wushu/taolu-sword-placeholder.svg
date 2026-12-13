@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Taolu Discipline Illustration Placeholder">
+  <defs>
+    <linearGradient id="taolubg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142447" />
+      <stop offset="100%" stop-color="#071329" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#taolubg)" />
+  <circle cx="400" cy="210" r="118" fill="none" stroke="#b8862d" stroke-width="2" stroke-dasharray="8 6" />
+  <text x="400" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#f5d294">PLACEHOLDER · TAOLU PHOTO PENDING</text>
+  <text x="400" y="220" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="48" font-weight="700" fill="#fffdf7">TAOLU ROUTINES</text>
+  <text x="400" y="264" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" fill="#efe4d2">Barehand · Straight Sword · Broadsword · Staff · Spear</text>
+</svg>

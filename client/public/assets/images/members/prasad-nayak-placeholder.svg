@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Association Member Portrait Placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1d42" />
+      <stop offset="100%" stop-color="#142447" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)" />
+  <circle cx="200" cy="175" r="76" fill="#1d3158" stroke="#f5d294" stroke-width="3" />
+  <text x="200" y="192" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="54" font-weight="700" fill="#f5d294">PN</text>
+  <text x="200" y="302" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#fffdf7">GENERAL SECRETARY</text>
+  <text x="200" y="330" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#efe4d2">PLACEHOLDER · PHOTO PENDING</text>
+</svg>

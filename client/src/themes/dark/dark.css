@@ -1,0 +1,11 @@
+html.dark {
+  --cdwa-bg-primary: #0b1d42;
+  --cdwa-bg-secondary: #142447;
+  --cdwa-surface: #1d3158;
+  --cdwa-text-primary: #f7f2e8;
+  --cdwa-text-secondary: #d5c8b4;
+  --cdwa-accent-label: #f5d294;
+  --cdwa-border-default: #3b4b6c;
+  --cdwa-button-primary: #c21f2b;
+  --cdwa-button-hover: #7b1e28;
+}

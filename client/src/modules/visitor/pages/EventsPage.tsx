@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { EmptyState } from '../../../shared/components/EmptyState';
+import { PageIntro } from '../../../shared/components/PageIntro';
+import { VisitorContentState } from '../components/VisitorContentState';
+import { EventsCalendar } from '../components/EventsCalendar';
+import { useVisitorContent } from '../hooks/useVisitorContent';
+
+export default function EventsPage() {
+  const state = useVisitorContent();
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  });
+  const [timeFilter, setTimeFilter] = useState('all');
+  const [category, setCategory] = useState('all');
+  return (
+    <main>
+      <PageIntro
+        eyebrow="What’s on"
+        title="Events & calendar"
+        description="Browse confirmed association events. Calendar entries are derived from published event dates."
+        dark
+      />
+      <div className="relative h-48 overflow-hidden bg-navy">
+        <img
+          src="/assets/images/wushu/taolu-aerial-flying-kick.png"
+          alt=""
+          className="h-full w-full object-cover opacity-50"
+        />
+        <p className="absolute bottom-4 right-6 max-w-sm text-right text-label-sm text-white">
+          Illustrative Stitch design artwork — not a historical event photograph.
+        </p>
+      </div>
+      <section className="mx-auto grid max-w-6xl gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <EventsCalendar events={state.data?.events ?? []} onSelect={setSelectedDate} />
+        </div>
+        <div>
+          <div className="mb-4 flex flex-wrap gap-3">
+            <label className="font-label text-label-md">
+              Show
+              <select
+                aria-label="Filter events by time"
+                value={timeFilter}
+                onChange={(event) => setTimeFilter(event.target.value)}
+                className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+              >
+                <option value="all">All</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+              </select>
+            </label>
+            <label className="font-label text-label-md">
+              Category
+              <select
+                aria-label="Filter events by category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+                className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+              >
+                <option value="all">All</option>
+                <option value="Championship">Championship</option>
+                <option value="Seminar">Seminar</option>
+              </select>
+            </label>
+          </div>
+          <VisitorContentState state={state}>
+            {(content) => {
+              const today = new Date().toISOString().slice(0, 10);
+              const selected = content.events.filter((event) => {
+                const matchesTime =
+                  timeFilter === 'all' ||
+                  (timeFilter === 'upcoming' && event.date >= today) ||
+                  (timeFilter === 'past' && event.date < today);
+                return (
+                  event.date === selectedDate &&
+                  (category === 'all' || event.category === category) &&
+                  matchesTime
+                );
+              });
+              return selected.length ? (
+                <ul className="space-y-4">
+                  {selected.map((event) => (
+                    <li
+                      key={event.slug}
+                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
+                    >
+                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                        {event.category} · {event.date}
+                      </p>
+                      <Link
+                        to={`/events/${event.slug}`}
+                        className="mt-2 block font-title text-title-lg underline"
+                      >
+                        {event.title}
+                      </Link>
+                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                        {event.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <EmptyState
+                  title="No events on this date"
+                  message={`No verified events are published for ${selectedDate}.`}
+                />
+              );
+            }}
+          </VisitorContentState>
+        </div>
+      </section>
+    </main>
+  );
+}
