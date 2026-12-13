@@ -1,0 +1,104 @@
+# AGENTS.md — Engineering & Architecture Rules
+
+**MANDATORY:** Read this file at the beginning of every development session before planning or modifying code.
+
+---
+
+## 1. Project Overview
+
+- **Project:** Official Website of the **Cuttack District Wushu Association (CDWA)**, Odisha, India.
+- **Nature:** Informational, promotional, and CMS-managed website.
+- **Out of Scope (Never Add):** Student management, attendance tracking, fee collection, online athlete registration/payments, tournament bracket/scoring software, or dojo operations software.
+- **User Roles (Strictly Two):**
+  1. `visitor` — Unauthenticated public user browsing content and submitting contact enquiries / FAQ questions.
+  2. `association_admin` — Authenticated administrator managing website content within approved permissions.
+  - **Rule:** Never introduce `super_admin`, `platform_admin`, `dojo_instructor`, or any additional user roles.
+
+---
+
+## 2. Technology Stack
+
+- **Frontend (`client/`):** React 19, TypeScript (strict), React Router, Tailwind CSS v3 + CSS theme variables, Vite, Vitest + React Testing Library.
+- **Backend (`server/`):** Node.js, TypeScript (strict), Express 5, Mongoose 9 (MongoDB), Zod validation, Helmet, Compression, CORS, Vitest + Supertest.
+- **Quality & CI:** ESLint, Prettier, `tsc --noEmit`, `scripts/check-file-size.mjs`, GitHub Actions (`npm run ci`).
+
+---
+
+## 3. Folder Architecture & Boundaries
+
+- **Frontend (`client/src/`):**
+  - `app/` — `layouts/`, `providers/`, `router/`. Keep layouts separate from page content.
+  - `modules/visitor/` — Public visitor `pages/`, `components/`, `sections/`, `hooks/`, `services/`, `types/`.
+  - `modules/association-admin/` — Admin `pages/`, `components/`, `sections/`, `hooks/`, `services/`, `types/` (M3–M4).
+  - `shared/` — Cross-module `components/`, `hooks/`, `utils/`, `constants/`, `permissions/`, `types/`. Never duplicate components across modules.
+  - `themes/` — `tokens/`, `light/`, `dark/`, `index.ts`. All theme configuration and CSS variables live here.
+- **Backend (`server/src/`):**
+  - `modules/` — Feature modules (`health`, `authentication`, `association`, `dojos`, `achievements`, `news`, `events`, `gallery`, `contact`, `faqs`).
+  - `database/` — `connection/`, `models/`, `repositories/`. **All Mongoose queries must stay inside `repositories/`.**
+  - `shared/` — `permissions/`, `middleware/`, `errors/`, `utils/`.
+  - `config/` — Environment validation (`env.ts`) and adapters.
+  - `app.ts` & `index.ts` — Express app factory separated from TCP server startup.
+
+---
+
+## 4. Strict File Size Limit (400 Lines)
+
+- **NO source code file may exceed 400 lines** (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.css`).
+- Target **150–250 lines** per file; refactor/split before approaching 350 lines.
+- Never bypass the limit by minifying, removing formatting, or stuffing unrelated helpers into other files.
+- Verified automatically by `npm run check:filesize` inside `npm run ci`.
+
+---
+
+## 5. Component & Coding Standards
+
+- Break pages into small, single-responsibility sections and reusable components; avoid monolithic page files and prop drilling.
+- Keep business logic and API adapters out of presentational components.
+- Zero hardcoded colour values scattered in components; use design tokens / Tailwind semantic theme classes (`DESIGN.md` and `src/themes/`).
+- Avoid unnecessary dependencies, dead code, unused imports, or duplicated logic.
+- Comment **why**, not **what**.
+- Never commit `.env` files or real credentials; keep `.env.example` updated.
+
+---
+
+## 6. Security & Permissions Rules
+
+- **Always check permissions, NEVER role names:**
+  - Forbidden: `if (user.role === 'admin')`
+  - Required: `hasPermission(user, PERMISSIONS.NEWS_ARTICLES_CREATE)` / `requirePermission(...)`
+- Use the exact 66 permission identifiers from `shared/permissions/` (derived from the Platform Admin Permission Inventory).
+- Enforce authorization on the backend for every protected route; frontend guards are UX-only.
+- Validate all inputs with Zod on the backend before persistence.
+- **Privacy rule (Dojos):** Never display instructor/coach names on public Dojo cards, modals, or detail views.
+
+---
+
+## 7. Design System & Stitch Asset Integrity
+
+- Follow `DESIGN.md` (extracted from Google Stitch) for colours, Light/Dark modes, `Oswald` + `Inter` typography, spacing, borders, and layouts.
+- Store all static images in `client/public/assets/images/<category>/` separated from React source code; never embed large images in source files.
+- **Never fabricate:** association history, athlete names, medal counts, achievements, dojo addresses, phone numbers/emails, championship records, or official names. Use clearly labelled placeholders where verified facts are unavailable.
+- **Image authenticity:** Never present illustrative/AI-generated Stitch visuals as genuine historical CDWA photographs, and never silently substitute missing assets (`docs/assets/asset-inventory.md`).
+
+---
+
+## 8. Performance Standards
+
+- Support lazy-loaded routes (`React.lazy`) and lazy-loaded images (`loading="lazy"`).
+- Enable backend HTTP `compression` and `helmet`.
+- Paginate collection endpoints, project required fields only, avoid queries inside loops, and index searched/sorted MongoDB fields (M2+).
+
+---
+
+## 9. Git Workflow, Testing & Milestone Verification
+
+- **Branches:** Never commit or push directly to `main`. Work on milestone/feature branches (e.g., `milestone-0/project-foundation`, `milestone-1/public-website`) and merge via review/PR.
+- **Single CI Gate:** `npm run ci` must pass before any review or merge:
+  1. `npm run lint`
+  2. `npm run format:check`
+  3. `npm run typecheck`
+  4. `npm run test`
+  5. `npm run check:filesize`
+  6. `npm run build`
+- **Milestone Cycle:** Build -> Run `npm run ci` -> Fresh-agent review (Must Fix / Should Fix / Notes) -> Test as every relevant role across Desktop & Mobile viewports -> Fix & repeat -> Merge & Demo before starting the next milestone.
+- Whenever the same correction is required twice, add a permanent rule to this file.

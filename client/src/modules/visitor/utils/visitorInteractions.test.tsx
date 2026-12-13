@@ -1,0 +1,124 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { visitorContent } from '../data/visitorData';
+import { EventsCalendar } from '../components/EventsCalendar';
+import { filterDojos } from './filterDojos';
+import { calculateMedalStats } from './medalStats';
+import { validateEnquiry, validateQuestion } from './validateForms';
+import type { Achievement } from '../types/content';
+
+describe('Visitor search, record calculations, calendar, and form validation', () => {
+  it('filters dojo listings by search text and location', () => {
+    const results = filterDojos(visitorContent.dojos, 'pumas', 'Cuttack');
+    expect(results.map((dojo) => dojo.slug)).toEqual(['pumas-cuttack']);
+    expect(filterDojos(visitorContent.dojos, 'no match', 'all')).toEqual([]);
+  });
+
+  it('updates the directory from visitor search and location controls', async () => {
+    const user = userEvent.setup();
+    const { default: DojosPage } = await import('../pages/DojosPage');
+    render(
+      <MemoryRouter>
+        <DojosPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Pumas Cuttack' })).toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: 'Search dojos' }), 'not listed');
+    expect(await screen.findByText('No matching dojos')).toBeInTheDocument();
+    expect(screen.queryByText(/coach|instructor/i)).not.toBeInTheDocument();
+  });
+
+  it('calculates medal totals from verified records instead of hard-coded figures', () => {
+    const record = (slug: string, medal: Achievement['medal']): Achievement => ({
+      slug,
+      title: slug,
+      year: '2025',
+      image: '',
+      description: '',
+      discipline: 'Unspecified',
+      medal,
+    });
+    const records = [
+      record('gold-result', 'gold'),
+      record('silver-result', 'silver'),
+      record('bronze-result', 'bronze'),
+      record('unconfirmed-result', null),
+    ];
+    expect(calculateMedalStats(records)).toEqual({ gold: 1, silver: 1, bronze: 1, total: 3 });
+    expect(calculateMedalStats(visitorContent.achievements).total).toBe(0);
+  });
+
+  it('selects a calendar date and reports it to the event list', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(<EventsCalendar events={[]} onSelect={onSelect} />);
+    const now = new Date();
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+    await user.click(screen.getByRole('button', { name: 'Select day 1' }));
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(onSelect).toHaveBeenLastCalledWith(expect.stringMatching(/^\d{4}-\d{2}-01$/));
+    await user.click(screen.getByRole('button', { name: 'Next month' }));
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+      new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(nextMonth),
+    );
+  });
+
+  it('validates required fields and accepts valid enquiry and FAQ values', () => {
+    expect(validateEnquiry({ name: ' ', email: 'bad', message: 'short' })).toEqual({
+      name: 'Enter your name.',
+      email: 'Enter a valid email address.',
+      message: 'Please provide at least 10 characters.',
+    });
+    expect(
+      validateEnquiry({
+        name: 'Visitor',
+        email: 'visitor@example.com',
+        message: 'I would like to know more.',
+      }),
+    ).toEqual({});
+    expect(
+      validateQuestion({ name: 'A', email: 'visitor@example.com', question: 'Short' }),
+    ).toEqual({
+      name: 'Enter your name.',
+      question: 'Please provide at least 10 characters.',
+    });
+  });
+
+  it('marks empty enquiry fields as invalid in the rendered form', async () => {
+    const user = userEvent.setup();
+    const { default: ContactPage } = await import('../pages/ContactPage');
+    render(
+      <MemoryRouter>
+        <ContactPage />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Submit enquiry' }));
+    expect(screen.getByText('Enter your name.')).toBeInTheDocument();
+    expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
+    expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
+  });
+
+  it('marks empty visitor questions as invalid in the rendered form', async () => {
+    const user = userEvent.setup();
+    const { default: FaqsPage } = await import('../pages/FaqsPage');
+    render(<FaqsPage />);
+    await user.click(screen.getByRole('button', { name: 'Send for review' }));
+    expect(screen.getByText('Enter your name.')).toBeInTheDocument();
+    expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
+    expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
+  });
+
+  it('filters FAQ content by topic', async () => {
+    const user = userEvent.setup();
+    const { default: FaqsPage } = await import('../pages/FaqsPage');
+    render(<FaqsPage />);
+    await user.click(await screen.findByRole('button', { name: 'About Wushu' }));
+    expect(await screen.findByText('What is Wushu?')).toBeInTheDocument();
+    expect(
+      screen.queryByText('What is the difference between Taolu and Sanda?'),
+    ).not.toBeInTheDocument();
+  });
+});

@@ -1,0 +1,11 @@
+:root {
+  --cdwa-bg-primary: #f7f2e8;
+  --cdwa-bg-secondary: #efe4d2;
+  --cdwa-surface: #fffdf7;
+  --cdwa-text-primary: #0b1d42;
+  --cdwa-text-secondary: #55505a;
+  --cdwa-accent-label: #6e4a22;
+  --cdwa-border-default: #e7dcc8;
+  --cdwa-button-primary: #a8131e;
+  --cdwa-button-hover: #7b1e28;
+}

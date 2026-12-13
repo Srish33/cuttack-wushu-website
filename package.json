@@ -1,0 +1,21 @@
+{
+  "name": "cuttack-wushu-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website for the Cuttack District Wushu Association (MERN + TypeScript)",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "format": "prettier --write \"client/src/**/*.{ts,tsx,css}\" \"client/*.{ts,js}\" \"server/src/**/*.ts\" \"server/*.{ts,js}\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"client/src/**/*.{ts,tsx,css}\" \"client/*.{ts,js}\" \"server/src/**/*.ts\" \"server/*.{ts,js}\" \"scripts/**/*.mjs\"",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "test": "npm --prefix server run test && npm --prefix client run test",
+    "check:filesize": "node scripts/check-file-size.mjs",
+    "ci": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run check:filesize && npm run build"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
