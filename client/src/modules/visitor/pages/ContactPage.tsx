@@ -6,7 +6,7 @@ import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getContactContent, submitEnquiry } from '../services/siteContentService';
-import { validateEnquiry, type FormErrors } from '../utils/validateForms';
+import { FORM_FIELD_LIMITS, validateEnquiry, type FormErrors } from '../utils/validateForms';
 
 export default function ContactPage() {
   const state = useAsyncData(getContactContent);
@@ -96,6 +96,7 @@ export default function ContactPage() {
               <Input
                 required
                 minLength={2}
+                maxLength={FORM_FIELD_LIMITS.name}
                 autoComplete="name"
                 value={values.name}
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
@@ -105,6 +106,7 @@ export default function ContactPage() {
               <Input
                 required
                 type="email"
+                maxLength={FORM_FIELD_LIMITS.email}
                 autoComplete="email"
                 value={values.email}
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
@@ -134,6 +136,7 @@ export default function ContactPage() {
               <Textarea
                 required
                 minLength={10}
+                maxLength={FORM_FIELD_LIMITS.message}
                 rows={5}
                 value={values.message}
                 onChange={(event) => setValues({ ...values, message: event.target.value })}

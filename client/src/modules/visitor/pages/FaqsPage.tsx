@@ -5,7 +5,7 @@ import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listFaqs, submitVisitorQuestion } from '../services/faqsService';
-import { validateQuestion, type FormErrors } from '../utils/validateForms';
+import { FORM_FIELD_LIMITS, validateQuestion, type FormErrors } from '../utils/validateForms';
 
 export default function FaqsPage() {
   const state = useAsyncData(listFaqs);
@@ -59,6 +59,7 @@ export default function FaqsPage() {
               <Input
                 required
                 minLength={2}
+                maxLength={FORM_FIELD_LIMITS.name}
                 value={values.name}
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
                 className="mt-2"
@@ -70,6 +71,7 @@ export default function FaqsPage() {
               <Input
                 required
                 type="email"
+                maxLength={FORM_FIELD_LIMITS.email}
                 value={values.email}
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
                 className="mt-2"
@@ -81,6 +83,7 @@ export default function FaqsPage() {
               <Textarea
                 required
                 minLength={10}
+                maxLength={FORM_FIELD_LIMITS.question}
                 rows={4}
                 value={values.question}
                 onChange={(event) => setValues({ ...values, question: event.target.value })}

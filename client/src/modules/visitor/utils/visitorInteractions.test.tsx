@@ -7,7 +7,7 @@ import { listDojos } from '../services/dojosService';
 import { EventsCalendar } from '../components/EventsCalendar';
 import { filterDojos } from './filterDojos';
 import { calculateMedalStats } from './medalStats';
-import { validateEnquiry, validateQuestion } from './validateForms';
+import { FORM_FIELD_LIMITS, validateEnquiry, validateQuestion } from './validateForms';
 import type { Achievement } from '../types/content';
 
 describe('Visitor search, record calculations, calendar, and form validation', () => {
@@ -86,6 +86,57 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     ).toEqual({
       name: 'Enter your name.',
       question: 'Please provide at least 10 characters.',
+    });
+  });
+
+  it('accepts inputs at the maximum field lengths and rejects inputs over the limits', () => {
+    expect(FORM_FIELD_LIMITS).toEqual({
+      name: 100,
+      email: 254,
+      phone: 20,
+      message: 2000,
+      question: 2000,
+    });
+
+    const atLimitEmail = `${'a'.repeat(242)}@example.com`;
+    expect(atLimitEmail).toHaveLength(FORM_FIELD_LIMITS.email);
+    expect(
+      validateEnquiry({
+        name: 'a'.repeat(FORM_FIELD_LIMITS.name),
+        email: atLimitEmail,
+        message: 'a'.repeat(FORM_FIELD_LIMITS.message),
+      }),
+    ).toEqual({});
+    expect(
+      validateQuestion({
+        name: 'a'.repeat(FORM_FIELD_LIMITS.name),
+        email: atLimitEmail,
+        question: 'a'.repeat(FORM_FIELD_LIMITS.question),
+      }),
+    ).toEqual({});
+
+    const overLimitEmail = `${'a'.repeat(243)}@example.com`;
+    expect(
+      validateEnquiry({
+        name: 'a'.repeat(FORM_FIELD_LIMITS.name + 1),
+        email: overLimitEmail,
+        message: 'a'.repeat(FORM_FIELD_LIMITS.message + 1),
+      }),
+    ).toEqual({
+      name: 'Please keep your name to 100 characters or fewer.',
+      email: 'Please keep your email to 254 characters or fewer.',
+      message: 'Please keep your message to 2000 characters or fewer.',
+    });
+    expect(
+      validateQuestion({
+        name: 'a'.repeat(FORM_FIELD_LIMITS.name + 1),
+        email: overLimitEmail,
+        question: 'a'.repeat(FORM_FIELD_LIMITS.question + 1),
+      }),
+    ).toEqual({
+      name: 'Please keep your name to 100 characters or fewer.',
+      email: 'Please keep your email to 254 characters or fewer.',
+      question: 'Please keep your question to 2000 characters or fewer.',
     });
   });
 

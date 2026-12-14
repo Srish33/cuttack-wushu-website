@@ -18,8 +18,9 @@ Implement and verify `Public Submission REST APIs` strictly within the approved 
 ## Implementation Instructions
 1. Review `AGENTS.md`, `DESIGN.md`, and `docs/requirements/requirements-and-ambiguities.md` for applicable constraints.
 2. Implement changes cleanly in small, single-responsibility modules (strictly `<= 400` lines per source file).
-3. Enforce permission-based checks (never hardcoded role names) and keep Instructor/Coach names hidden on public Dojo views.
-4. Run `npm run ci` after completion.
+3. Enforce these exact maximum field lengths in the backend Zod schemas, mirroring the frontend `FORM_FIELD_LIMITS` (`client/src/modules/visitor/utils/validateForms.ts`): name ≤ 100, email ≤ 254 (valid email format), phone ≤ 20, message ≤ 2000, question ≤ 2000 characters. The current frontend forms collect name/email/message (enquiry) and name/email/question (FAQ) only; keep the phone limit reserved in the enquiry schema for parity if a phone field is submitted.
+4. Enforce permission-based checks (never hardcoded role names) and keep Instructor/Coach names hidden on public Dojo views.
+5. Run `npm run ci` after completion.
 
 ## Dependencies
 - M2-T07
