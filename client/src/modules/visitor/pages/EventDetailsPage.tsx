@@ -1,12 +1,14 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getEventBySlug } from '../services/eventsService';
 
 export default function EventDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getEventBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -17,8 +19,7 @@ export default function EventDetailsPage() {
       />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const event = content.events.find((item) => item.slug === slug);
+          {(event) => {
             if (!event)
               return (
                 <EmptyState

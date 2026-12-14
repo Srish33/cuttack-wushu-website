@@ -4,12 +4,13 @@ import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listDojos } from '../services/dojosService';
 import { filterDojos } from '../utils/filterDojos';
 import type { Dojo } from '../types/content';
 
 export default function DojosPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listDojos);
   const [query, setQuery] = useState('');
   const [location, setLocation] = useState('all');
   const [selected, setSelected] = useState<Dojo | null>(null);
@@ -50,8 +51,8 @@ export default function DojosPage() {
         </div>
         <div className="mt-8">
           <VisitorContentState state={state}>
-            {(content) => {
-              const results = filterDojos(content.dojos, query, location);
+            {(dojos) => {
+              const results = filterDojos(dojos, query, location);
               return results.length ? (
                 <div className="grid gap-6 md:grid-cols-2">
                   {results.map((dojo) => (

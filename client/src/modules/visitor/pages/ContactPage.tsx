@@ -2,12 +2,12 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
-import { submitEnquiry } from '../services/visitorService';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getContactContent, submitEnquiry } from '../services/siteContentService';
 import { validateEnquiry, type FormErrors } from '../utils/validateForms';
 
 export default function ContactPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(getContactContent);
   const [topic, setTopic] = useState('general');
   const [errors, setErrors] = useState<FormErrors>({});
   const [message, setMessage] = useState('');
@@ -24,7 +24,7 @@ export default function ContactPage() {
       setMessage(
         error instanceof Error
           ? error.message
-          : (state.data?.contact.form.fallbackErrorMessage ?? 'Unable to submit your enquiry.'),
+          : (state.data?.form.fallbackErrorMessage ?? 'Unable to submit your enquiry.'),
       );
     }
   }
@@ -35,7 +35,7 @@ export default function ContactPage() {
         <VisitorContentState state={state}>{() => null}</VisitorContentState>
       </main>
     );
-  const contact = state.data.contact;
+  const contact = state.data;
   return (
     <main>
       <PageIntro

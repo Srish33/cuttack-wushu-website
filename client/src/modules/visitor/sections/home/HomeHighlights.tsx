@@ -1,11 +1,21 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../../shared/components/EmptyState';
 import { TestimonialsCarousel } from '../../components/TestimonialsCarousel';
-import type { VisitorContent } from '../../types/content';
+import { VisitorContentState } from '../../components/VisitorContentState';
+import { useAsyncData } from '../../hooks/useAsyncData';
+import { listAchievements } from '../../services/achievementsService';
+import { listEvents } from '../../services/eventsService';
+import { listAlbums } from '../../services/galleryService';
+import { listNews } from '../../services/newsService';
+import type { HomeHighlightsContent } from '../../types/content';
 
-export function HomeHighlights({ content }: { content: VisitorContent }) {
+export function HomeHighlights({ highlights }: { highlights: HomeHighlightsContent }) {
   const { featuredAchievements, latestNews, upcomingEvents, testimonials, photoJournal, partners } =
-    content.home.highlights;
+    highlights;
+  const achievementsState = useAsyncData(listAchievements);
+  const newsState = useAsyncData(listNews);
+  const eventsState = useAsyncData(listEvents);
+  const albumsState = useAsyncData(listAlbums);
   return (
     <>
       <section className="mx-auto max-w-6xl px-6 py-section-y">
@@ -25,42 +35,46 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
             {featuredAchievements.viewAllLabel}
           </Link>
         </div>
-        {content.achievements.length ? (
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {content.achievements.slice(0, 3).map((item) => (
-              <Link
-                to={`/achievements/${item.slug}`}
-                key={item.slug}
-                className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
-              >
-                <img
-                  src={item.image}
-                  width={item.imageWidth}
-                  height={item.imageHeight}
-                  alt=""
-                  loading="lazy"
-                  className="h-48 w-full object-cover"
+        <VisitorContentState state={achievementsState}>
+          {(achievements) =>
+            achievements.length ? (
+              <div className="mt-6 grid gap-5 md:grid-cols-3">
+                {achievements.slice(0, 3).map((item) => (
+                  <Link
+                    to={`/achievements/${item.slug}`}
+                    key={item.slug}
+                    className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                  >
+                    <img
+                      src={item.image}
+                      width={item.imageWidth}
+                      height={item.imageHeight}
+                      alt=""
+                      loading="lazy"
+                      className="h-48 w-full object-cover"
+                    />
+                    <div className="p-4">
+                      <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
+                        {item.year}
+                      </p>
+                      <h3 className="mt-2 font-title text-title-md">{item.title}</h3>
+                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                        {featuredAchievements.pendingText}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6">
+                <EmptyState
+                  title={featuredAchievements.emptyTitle}
+                  message={featuredAchievements.emptyMessage}
                 />
-                <div className="p-4">
-                  <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
-                    {item.year}
-                  </p>
-                  <h3 className="mt-2 font-title text-title-md">{item.title}</h3>
-                  <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                    {featuredAchievements.pendingText}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-6">
-            <EmptyState
-              title={featuredAchievements.emptyTitle}
-              message={featuredAchievements.emptyMessage}
-            />
-          </div>
-        )}
+              </div>
+            )
+          }
+        </VisitorContentState>
       </section>
 
       <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
@@ -78,39 +92,43 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
               {latestNews.linkLabel}
             </Link>
           </div>
-          {content.news.length ? (
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              {content.news.map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/news/${item.slug}`}
-                  className="grid overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface sm:grid-cols-[40%_60%]"
-                >
-                  <img
-                    src={item.image}
-                    width={item.imageWidth}
-                    height={item.imageHeight}
-                    alt=""
-                    loading="lazy"
-                    className="h-48 w-full object-cover"
-                  />
-                  <div className="p-5">
-                    <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
-                      {item.dateLabel}
-                    </p>
-                    <h3 className="mt-2 font-title text-title-lg">{item.title}</h3>
-                    <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                      {item.summary}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-6">
-              <EmptyState title={latestNews.emptyTitle} message={latestNews.emptyMessage} />
-            </div>
-          )}
+          <VisitorContentState state={newsState}>
+            {(news) =>
+              news.length ? (
+                <div className="mt-6 grid gap-5 md:grid-cols-2">
+                  {news.map((item) => (
+                    <Link
+                      key={item.slug}
+                      to={`/news/${item.slug}`}
+                      className="grid overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface sm:grid-cols-[40%_60%]"
+                    >
+                      <img
+                        src={item.image}
+                        width={item.imageWidth}
+                        height={item.imageHeight}
+                        alt=""
+                        loading="lazy"
+                        className="h-48 w-full object-cover"
+                      />
+                      <div className="p-5">
+                        <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
+                          {item.dateLabel}
+                        </p>
+                        <h3 className="mt-2 font-title text-title-lg">{item.title}</h3>
+                        <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                          {item.summary}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-6">
+                  <EmptyState title={latestNews.emptyTitle} message={latestNews.emptyMessage} />
+                </div>
+              )
+            }
+          </VisitorContentState>
         </div>
       </section>
 
@@ -130,23 +148,27 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
               {upcomingEvents.linkLabel}
             </Link>
           </div>
-          {content.events.length ? (
-            <ul className="space-y-3">
-              {content.events.slice(0, 3).map((event) => (
-                <li key={event.slug} className="rounded border border-darkline p-4">
-                  <p className="font-label text-label-sm text-amber">{event.date}</p>
-                  <Link
-                    to={`/events/${event.slug}`}
-                    className="mt-2 block font-title text-title-lg"
-                  >
-                    {event.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="self-center text-body-md text-pale">{upcomingEvents.emptyMessage}</p>
-          )}
+          <VisitorContentState state={eventsState}>
+            {(events) =>
+              events.length ? (
+                <ul className="space-y-3">
+                  {events.slice(0, 3).map((event) => (
+                    <li key={event.slug} className="rounded border border-darkline p-4">
+                      <p className="font-label text-label-sm text-amber">{event.date}</p>
+                      <Link
+                        to={`/events/${event.slug}`}
+                        className="mt-2 block font-title text-title-lg"
+                      >
+                        {event.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="self-center text-body-md text-pale">{upcomingEvents.emptyMessage}</p>
+              )
+            }
+          </VisitorContentState>
         </div>
       </section>
 
@@ -167,27 +189,31 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
               {photoJournal.linkLabel}
             </Link>
           </div>
-          <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
-            {content.albums
-              .flatMap((album) => album.photos)
-              .slice(0, 5)
-              .map((photo) => (
-                <Link
-                  to="/gallery"
-                  key={photo.src}
-                  className="h-52 w-72 shrink-0 snap-start overflow-hidden rounded"
-                >
-                  <img
-                    src={photo.src}
-                    width={photo.width}
-                    height={photo.height}
-                    alt={photoJournal.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </Link>
-              ))}
-          </div>
+          <VisitorContentState state={albumsState}>
+            {(albums) => (
+              <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
+                {albums
+                  .flatMap((album) => album.photos)
+                  .slice(0, 5)
+                  .map((photo) => (
+                    <Link
+                      to="/gallery"
+                      key={photo.src}
+                      className="h-52 w-72 shrink-0 snap-start overflow-hidden rounded"
+                    >
+                      <img
+                        src={photo.src}
+                        width={photo.width}
+                        height={photo.height}
+                        alt={photoJournal.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </Link>
+                  ))}
+              </div>
+            )}
+          </VisitorContentState>
         </div>
       </section>
 

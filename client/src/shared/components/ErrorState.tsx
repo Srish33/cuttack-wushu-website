@@ -1,4 +1,4 @@
-export function ErrorState({ message }: { message: string }) {
+export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div
       role="alert"
@@ -8,6 +8,15 @@ export function ErrorState({ message }: { message: string }) {
       <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
         {message}
       </p>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 rounded bg-gradient-to-r from-red to-rust px-4 py-2 font-label text-label-md text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
+        >
+          Try again
+        </button>
+      )}
     </div>
   );
 }

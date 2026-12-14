@@ -4,14 +4,15 @@ import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listAchievements } from '../services/achievementsService';
 import { calculateMedalStats } from '../utils/medalStats';
 import type { Achievement } from '../types/content';
 
 const filters = ['All', 'Taolu', 'Sanda', 'Unspecified'] as const;
 
 export default function AchievementsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listAchievements);
   const [filter, setFilter] = useState<(typeof filters)[number]>('All');
   const [selected, setSelected] = useState<Achievement | null>(null);
   return (
@@ -24,9 +25,9 @@ export default function AchievementsPage() {
       />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const stats = calculateMedalStats(content.achievements);
-            const filtered = content.achievements.filter(
+          {(achievements) => {
+            const stats = calculateMedalStats(achievements);
+            const filtered = achievements.filter(
               (item) => filter === 'All' || item.discipline === filter,
             );
             return (

@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getAboutContent } from '../services/siteContentService';
 
 export default function AboutPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(getAboutContent);
   const [selectedMember, setSelectedMember] = useState<string | null>(null);
   const [showAffiliationDetails, setShowAffiliationDetails] = useState(false);
   if (!state.data)
@@ -15,7 +16,7 @@ export default function AboutPage() {
         <VisitorContentState state={state}>{() => null}</VisitorContentState>
       </main>
     );
-  const about = state.data.about;
+  const about = state.data;
   return (
     <main>
       <PageIntro

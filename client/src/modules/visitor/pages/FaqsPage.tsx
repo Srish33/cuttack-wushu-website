@@ -1,12 +1,12 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
-import { submitVisitorQuestion } from '../services/visitorService';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listFaqs, submitVisitorQuestion } from '../services/faqsService';
 import { validateQuestion, type FormErrors } from '../utils/validateForms';
 
 export default function FaqsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listFaqs);
   const [topic, setTopic] = useState('All topics');
   const [values, setValues] = useState({ name: '', email: '', question: '' });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -14,7 +14,7 @@ export default function FaqsPage() {
   const topics = useMemo(
     () =>
       state.data
-        ? ['All topics', ...new Set(state.data.faqs.map((item) => item.topic))]
+        ? ['All topics', ...new Set(state.data.map((item) => item.topic))]
         : ['All topics'],
     [state.data],
   );
@@ -125,10 +125,8 @@ export default function FaqsPage() {
             ))}
           </div>
           <VisitorContentState state={state}>
-            {(content) => {
-              const entries = content.faqs.filter(
-                (item) => topic === 'All topics' || item.topic === topic,
-              );
+            {(faqs) => {
+              const entries = faqs.filter((item) => topic === 'All topics' || item.topic === topic);
               return (
                 <div className="space-y-3">
                   {entries.map((item) => (

@@ -1,12 +1,14 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getAchievementBySlug } from '../services/achievementsService';
 
 export default function AchievementDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getAchievementBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -17,8 +19,7 @@ export default function AchievementDetailsPage() {
       />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const record = content.achievements.find((item) => item.slug === slug);
+          {(record) => {
             if (!record)
               return (
                 <EmptyState

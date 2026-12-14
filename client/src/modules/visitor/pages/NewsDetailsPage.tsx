@@ -1,13 +1,18 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { YouTubeEmbed } from '../../../shared/components/YouTubeEmbed';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listAlbums, listVideos } from '../services/galleryService';
+import { getNewsArticleBySlug } from '../services/newsService';
 
 export default function NewsDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getNewsArticleBySlug(slug), [slug]));
+  const albumsState = useAsyncData(listAlbums);
+  const videosState = useAsyncData(listVideos);
   return (
     <main>
       <PageIntro
@@ -18,8 +23,7 @@ export default function NewsDetailsPage() {
       />
       <article className="mx-auto max-w-4xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const article = content.news.find((item) => item.slug === slug);
+          {(article) => {
             if (!article)
               return (
                 <EmptyState
@@ -27,8 +31,8 @@ export default function NewsDetailsPage() {
                   message="This update may have been removed or has not been published."
                 />
               );
-            const album = content.albums[0];
-            const video = content.videos.find((item) => item.videoId !== null);
+            const album = albumsState.data?.[0];
+            const video = videosState.data?.find((item) => item.videoId !== null);
             return (
               <>
                 <img

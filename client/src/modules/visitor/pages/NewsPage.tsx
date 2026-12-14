@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listVideos } from '../services/galleryService';
+import { listNews } from '../services/newsService';
 
 export default function NewsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listNews);
+  const videosState = useAsyncData(listVideos);
   const [category, setCategory] = useState('all');
   const [year, setYear] = useState('all');
   const categories = useMemo(
-    () => (state.data ? [...new Set(state.data.news.map((item) => item.category))] : []),
+    () => (state.data ? [...new Set(state.data.map((item) => item.category))] : []),
     [state.data],
   );
   const years = useMemo(
@@ -18,7 +21,7 @@ export default function NewsPage() {
       state.data
         ? [
             ...new Set(
-              state.data.news
+              state.data
                 .map((item) => item.dateLabel.slice(-4))
                 .filter((item) => /^\d{4}$/.test(item)),
             ),
@@ -74,8 +77,8 @@ export default function NewsPage() {
           </label>
         </div>
         <VisitorContentState state={state}>
-          {(content) => {
-            const articles = content.news.filter(
+          {(news) => {
+            const articles = news.filter(
               (item) =>
                 (category === 'all' || item.category === category) &&
                 (year === 'all' || item.dateLabel.endsWith(year)),
@@ -121,11 +124,11 @@ export default function NewsPage() {
         </VisitorContentState>
         <section className="mt-14 border-t border-light-border-default pt-8 dark:border-dark-border-default">
           <h2 className="font-headline text-headline-lg uppercase">Highlight videos</h2>
-          <VisitorContentState state={state}>
-            {(content) =>
-              content.videos.length ? (
+          <VisitorContentState state={videosState}>
+            {(videos) =>
+              videos.length ? (
                 <div className="mt-4 flex flex-wrap gap-4">
-                  {content.videos.map((video) => (
+                  {videos.map((video) => (
                     <Link
                       key={video.slug}
                       to={`/gallery/videos/${video.slug}`}

@@ -1,14 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { visitorContent } from '../data/visitorData';
-import { useVisitorContent } from '../hooks/useVisitorContent';
-import type { AsyncState } from '../hooks/useVisitorContent';
-import type { CalendarEvent, VisitorContent } from '../types/content';
+import { getEventBySlug } from '../services/eventsService';
+import type { CalendarEvent } from '../types/content';
 import EventDetailsPage from './EventDetailsPage';
 
-vi.mock('../hooks/useVisitorContent', () => ({
-  useVisitorContent: vi.fn(),
+vi.mock('../services/eventsService', () => ({
+  getEventBySlug: vi.fn(),
 }));
 
 const event: CalendarEvent = {
@@ -27,11 +25,6 @@ const event: CalendarEvent = {
   ],
 };
 
-const content: VisitorContent = {
-  ...visitorContent,
-  events: [event],
-};
-
 function renderEventDetails() {
   return render(
     <MemoryRouter initialEntries={['/events/verified-event']}>
@@ -44,32 +37,21 @@ function renderEventDetails() {
 
 describe('EventDetailsPage', () => {
   beforeEach(() => {
-    vi.mocked(useVisitorContent).mockReturnValue({
-      data: content,
-      isLoading: false,
-      error: null,
-    } satisfies AsyncState<VisitorContent>);
+    vi.mocked(getEventBySlug).mockResolvedValue(event);
   });
 
-  it('links only to published sub-events', () => {
+  it('links only to published sub-events', async () => {
     renderEventDetails();
-    expect(screen.getByRole('link', { name: 'Sanda finals →' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Sanda finals →' })).toHaveAttribute(
       'href',
       '/events/verified-event/sub-events/sanda-finals',
     );
   });
 
-  it('omits sub-event navigation when none are published', () => {
-    vi.mocked(useVisitorContent).mockReturnValue({
-      data: {
-        ...content,
-        events: [{ ...event, subEvents: [] }],
-      },
-      isLoading: false,
-      error: null,
-    });
-
+  it('omits sub-event navigation when none are published', async () => {
+    vi.mocked(getEventBySlug).mockResolvedValue({ ...event, subEvents: [] });
     renderEventDetails();
+    expect(await screen.findByRole('heading', { name: 'Verified event' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /sanda finals/i })).not.toBeInTheDocument();
   });
 });

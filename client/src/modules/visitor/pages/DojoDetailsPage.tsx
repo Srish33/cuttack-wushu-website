@@ -1,12 +1,14 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getDojoBySlug } from '../services/dojosService';
 
 export default function DojoDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getDojoBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -17,8 +19,7 @@ export default function DojoDetailsPage() {
       />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const dojo = content.dojos.find((item) => item.slug === slug);
+          {(dojo) => {
             if (!dojo)
               return (
                 <EmptyState

@@ -4,11 +4,15 @@ import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listAlbums, listVideos } from '../services/galleryService';
+import { getGalleryContent } from '../services/siteContentService';
 import type { AlbumPhoto } from '../types/content';
 
 export default function GalleryPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(getGalleryContent);
+  const albumsState = useAsyncData(listAlbums);
+  const videosState = useAsyncData(listVideos);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<AlbumPhoto | null>(null);
   if (!state.data)
@@ -17,8 +21,8 @@ export default function GalleryPage() {
         <VisitorContentState state={state}>{() => null}</VisitorContentState>
       </main>
     );
-  const gallery = state.data.gallery;
-  const photos = state.data.albums[0]?.photos ?? [];
+  const gallery = state.data;
+  const photos = albumsState.data?.[0]?.photos ?? [];
   const activePhoto = photos[activeIndex] ?? photos[0];
   return (
     <main>
@@ -106,58 +110,69 @@ export default function GalleryPage() {
             <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
               {gallery.albumsHeading}
             </h2>
-            {state.data.albums.length ? (
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                {state.data.albums.map((album) => (
-                  <Link
-                    key={album.slug}
-                    to={`/gallery/albums/${album.slug}`}
-                    className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
-                  >
-                    <img
-                      src={album.image}
-                      width={album.imageWidth}
-                      height={album.imageHeight}
-                      alt=""
-                      loading="lazy"
-                      className="h-56 w-full object-cover"
+            <VisitorContentState state={albumsState}>
+              {(albums) =>
+                albums.length ? (
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    {albums.map((album) => (
+                      <Link
+                        key={album.slug}
+                        to={`/gallery/albums/${album.slug}`}
+                        className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                      >
+                        <img
+                          src={album.image}
+                          width={album.imageWidth}
+                          height={album.imageHeight}
+                          alt=""
+                          loading="lazy"
+                          className="h-56 w-full object-cover"
+                        />
+                        <div className="p-5">
+                          <h3 className="font-title text-title-lg">{album.title}</h3>
+                          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                            {album.description}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-5">
+                    <EmptyState
+                      title={gallery.albumsEmptyTitle}
+                      message={gallery.albumsEmptyMessage}
                     />
-                    <div className="p-5">
-                      <h3 className="font-title text-title-lg">{album.title}</h3>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {album.description}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="mt-5">
-                <EmptyState title={gallery.albumsEmptyTitle} message={gallery.albumsEmptyMessage} />
-              </div>
-            )}
+                  </div>
+                )
+              }
+            </VisitorContentState>
           </section>
           <section className="mt-14">
             <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
               {gallery.videosHeading}
             </h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {state.data.videos.map((video) => (
-                <Link
-                  key={video.slug}
-                  to={`/gallery/videos/${video.slug}`}
-                  className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
-                >
-                  <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
-                    {gallery.videoLabel}
-                  </p>
-                  <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
-                  <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                    {video.description}
-                  </p>
-                </Link>
-              ))}
-            </div>
+            <VisitorContentState state={videosState}>
+              {(videos) => (
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                  {videos.map((video) => (
+                    <Link
+                      key={video.slug}
+                      to={`/gallery/videos/${video.slug}`}
+                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
+                    >
+                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                        {gallery.videoLabel}
+                      </p>
+                      <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
+                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                        {video.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </VisitorContentState>
           </section>
         </div>
       </section>

@@ -4,10 +4,11 @@ import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { EventsCalendar } from '../components/EventsCalendar';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listEvents } from '../services/eventsService';
 
 export default function EventsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listEvents);
   const [selectedDate, setSelectedDate] = useState(() => {
     const date = new Date();
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -36,7 +37,7 @@ export default function EventsPage() {
       </div>
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <EventsCalendar events={state.data?.events ?? []} onSelect={setSelectedDate} />
+          <EventsCalendar events={state.data ?? []} onSelect={setSelectedDate} />
         </div>
         <div>
           <div className="mb-4 flex flex-wrap gap-3">
@@ -68,9 +69,9 @@ export default function EventsPage() {
             </label>
           </div>
           <VisitorContentState state={state}>
-            {(content) => {
+            {(events) => {
               const today = new Date().toISOString().slice(0, 10);
-              const selected = content.events.filter((event) => {
+              const selected = events.filter((event) => {
                 const matchesTime =
                   timeFilter === 'all' ||
                   (timeFilter === 'upcoming' && event.date >= today) ||
@@ -122,9 +123,9 @@ export default function EventsPage() {
             All published events
           </h2>
           <VisitorContentState state={state}>
-            {(content) => {
+            {(events) => {
               const today = new Date().toISOString().slice(0, 10);
-              const listed = content.events
+              const listed = events
                 .filter((event) => {
                   const matchesTime =
                     timeFilter === 'all' ||

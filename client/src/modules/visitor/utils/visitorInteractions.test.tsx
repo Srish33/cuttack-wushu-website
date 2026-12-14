@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { visitorContent } from '../data/visitorData';
+import { listAchievements } from '../services/achievementsService';
+import { listDojos } from '../services/dojosService';
 import { EventsCalendar } from '../components/EventsCalendar';
 import { filterDojos } from './filterDojos';
 import { calculateMedalStats } from './medalStats';
@@ -10,10 +11,11 @@ import { validateEnquiry, validateQuestion } from './validateForms';
 import type { Achievement } from '../types/content';
 
 describe('Visitor search, record calculations, calendar, and form validation', () => {
-  it('filters dojo listings by search text and location', () => {
-    const results = filterDojos(visitorContent.dojos, 'pumas', 'Cuttack');
+  it('filters dojo listings by search text and location', async () => {
+    const dojos = await listDojos();
+    const results = filterDojos(dojos, 'pumas', 'Cuttack');
     expect(results.map((dojo) => dojo.slug)).toEqual(['pumas-cuttack']);
-    expect(filterDojos(visitorContent.dojos, 'no match', 'all')).toEqual([]);
+    expect(filterDojos(dojos, 'no match', 'all')).toEqual([]);
   });
 
   it('updates the directory from visitor search and location controls', async () => {
@@ -30,7 +32,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(screen.queryByText(/coach|instructor/i)).not.toBeInTheDocument();
   });
 
-  it('calculates medal totals from verified records instead of hard-coded figures', () => {
+  it('calculates medal totals from verified records instead of hard-coded figures', async () => {
     const record = (slug: string, medal: Achievement['medal']): Achievement => ({
       slug,
       title: slug,
@@ -47,7 +49,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       record('unconfirmed-result', null),
     ];
     expect(calculateMedalStats(records)).toEqual({ gold: 1, silver: 1, bronze: 1, total: 3 });
-    expect(calculateMedalStats(visitorContent.achievements).total).toBe(0);
+    expect(calculateMedalStats(await listAchievements()).total).toBe(0);
   });
 
   it('selects a calendar date and reports it to the event list', async () => {

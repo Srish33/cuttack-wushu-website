@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getAlbumBySlug } from '../services/galleryService';
 import type { AlbumPhoto } from '../types/content';
 
 export default function AlbumDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getAlbumBySlug(slug), [slug]));
   const [photo, setPhoto] = useState<AlbumPhoto | null>(null);
   return (
     <main>
@@ -21,8 +22,7 @@ export default function AlbumDetailsPage() {
       />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const album = content.albums.find((item) => item.slug === slug);
+          {(album) => {
             if (!album)
               return (
                 <EmptyState title="Album not found" message="This photo album is unavailable." />

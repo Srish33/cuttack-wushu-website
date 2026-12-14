@@ -2,18 +2,21 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listDojos } from '../services/dojosService';
+import { getHomeContent } from '../services/siteContentService';
 import { HomeHighlights } from '../sections/home/HomeHighlights';
 
 export default function HomePage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(getHomeContent);
+  const dojosState = useAsyncData(listDojos);
   if (!state.data)
     return (
       <main>
         <VisitorContentState state={state}>{() => null}</VisitorContentState>
       </main>
     );
-  const home = state.data.home;
+  const home = state.data;
   return (
     <main>
       <section
@@ -158,37 +161,44 @@ export default function HomePage() {
           description={home.dojosIntro.description}
           level={2}
         />
-        {state.data.dojos.length ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {state.data.dojos.map((dojo) => (
-              <Link
-                to={`/dojos/${dojo.slug}`}
-                key={dojo.slug}
-                className="group overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
-              >
-                <img
-                  src={dojo.image}
-                  width={dojo.imageWidth}
-                  height={dojo.imageHeight}
-                  alt={`${dojo.name} training floor`}
-                  loading="lazy"
-                  className="h-56 w-full object-cover transition-transform group-hover:scale-[1.02]"
-                />
-                <div className="p-5">
-                  <h3 className="font-title text-title-lg">{dojo.name}</h3>
-                  <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                    {dojo.address}
-                  </p>
-                  <span className="mt-4 inline-block font-label text-label-md text-light-accent-label dark:text-dark-accent-label">
-                    {home.dojosIntro.cardLinkLabel}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <EmptyState title={home.dojosIntro.emptyTitle} message={home.dojosIntro.emptyMessage} />
-        )}
+        <VisitorContentState state={dojosState}>
+          {(dojos) =>
+            dojos.length ? (
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                {dojos.map((dojo) => (
+                  <Link
+                    to={`/dojos/${dojo.slug}`}
+                    key={dojo.slug}
+                    className="group overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                  >
+                    <img
+                      src={dojo.image}
+                      width={dojo.imageWidth}
+                      height={dojo.imageHeight}
+                      alt={`${dojo.name} training floor`}
+                      loading="lazy"
+                      className="h-56 w-full object-cover transition-transform group-hover:scale-[1.02]"
+                    />
+                    <div className="p-5">
+                      <h3 className="font-title text-title-lg">{dojo.name}</h3>
+                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                        {dojo.address}
+                      </p>
+                      <span className="mt-4 inline-block font-label text-label-md text-light-accent-label dark:text-dark-accent-label">
+                        {home.dojosIntro.cardLinkLabel}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title={home.dojosIntro.emptyTitle}
+                message={home.dojosIntro.emptyMessage}
+              />
+            )
+          }
+        </VisitorContentState>
       </section>
 
       <section className="bg-navy px-6 py-section-y text-white dark:bg-dark-background-secondary">
@@ -207,7 +217,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HomeHighlights content={state.data} />
+      <HomeHighlights highlights={home.highlights} />
 
       <section className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
