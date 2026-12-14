@@ -67,6 +67,7 @@
   - Forbidden: `if (user.role === 'admin')`
   - Required: `hasPermission(user, PERMISSIONS.NEWS_ARTICLES_CREATE)` / `requirePermission(...)`
 - Use the exact 66 permission identifiers from `shared/permissions/` (derived from the Platform Admin Permission Inventory).
+- **Permission source of truth:** `server/src/shared/permissions/permissions.ts` is authoritative. The client copy (`client/src/shared/permissions/permissions.ts`) must mirror it identifier-for-identifier. Always modify the server file first, synchronize the client file if necessary, then run `npm run ci` — its `check:permissions` step (`scripts/check-permissions.mjs`) fails on any missing, additional, duplicate, or mismatched identifier.
 - Enforce authorization on the backend for every protected route; frontend guards are UX-only.
 - Validate all inputs with Zod on the backend before persistence.
 - **Privacy rule (Dojos):** Never display instructor/coach names on public Dojo cards, modals, or detail views.
@@ -99,6 +100,8 @@
   3. `npm run typecheck`
   4. `npm run test`
   5. `npm run check:filesize`
-  6. `npm run build`
+  6. `npm run check:images`
+  7. `npm run check:permissions`
+  8. `npm run build`
 - **Milestone Cycle:** Build -> Run `npm run ci` -> Fresh-agent review (Must Fix / Should Fix / Notes) -> Test as every relevant role across Desktop & Mobile viewports -> Fix & repeat -> Merge & Demo before starting the next milestone.
 - Whenever the same correction is required twice, add a permanent rule to this file.
