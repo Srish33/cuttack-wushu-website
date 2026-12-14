@@ -32,7 +32,6 @@ export default function NewsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Association updates"
         title="Newsroom"
         description="Official announcements and editorial updates are published here when details are verified."
         dark

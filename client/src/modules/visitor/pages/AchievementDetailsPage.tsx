@@ -12,7 +12,6 @@ export default function AchievementDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Achievement record"
         title="Record details"
         description="Only verified event information is shown."
         dark

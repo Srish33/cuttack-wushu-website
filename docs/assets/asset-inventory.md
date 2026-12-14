@@ -3,8 +3,8 @@
 All local images reside under `client/public/assets/images/` separated from React source code.
 
 > **Important Authenticity & Retrieval Notice:**
-> - **Retrieved from Stitch Export (`stitch_cdwa_design_system_migration.zip`):** 15 raster assets retained as WebP after conversion/resizing (2 unused Stitch visuals deleted during the WebP pass; 18 folders in the zip; `78214239_..._4b0113.png` is byte-identical to `sanda_4b0113.png` and was deduplicated).
-> - **Illustrative vs Genuine Photos:** Hero/banner composites (`cdwa-hero-barabati-backdrop.webp`, `taolu-aerial-flying-kick.webp`) are **illustrative / AI-generated design visuals** from Stitch and must **not** be presented as genuine historical CDWA photographs. Archival team/championship/dojo photos are association/event photographs supplied in the Stitch archive.
+> - **Retrieved from Stitch Export (`stitch_cdwa_design_system_migration.zip`):** 14 raster assets retained as WebP after conversion/resizing (hero backdrop retired during the homepage redesign — the hero now uses a designed photograph placeholder; 2 unused Stitch visuals deleted during the WebP pass; 18 folders in the zip; `78214239_..._4b0113.png` is byte-identical to `sanda_4b0113.png` and was deduplicated).
+> - **Illustrative vs Genuine Photos:** The banner composite (`taolu-aerial-flying-kick.webp`) is an **illustrative / AI-generated design visual** from Stitch and must **not** be presented as genuine historical CDWA photographs. Archival team/championship/dojo photos are association/event photographs supplied in the Stitch archive.
 > - **Missing Standalone Stitch Assets:** `cdwa_extended_design_media_specification.md` also references standalone files not included individually in the zip (`partners_strip.png`, `prasad_nayak.jpg`, `judges_seminar.jpg`, `taolu_sword.jpg`, `wushu_frame_sash.jpg`). Their `lh3.googleusercontent.com/aida/...` URLs inside `code.html` are auth-gated. Per SOP Section 8.4, these are explicitly logged as **Missing / Pending** below rather than silently substituted with unrelated stock photos.
 
 ---
@@ -15,7 +15,6 @@ All local images reside under `client/public/assets/images/` separated from Reac
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `logo/cdwa-crest-logo.webp` | `logo` | 96×96 (4.5 KB) | `logo_240082.jpg/screen.jpeg` | Global Navbar, Footer, About Affiliation | Final (Official Crest) | Retrieved (WebP) |
 | `association/wao-archival-team-2024.webp` | `association` | 1016×532 (71.7 KB) | `2_ccf6d2.jpg/screen.jpeg` | Home (`Who Are We?`), About (`#about-association`), News | Final (Archival Photo) | Retrieved (WebP) |
-| `wushu/cdwa-hero-barabati-backdrop.webp` | `wushu` | 1600×893 (98.0 KB) | `image_e691bc.png/screen.png` | Home / News Editorial Backdrop | Illustrative (Stitch Visual) | Retrieved (WebP optimised) |
 | `wushu/taolu-aerial-flying-kick.webp` | `wushu` | 1200×656 (31.2 KB) | `image_9f7b7d.png/screen.png` | Home (`Wushu in Frame`), Events Hero, Gallery | Illustrative (Stitch Visual) | Retrieved (WebP optimised) |
 | `athletes/taolu-national-games-2025.webp` | `athletes` | 225×225 (10.5 KB) | `images_3c33a8.jpg/screen.jpeg` | Achievements / Athletes Showcase | Event Photo (38th National Games) | Retrieved (WebP) |
 | `dojos/pumas-cuttack-training-floor.webp` | `dojos` | 417×238 (16.3 KB) | `1_c984a0.jpg/screen.jpeg` | Home (`Explore Dojos`), Dojos, Dojo Details, Gallery | Final (Dojo Photo) | Retrieved (WebP) |
@@ -31,11 +30,11 @@ All local images reside under `client/public/assets/images/` separated from Reac
 
 ---
 
-## 2. Placeholder Assets Added for Missing Standalone Stitch Exports
+## 2. Retired Placeholder Assets
 
-The following 2 assets referenced in `cdwa_extended_design_media_specification.md` were not exported as standalone files in the Stitch zip. Clearly labelled SVG placeholder graphics have been added so Milestone 1 renders cleanly without broken images or fabricated photography until official assets are provided.
+The two labelled SVG placeholders previously added for missing standalone Stitch exports have been retired:
 
-| Placeholder Filename (`client/public/assets/images/`) | Replaces Stitch Reference | Category | Intended Page / Section | Asset Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `sponsors/partners-strip-placeholder.svg` | `images/partners_strip.png` | `sponsors` | Home (`Our Partners & Supporters`) | Temporary Placeholder (Pending official logo strip) |
-| `events/judges-seminar-placeholder.svg` | `images/judges_seminar.jpg` | `events` | Home (`Upcoming Events` / `Latest News`), Events, Gallery | Temporary Placeholder (Pending seminar photo) |
+- `sponsors/partners-strip-placeholder.svg` — replaced by text-based partner/sponsor placeholder tiles on the homepage.
+- `events/judges-seminar-placeholder.svg` — removed with the homepage Explore section that referenced it.
+
+Both files were deleted from the repository so that every remaining image file is referenced by the site. Official partner logos and seminar photography remain **Missing / Pending** until supplied.

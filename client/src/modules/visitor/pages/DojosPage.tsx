@@ -19,7 +19,6 @@ export default function DojosPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Find a place to train"
         title="Dojos directory"
         description="Search public listings for Wushu training centres in Cuttack. Training details are shown only when confirmed."
         dark

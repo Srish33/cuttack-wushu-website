@@ -12,7 +12,6 @@ export default function SubEventDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Event session"
         title="Sub-event details"
         description="Competition divisions and session information appear when confirmed."
         dark

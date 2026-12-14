@@ -16,7 +16,6 @@ export default function NewsDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Newsroom"
         title="Association update"
         description="Verified editorial content from the Cuttack District Wushu Association."
         dark

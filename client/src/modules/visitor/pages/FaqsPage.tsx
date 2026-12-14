@@ -36,7 +36,6 @@ export default function FaqsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Visitor information"
         title="Frequently asked questions"
         description="Browse common topics or prepare a question for the Association."
         dark

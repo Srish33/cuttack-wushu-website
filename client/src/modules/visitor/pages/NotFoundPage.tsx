@@ -6,7 +6,6 @@ export default function NotFoundPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="404"
         title="Page not found"
         description="The page you requested is not part of the public website."
         dark

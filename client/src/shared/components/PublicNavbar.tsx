@@ -45,12 +45,12 @@ export function PublicNavbar() {
               width={96}
               height={96}
               alt=""
-              className="h-10 w-10 rounded-full bg-white object-cover"
+              className="h-12 w-12 rounded-full bg-white object-cover"
             />
-            <span className="hidden font-label text-label-lg sm:inline">
-              Cuttack Wushu Association
+            <span className="hidden font-bold font-label text-label-lg sm:inline">
+              Cuttack District Wushu Association
             </span>
-            <span className="font-label text-label-lg sm:hidden">CDWA</span>
+            <span className="font-bold font-label text-label-lg sm:hidden">CDWA</span>
           </Link>
           <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex">
             {links.map(([label, to]) => (
@@ -63,22 +63,6 @@ export function PublicNavbar() {
                 >
                   {label}
                 </NavLink>
-                {to === '/about' && (
-                  <span className="absolute left-1/2 top-full mt-1 flex -translate-x-1/2 gap-1">
-                    <Link
-                      to="/about#about-association"
-                      aria-label="About Association"
-                      title="About Association"
-                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
-                    />
-                    <Link
-                      to="/about#about-wushu"
-                      aria-label="About Wushu"
-                      title="About Wushu"
-                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
-                    />
-                  </span>
-                )}
               </div>
             ))}
           </nav>

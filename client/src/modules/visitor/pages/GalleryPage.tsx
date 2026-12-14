@@ -26,12 +26,7 @@ export default function GalleryPage() {
   const activePhoto = photos[activeIndex] ?? photos[0];
   return (
     <main>
-      <PageIntro
-        eyebrow={gallery.intro.eyebrow}
-        title={gallery.intro.title}
-        description={gallery.intro.description}
-        dark
-      />
+      <PageIntro title={gallery.intro.title} description={gallery.intro.description} dark />
       <section className="py-section-y">
         {activePhoto && (
           <div className="relative overflow-hidden bg-ink">

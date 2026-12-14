@@ -18,7 +18,6 @@ export default function EventsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="What’s on"
         title="Events & calendar"
         description="Browse confirmed association events. Calendar entries are derived from published event dates."
         dark
@@ -111,10 +110,7 @@ export default function EventsPage() {
       </section>
       <section className="border-t border-default ">
         <div className="mx-auto max-w-6xl px-6 py-section-y">
-          <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
-            Event directory
-          </p>
-          <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
+          <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
             All published events
           </h2>
           <VisitorContentState state={state}>

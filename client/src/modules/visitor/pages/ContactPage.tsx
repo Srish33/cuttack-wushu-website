@@ -40,12 +40,7 @@ export default function ContactPage() {
   const contact = state.data;
   return (
     <main>
-      <PageIntro
-        eyebrow={contact.intro.eyebrow}
-        title={contact.intro.title}
-        description={contact.intro.description}
-        dark
-      />
+      <PageIntro title={contact.intro.title} description={contact.intro.description} dark />
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-5">
           <article className="rounded border border-default bg-surface p-6 ">

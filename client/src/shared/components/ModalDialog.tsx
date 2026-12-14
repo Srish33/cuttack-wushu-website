@@ -3,10 +3,12 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export function ModalDialog({
   title,
   onClose,
+  wide = false,
   children,
 }: {
   title: string;
   onClose: () => void;
+  wide?: boolean;
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLElement>(null);
@@ -75,7 +77,7 @@ export function ModalDialog({
         aria-labelledby="modal-heading"
         ref={dialogRef}
         tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded border border-default bg-surface p-6 shadow-lg"
+        className={`max-h-[90vh] w-full overflow-y-auto rounded border border-default bg-surface p-6 shadow-lg ${wide ? 'max-w-3xl' : 'max-w-xl'}`}
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="modal-heading" className="font-headline text-headline-lg uppercase text-primary ">

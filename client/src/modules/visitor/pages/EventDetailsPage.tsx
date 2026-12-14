@@ -12,7 +12,6 @@ export default function EventDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Event information"
         title="Event details"
         description="Dates, venue details, and sub-events are listed only after confirmation."
         dark

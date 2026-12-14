@@ -12,7 +12,6 @@ export default function DojoDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Training centre"
         title="Dojo details"
         description="Public listing information. Instructor and coach names are not displayed."
         dark

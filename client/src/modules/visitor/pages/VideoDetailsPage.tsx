@@ -13,7 +13,6 @@ export default function VideoDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Video collection"
         title="Video view"
         description="Watch association videos when a verified YouTube source is available."
         dark

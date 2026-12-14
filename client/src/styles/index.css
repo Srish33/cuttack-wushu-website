@@ -40,6 +40,20 @@
   animation-play-state: paused;
 }
 
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @keyframes page-fade-in {
   from {
     opacity: 0;
@@ -76,7 +90,8 @@ dialog[open] {
   }
   main,
   dialog[open],
-  .animate-ticker {
+  .animate-ticker,
+  .animate-marquee {
     animation: none !important;
   }
 }

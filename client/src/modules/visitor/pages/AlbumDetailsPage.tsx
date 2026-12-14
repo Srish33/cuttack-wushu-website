@@ -15,7 +15,6 @@ export default function AlbumDetailsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Photo album"
         title="Album details"
         description="A selection of available association and championship photographs."
         dark

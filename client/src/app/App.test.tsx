@@ -13,14 +13,11 @@ describe('Public website shell', () => {
     ).toBeInTheDocument();
     const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
     expect(navigation).toBeInTheDocument();
-    expect(within(navigation).getByRole('link', { name: 'About Association' })).toHaveAttribute(
+    expect(within(navigation).getByRole('link', { name: 'About' })).toHaveAttribute(
       'href',
-      '/about#about-association',
+      '/about',
     );
-    expect(within(navigation).getByRole('link', { name: 'About Wushu' })).toHaveAttribute(
-      'href',
-      '/about#about-wushu',
-    );
+    expect(within(navigation).queryByRole('link', { name: 'About Association' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Explore dojos ›' })).toHaveAttribute('href', '/dojos');
     expect(screen.getByRole('link', { name: 'Explore wushu ›' })).toHaveAttribute(
       'href',

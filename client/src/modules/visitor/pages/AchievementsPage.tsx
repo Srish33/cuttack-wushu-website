@@ -18,7 +18,6 @@ export default function AchievementsPage() {
   return (
     <main>
       <PageIntro
-        eyebrow="Competition record"
         title="Achievements"
         description="Explore available championship records. Individual athletes and medal counts are listed only when verified."
         dark
@@ -33,9 +32,6 @@ export default function AchievementsPage() {
             return (
               <>
                 <div className="rounded bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to p-5">
-                  <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-                    Medal record summary
-                  </p>
                   <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
                     {(['gold', 'silver', 'bronze', 'total'] as const).map((medal) => (
                       <div
