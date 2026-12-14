@@ -94,6 +94,7 @@
 ## 9. Git Workflow, Testing & Milestone Verification
 
 - **Branches:** Never commit or push directly to `main`. Work on milestone/feature branches (e.g., `milestone-0/project-foundation`, `milestone-1/public-website`) and merge via review/PR.
+- **Commit messages:** Short conventional commits (e.g. `feat: add gallery albums`). Use correct verb forms — "Implement", never "Implementated".
 - **Single CI Gate:** `npm run ci` must pass before any review or merge:
   1. `npm run lint`
   2. `npm run format:check`
