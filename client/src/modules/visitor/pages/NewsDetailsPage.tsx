@@ -33,6 +33,8 @@ export default function NewsDetailsPage() {
               <>
                 <img
                   src={article.image}
+                  width={article.imageWidth}
+                  height={article.imageHeight}
                   alt=""
                   className="max-h-[480px] w-full rounded object-cover"
                 />

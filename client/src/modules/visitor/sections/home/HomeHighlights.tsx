@@ -28,7 +28,14 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
                 key={item.slug}
                 className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
               >
-                <img src={item.image} alt="" loading="lazy" className="h-48 w-full object-cover" />
+                <img
+                  src={item.image}
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                  alt=""
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
                 <div className="p-4">
                   <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
                     {item.year}
@@ -76,6 +83,8 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
                 >
                   <img
                     src={item.image}
+                    width={item.imageWidth}
+                    height={item.imageHeight}
                     alt=""
                     loading="lazy"
                     className="h-48 w-full object-cover"
@@ -162,14 +171,16 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
             {content.albums
               .flatMap((album) => album.photos)
               .slice(0, 5)
-              .map((image) => (
+              .map((photo) => (
                 <Link
                   to="/gallery"
-                  key={image}
+                  key={photo.src}
                   className="h-52 w-72 shrink-0 snap-start overflow-hidden rounded"
                 >
                   <img
-                    src={image}
+                    src={photo.src}
+                    width={photo.width}
+                    height={photo.height}
                     alt="Wushu association gallery"
                     loading="lazy"
                     className="h-full w-full object-cover"
@@ -186,6 +197,8 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
         </h2>
         <img
           src="/assets/images/sponsors/partners-strip-placeholder.svg"
+          width={1200}
+          height={180}
           alt="Partner and supporter logos pending official asset"
           loading="lazy"
           className="mx-auto mt-5 max-h-24 w-full max-w-3xl object-contain"

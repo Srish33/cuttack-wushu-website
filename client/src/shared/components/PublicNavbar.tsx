@@ -41,7 +41,9 @@ export function PublicNavbar() {
             className="flex shrink-0 items-center gap-3"
           >
             <img
-              src="/assets/images/logo/cdwa-crest-logo.jpg"
+              src="/assets/images/logo/cdwa-crest-logo.webp"
+              width={96}
+              height={96}
               alt=""
               className="h-10 w-10 rounded-full bg-white object-cover"
             />

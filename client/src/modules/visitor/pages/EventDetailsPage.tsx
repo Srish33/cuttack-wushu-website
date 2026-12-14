@@ -30,6 +30,8 @@ export default function EventDetailsPage() {
               <article>
                 <img
                   src={event.image}
+                  width={event.imageWidth}
+                  height={event.imageHeight}
                   alt=""
                   className="max-h-[480px] w-full rounded object-cover"
                 />

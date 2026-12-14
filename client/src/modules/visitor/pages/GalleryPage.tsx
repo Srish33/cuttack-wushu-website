@@ -6,32 +6,49 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useVisitorContent } from '../hooks/useVisitorContent';
 
-type GalleryPhoto = { src: string; alt: string };
+type GalleryPhoto = { src: string; alt: string; width: number; height: number };
 
 const photos: [GalleryPhoto, ...GalleryPhoto[]] = [
   {
     src: '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
+    width: 1200,
+    height: 900,
     alt: '30th Odisha State Wushu Championship, 2024',
   },
   {
-    src: '/assets/images/gallery/sanda-bout-winner-blue.jpg',
+    src: '/assets/images/gallery/sanda-bout-winner-blue.webp',
+    width: 720,
+    height: 960,
     alt: 'Sanda bout competitor in blue',
   },
-  { src: '/assets/images/gallery/sanda-bout-winner-red.jpg', alt: 'Sanda bout competitor in red' },
   {
-    src: '/assets/images/achievements/19th-sub-junior-national-2019.jpg',
+    src: '/assets/images/gallery/sanda-bout-winner-red.webp',
+    alt: 'Sanda bout competitor in red',
+    width: 720,
+    height: 960,
+  },
+  {
+    src: '/assets/images/achievements/19th-sub-junior-national-2019.webp',
+    width: 1052,
+    height: 774,
     alt: '19th Sub-Junior National Wushu Championship, 2019',
   },
   {
     src: '/assets/images/achievements/25th-sub-junior-national-2025-26.webp',
+    width: 1200,
+    height: 1599,
     alt: '25th Sub-Junior National Wushu Championship, 2025–26',
   },
   {
-    src: '/assets/images/wushu/taolu-aerial-flying-kick.png',
+    src: '/assets/images/wushu/taolu-aerial-flying-kick.webp',
+    width: 1200,
+    height: 656,
     alt: 'Illustrative Wushu aerial technique design visual',
   },
   {
-    src: '/assets/images/athletes/taolu-national-games-2025.jpg',
+    src: '/assets/images/athletes/taolu-national-games-2025.webp',
+    width: 225,
+    height: 225,
     alt: 'Taolu at the 38th National Games, 2025',
   },
 ];
@@ -59,6 +76,8 @@ export default function GalleryPage() {
           >
             <img
               src={activePhoto.src}
+              width={activePhoto.width}
+              height={activePhoto.height}
               alt={activePhoto.alt}
               className="h-full w-full object-cover"
             />
@@ -105,6 +124,8 @@ export default function GalleryPage() {
               >
                 <img
                   src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
                   alt={photo.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform group-hover:scale-105"
@@ -131,6 +152,8 @@ export default function GalleryPage() {
                       >
                         <img
                           src={album.image}
+                          width={album.imageWidth}
+                          height={album.imageHeight}
                           alt=""
                           loading="lazy"
                           className="h-56 w-full object-cover"
@@ -187,6 +210,8 @@ export default function GalleryPage() {
         <ModalDialog title={selectedPhoto.alt} onClose={() => setSelectedPhoto(null)}>
           <img
             src={selectedPhoto.src}
+            width={selectedPhoto.width}
+            height={selectedPhoto.height}
             alt={selectedPhoto.alt}
             className="max-h-[70vh] w-full rounded object-contain"
           />

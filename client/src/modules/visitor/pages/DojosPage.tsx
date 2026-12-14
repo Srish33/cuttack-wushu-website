@@ -67,6 +67,8 @@ export default function DojosPage() {
                       >
                         <img
                           src={dojo.image}
+                          width={dojo.imageWidth}
+                          height={dojo.imageHeight}
                           alt={`${dojo.name} training floor`}
                           loading="lazy"
                           className="h-56 w-full object-cover"
@@ -129,6 +131,8 @@ export default function DojosPage() {
           <ModalDialog title={selected.name} onClose={() => setSelected(null)}>
             <img
               src={selected.image}
+              width={selected.imageWidth}
+              height={selected.imageHeight}
               alt={`${selected.name} training floor`}
               className="h-56 w-full rounded object-cover"
             />
@@ -149,6 +153,8 @@ export default function DojosPage() {
           <ModalDialog title={`${selectedPhoto.name} photo`} onClose={() => setSelectedPhoto(null)}>
             <img
               src={selectedPhoto.image}
+              width={selectedPhoto.imageWidth}
+              height={selectedPhoto.imageHeight}
               alt={`${selectedPhoto.name} training floor`}
               className="max-h-[70vh] w-full rounded object-contain"
             />

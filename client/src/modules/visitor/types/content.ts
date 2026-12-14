@@ -4,6 +4,8 @@ export interface Dojo {
   location: string;
   address: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   description: string;
   scheduleStatus: string;
   mapQuery: string;
@@ -14,6 +16,8 @@ export interface Achievement {
   title: string;
   year: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   description: string;
   discipline: 'Taolu' | 'Sanda' | 'Unspecified';
   medal: 'gold' | 'silver' | 'bronze' | null;
@@ -24,6 +28,8 @@ export interface NewsArticle {
   title: string;
   dateLabel: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   category: string;
   summary: string;
 }
@@ -35,6 +41,8 @@ export interface CalendarEvent {
   category: string;
   description: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   subEvents: EventSubEvent[];
 }
 
@@ -44,12 +52,20 @@ export interface EventSubEvent {
   description: string;
 }
 
+export interface AlbumPhoto {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface PhotoAlbum {
   slug: string;
   title: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   description: string;
-  photos: string[];
+  photos: AlbumPhoto[];
 }
 
 export interface VideoItem {

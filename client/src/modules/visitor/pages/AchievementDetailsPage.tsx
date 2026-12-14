@@ -30,6 +30,8 @@ export default function AchievementDetailsPage() {
               <article>
                 <img
                   src={record.image}
+                  width={record.imageWidth}
+                  height={record.imageHeight}
                   alt=""
                   className="max-h-[520px] w-full rounded object-cover"
                 />

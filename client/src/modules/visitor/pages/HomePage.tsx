@@ -38,7 +38,10 @@ export default function HomePage() {
       </section>
       <section className="relative min-h-[540px] overflow-hidden bg-navy">
         <img
-          src={`${imageBase}/wushu/cdwa-hero-barabati-backdrop.png`}
+          src={`${imageBase}/wushu/cdwa-hero-barabati-backdrop.webp`}
+          width={1600}
+          height={893}
+          fetchPriority="high"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -86,7 +89,9 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
           <figure className="flex flex-col gap-2 rounded border border-light-border-default bg-gradient-to-br from-light-surface to-light-background-primary p-3 shadow-sm dark:border-dark-border-default dark:from-dark-surface dark:to-dark-background-secondary">
             <img
-              src={`${imageBase}/association/wao-archival-team-2024.jpg`}
+              src={`${imageBase}/association/wao-archival-team-2024.webp`}
+              width={1016}
+              height={532}
               alt="Archival Wushu Association of Orissa team photograph"
               loading="lazy"
               className="h-72 w-full rounded-sm object-cover"
@@ -147,13 +152,17 @@ export default function HomePage() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <DisciplineCard
               title="Taolu"
-              image={`${imageBase}/wushu/taolu-aerial-flying-kick.png`}
+              image={`${imageBase}/wushu/taolu-aerial-flying-kick.webp`}
+              imageWidth={1200}
+              imageHeight={656}
               imageAlt="Illustrative Wushu aerial technique design visual"
               text="A performance of choreographed martial arts routines. Illustrative Stitch artwork, not a historical CDWA photograph."
             />
             <DisciplineCard
               title="Sanda"
-              image={`${imageBase}/dojos/sanda-heavy-bag-conditioning.png`}
+              image={`${imageBase}/dojos/sanda-heavy-bag-conditioning.webp`}
+              imageWidth={206}
+              imageHeight={206}
               imageAlt="Sanda athletes training with a heavy bag"
               text="A full-contact combat sport with striking and wrestling techniques."
             />
@@ -188,6 +197,8 @@ export default function HomePage() {
                   >
                     <img
                       src={dojo.image}
+                      width={dojo.imageWidth}
+                      height={dojo.imageHeight}
                       alt={`${dojo.name} training floor`}
                       loading="lazy"
                       className="h-56 w-full object-cover transition-transform group-hover:scale-[1.02]"
@@ -227,21 +238,29 @@ export default function HomePage() {
               title="Achievements"
               href="/achievements"
               image={`${imageBase}/achievements/25th-sub-junior-national-2025-26.webp`}
+              imageWidth={1200}
+              imageHeight={1599}
             />
             <ExploreCard
               title="Newsroom"
               href="/news"
-              image={`${imageBase}/events/32nd-odisha-state-championship-2026.png`}
+              image={`${imageBase}/events/32nd-odisha-state-championship-2026.webp`}
+              imageWidth={415}
+              imageHeight={250}
             />
             <ExploreCard
               title="Events calendar"
               href="/events"
               image={`${imageBase}/events/judges-seminar-placeholder.svg`}
+              imageWidth={800}
+              imageHeight={450}
             />
             <ExploreCard
               title="Photo gallery"
               href="/gallery"
               image={`${imageBase}/gallery/30th-odisha-state-championship-2024.webp`}
+              imageWidth={1200}
+              imageHeight={900}
             />
           </div>
         </div>
@@ -291,17 +310,28 @@ export default function HomePage() {
 function DisciplineCard({
   title,
   image,
+  imageWidth,
+  imageHeight,
   imageAlt,
   text,
 }: {
   title: string;
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt: string;
   text: string;
 }) {
   return (
     <article className="overflow-hidden rounded border border-darkline bg-light-surface text-light-text-primary dark:border-dark-navy-border dark:bg-dark-surface dark:text-dark-text-primary">
-      <img src={image} alt={imageAlt} loading="lazy" className="h-56 w-full object-cover" />
+      <img
+        src={image}
+        width={imageWidth}
+        height={imageHeight}
+        alt={imageAlt}
+        loading="lazy"
+        className="h-56 w-full object-cover"
+      />
       <div className="p-5">
         <h3 className="font-title text-title-lg">{title}</h3>
         <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
@@ -318,11 +348,25 @@ function DisciplineCard({
   );
 }
 
-function ExploreCard({ title, href, image }: { title: string; href: string; image: string }) {
+function ExploreCard({
+  title,
+  href,
+  image,
+  imageWidth,
+  imageHeight,
+}: {
+  title: string;
+  href: string;
+  image: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}) {
   return (
     <Link to={href} className="group relative block h-48 overflow-hidden rounded">
       <img
         src={image}
+        width={imageWidth}
+        height={imageHeight}
         alt=""
         loading="lazy"
         className="h-full w-full object-cover transition-transform group-hover:scale-105"

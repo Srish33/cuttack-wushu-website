@@ -38,7 +38,9 @@ export default function AboutPage() {
             </div>
             <figure className="rounded border border-darkline bg-gradient-to-br from-light-surface to-light-background-primary p-3 dark:border-dark-navy-border dark:from-dark-surface dark:to-dark-background-secondary">
               <img
-                src="/assets/images/association/wao-archival-team-2024.jpg"
+                src="/assets/images/association/wao-archival-team-2024.webp"
+                width={1016}
+                height={532}
                 alt="Archival Wushu Association of Orissa team photograph"
                 loading="lazy"
                 className="h-80 w-full rounded-sm object-cover"
@@ -115,13 +117,17 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <InfoCard
               title="Taolu"
-              image="/assets/images/wushu/taolu-aerial-flying-kick.png"
+              image="/assets/images/wushu/taolu-aerial-flying-kick.webp"
+              imageWidth={1200}
+              imageHeight={656}
               imageAlt="Illustrative Wushu aerial technique design visual"
               text="Taolu routines combine martial techniques, movement, and athletic performance. This Stitch design visual is illustrative, not a historical CDWA photograph."
             />
             <InfoCard
               title="Sanda"
-              image="/assets/images/dojos/sanda-heavy-bag-conditioning.png"
+              image="/assets/images/dojos/sanda-heavy-bag-conditioning.webp"
+              imageWidth={206}
+              imageHeight={206}
               imageAlt="Sanda athletes training with a heavy bag"
               text="Sanda is a full-contact discipline. Training and event details should be confirmed with the association."
             />
@@ -169,6 +175,8 @@ export default function AboutPage() {
           </div>
           <img
             src="/assets/images/sponsors/partners-strip-placeholder.svg"
+            width={1200}
+            height={180}
             alt="Affiliation and certificate artwork placeholder"
             loading="lazy"
             className="h-24 w-48 object-contain"
@@ -201,17 +209,28 @@ function InfoCard({
   title,
   text,
   image,
+  imageWidth,
+  imageHeight,
   imageAlt = '',
 }: {
   title: string;
   text: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt?: string;
 }) {
   return (
     <article className="overflow-hidden rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
       {image && (
-        <img src={image} alt={imageAlt} loading="lazy" className="mb-5 h-48 w-full object-cover" />
+        <img
+          src={image}
+          width={imageWidth}
+          height={imageHeight}
+          alt={imageAlt}
+          loading="lazy"
+          className="mb-5 h-48 w-full object-cover"
+        />
       )}
       <h3 className="font-title text-title-lg">{title}</h3>
       <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">

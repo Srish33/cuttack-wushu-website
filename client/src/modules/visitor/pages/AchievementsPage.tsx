@@ -104,7 +104,13 @@ export default function AchievementsPage() {
       </section>
       {selected && (
         <ModalDialog title={selected.title} onClose={() => setSelected(null)}>
-          <img src={selected.image} alt="" className="h-52 w-full rounded object-cover" />
+          <img
+            src={selected.image}
+            width={selected.imageWidth}
+            height={selected.imageHeight}
+            alt=""
+            className="h-52 w-full rounded object-cover"
+          />
           <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
             {selected.description}
           </p>
@@ -124,7 +130,14 @@ export default function AchievementsPage() {
 function AchievementCard({ item, onPreview }: { item: Achievement; onPreview: () => void }) {
   return (
     <article className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface">
-      <img src={item.image} alt="" loading="lazy" className="h-52 w-full object-cover" />
+      <img
+        src={item.image}
+        width={item.imageWidth}
+        height={item.imageHeight}
+        alt=""
+        loading="lazy"
+        className="h-52 w-full object-cover"
+      />
       <div className="p-5">
         <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
           {item.year}

@@ -90,6 +90,8 @@ export default function NewsPage() {
                   >
                     <img
                       src={item.image}
+                      width={item.imageWidth}
+                      height={item.imageHeight}
                       alt=""
                       loading="lazy"
                       className="h-64 w-full object-cover"

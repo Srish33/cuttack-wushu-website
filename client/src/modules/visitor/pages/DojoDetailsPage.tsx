@@ -30,6 +30,8 @@ export default function DojoDetailsPage() {
               <article className="grid gap-8 md:grid-cols-2">
                 <img
                   src={dojo.image}
+                  width={dojo.imageWidth}
+                  height={dojo.imageHeight}
                   alt={`${dojo.name} training floor`}
                   className="h-80 w-full rounded object-cover"
                 />

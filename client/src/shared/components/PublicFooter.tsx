@@ -17,7 +17,9 @@ export function PublicFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <img
-            src="/assets/images/logo/cdwa-crest-logo.jpg"
+            src="/assets/images/logo/cdwa-crest-logo.webp"
+            width={96}
+            height={96}
             alt="CDWA crest"
             className="h-12 w-12 rounded-full bg-white object-cover"
           />

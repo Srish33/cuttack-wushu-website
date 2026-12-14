@@ -5,11 +5,12 @@ import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useVisitorContent } from '../hooks/useVisitorContent';
+import type { AlbumPhoto } from '../types/content';
 
 export default function AlbumDetailsPage() {
   const { slug = '' } = useParams();
   const state = useVisitorContent();
-  const [photo, setPhoto] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<AlbumPhoto | null>(null);
   return (
     <main>
       <PageIntro
@@ -33,15 +34,17 @@ export default function AlbumDetailsPage() {
                   {album.description}
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {album.photos.map((src) => (
+                  {album.photos.map((photo) => (
                     <button
                       type="button"
-                      key={src}
-                      onClick={() => setPhoto(src)}
+                      key={photo.src}
+                      onClick={() => setPhoto(photo)}
                       className="h-64 overflow-hidden rounded"
                     >
                       <img
-                        src={src}
+                        src={photo.src}
+                        width={photo.width}
+                        height={photo.height}
                         alt={`${album.title} photograph`}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform hover:scale-105"
@@ -63,7 +66,9 @@ export default function AlbumDetailsPage() {
       {photo && (
         <ModalDialog title="Album photograph" onClose={() => setPhoto(null)}>
           <img
-            src={photo}
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
             alt="Selected album photograph"
             className="max-h-[70vh] w-full rounded object-contain"
           />

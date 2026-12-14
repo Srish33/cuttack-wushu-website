@@ -24,7 +24,9 @@ export default function EventsPage() {
       />
       <div className="relative h-48 overflow-hidden bg-navy">
         <img
-          src="/assets/images/wushu/taolu-aerial-flying-kick.png"
+          src="/assets/images/wushu/taolu-aerial-flying-kick.webp"
+          width={1200}
+          height={656}
           alt=""
           className="h-full w-full object-cover opacity-50"
         />
