@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { visitorContent } from '../data/visitorData';
 import { useVisitorContent } from '../hooks/useVisitorContent';
 import type { AsyncState } from '../hooks/useVisitorContent';
 import type { CalendarEvent, VisitorContent } from '../types/content';
@@ -27,13 +28,8 @@ const event: CalendarEvent = {
 };
 
 const content: VisitorContent = {
-  dojos: [],
-  achievements: [],
-  news: [],
+  ...visitorContent,
   events: [event],
-  albums: [],
-  videos: [],
-  faqs: [],
 };
 
 function renderEventDetails() {

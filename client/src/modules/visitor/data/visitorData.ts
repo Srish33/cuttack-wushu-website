@@ -1,4 +1,6 @@
 import type { VisitorContent } from '../types/content';
+import { homeContent } from './homeContent';
+import { aboutContent, contactContent, galleryContent } from './pageContent';
 
 export const visitorContent: VisitorContent = {
   dojos: [
@@ -87,13 +89,43 @@ export const visitorContent: VisitorContent = {
           src: '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
           width: 1200,
           height: 900,
+          alt: '30th Odisha State Wushu Championship, 2024',
         },
-        { src: '/assets/images/gallery/sanda-bout-winner-blue.webp', width: 720, height: 960 },
-        { src: '/assets/images/gallery/sanda-bout-winner-red.webp', width: 720, height: 960 },
+        {
+          src: '/assets/images/gallery/sanda-bout-winner-blue.webp',
+          width: 720,
+          height: 960,
+          alt: 'Sanda bout competitor in blue',
+        },
+        {
+          src: '/assets/images/gallery/sanda-bout-winner-red.webp',
+          width: 720,
+          height: 960,
+          alt: 'Sanda bout competitor in red',
+        },
         {
           src: '/assets/images/achievements/19th-sub-junior-national-2019.webp',
           width: 1052,
           height: 774,
+          alt: '19th Sub-Junior National Wushu Championship, 2019',
+        },
+        {
+          src: '/assets/images/achievements/25th-sub-junior-national-2025-26.webp',
+          width: 1200,
+          height: 1599,
+          alt: '25th Sub-Junior National Wushu Championship, 2025–26',
+        },
+        {
+          src: '/assets/images/wushu/taolu-aerial-flying-kick.webp',
+          width: 1200,
+          height: 656,
+          alt: 'Illustrative Wushu aerial technique design visual',
+        },
+        {
+          src: '/assets/images/athletes/taolu-national-games-2025.webp',
+          width: 225,
+          height: 225,
+          alt: 'Taolu at the 38th National Games, 2025',
         },
       ],
     },
@@ -136,4 +168,8 @@ export const visitorContent: VisitorContent = {
       answer: 'Use the Contact page to view verified contact information and send an enquiry.',
     },
   ],
+  home: homeContent,
+  about: aboutContent,
+  contact: contactContent,
+  gallery: galleryContent,
 };

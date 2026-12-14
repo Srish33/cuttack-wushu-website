@@ -4,20 +4,25 @@ import { TestimonialsCarousel } from '../../components/TestimonialsCarousel';
 import type { VisitorContent } from '../../types/content';
 
 export function HomeHighlights({ content }: { content: VisitorContent }) {
+  const { featuredAchievements, latestNews, upcomingEvents, testimonials, photoJournal, partners } =
+    content.home.highlights;
   return (
     <>
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
-              From the records
+              {featuredAchievements.eyebrow}
             </p>
             <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-              Featured achievements
+              {featuredAchievements.heading}
             </h2>
           </div>
-          <Link to="/achievements" className="font-label text-label-md underline">
-            All records →
+          <Link
+            to={featuredAchievements.viewAllHref}
+            className="font-label text-label-md underline"
+          >
+            {featuredAchievements.viewAllLabel}
           </Link>
         </div>
         {content.achievements.length ? (
@@ -42,7 +47,7 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
                   </p>
                   <h3 className="mt-2 font-title text-title-md">{item.title}</h3>
                   <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                    Verified individual results pending.
+                    {featuredAchievements.pendingText}
                   </p>
                 </div>
               </Link>
@@ -51,8 +56,8 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
         ) : (
           <div className="mt-6">
             <EmptyState
-              title="No achievement records"
-              message="Verified results will be published here."
+              title={featuredAchievements.emptyTitle}
+              message={featuredAchievements.emptyMessage}
             />
           </div>
         )}
@@ -63,14 +68,14 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
-                Newsroom
+                {latestNews.eyebrow}
               </p>
               <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-                Latest news
+                {latestNews.heading}
               </h2>
             </div>
-            <Link to="/news" className="font-label text-label-md underline">
-              Visit newsroom →
+            <Link to={latestNews.linkHref} className="font-label text-label-md underline">
+              {latestNews.linkLabel}
             </Link>
           </div>
           {content.news.length ? (
@@ -103,10 +108,7 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
             </div>
           ) : (
             <div className="mt-6">
-              <EmptyState
-                title="No news published"
-                message="Verified association updates will appear here."
-              />
+              <EmptyState title={latestNews.emptyTitle} message={latestNews.emptyMessage} />
             </div>
           )}
         </div>
@@ -116,16 +118,16 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
           <div>
             <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-              On the calendar
+              {upcomingEvents.eyebrow}
             </p>
             <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-              Upcoming events
+              {upcomingEvents.heading}
             </h2>
             <Link
-              to="/events"
+              to={upcomingEvents.linkHref}
               className="mt-4 inline-block font-label text-label-md text-amber underline"
             >
-              Open events calendar →
+              {upcomingEvents.linkLabel}
             </Link>
           </div>
           {content.events.length ? (
@@ -143,28 +145,26 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
               ))}
             </ul>
           ) : (
-            <p className="self-center text-body-md text-pale">
-              No verified upcoming event dates are available yet.
-            </p>
+            <p className="self-center text-body-md text-pale">{upcomingEvents.emptyMessage}</p>
           )}
         </div>
       </section>
 
-      <TestimonialsCarousel />
+      <TestimonialsCarousel content={testimonials} />
 
       <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
-                Photo journal
+                {photoJournal.eyebrow}
               </p>
               <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-                Wushu in frame
+                {photoJournal.heading}
               </h2>
             </div>
-            <Link to="/gallery" className="font-label text-label-md underline">
-              Explore gallery →
+            <Link to={photoJournal.linkHref} className="font-label text-label-md underline">
+              {photoJournal.linkLabel}
             </Link>
           </div>
           <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
@@ -181,7 +181,7 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
                     src={photo.src}
                     width={photo.width}
                     height={photo.height}
-                    alt="Wushu association gallery"
+                    alt={photoJournal.imageAlt}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -192,14 +192,12 @@ export function HomeHighlights({ content }: { content: VisitorContent }) {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-10">
-        <h2 className="text-center font-headline text-headline-md uppercase">
-          Our partners & supporters
-        </h2>
+        <h2 className="text-center font-headline text-headline-md uppercase">{partners.heading}</h2>
         <img
-          src="/assets/images/sponsors/partners-strip-placeholder.svg"
-          width={1200}
-          height={180}
-          alt="Partner and supporter logos pending official asset"
+          src={partners.image}
+          width={partners.imageWidth}
+          height={partners.imageHeight}
+          alt={partners.imageAlt}
           loading="lazy"
           className="mx-auto mt-5 max-h-24 w-full max-w-3xl object-contain"
         />

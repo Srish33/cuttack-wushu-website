@@ -1,0 +1,175 @@
+import type { HomeContent } from '../types/content';
+
+export const homeContent: HomeContent = {
+  liveUpdateNotices: [
+    'Pumas Cuttack is listed in Kalyani Nagar, Kataka, Odisha 753010.',
+    'Verified contact details are available on the Contact page.',
+    'No current announcement has been confirmed for publication.',
+  ],
+  hero: {
+    eyebrow: 'Cuttack District Wushu Association · Odisha',
+    title: 'Discipline in motion',
+    description:
+      'From a first training session to the competition floor. Discover Wushu in Cuttack.',
+    image: '/assets/images/wushu/cdwa-hero-barabati-backdrop.webp',
+    imageWidth: 1600,
+    imageHeight: 893,
+    illustrativeNote: 'Illustrative Stitch design artwork — not a historical CDWA photograph.',
+    buttons: [
+      { label: 'Explore dojos', href: '/dojos', variant: 'outline' },
+      { label: 'Explore wushu', href: '/#about-wushu', variant: 'light' },
+      { label: 'Explore events', href: '/events', variant: 'primary' },
+    ],
+  },
+  about: {
+    image: '/assets/images/association/wao-archival-team-2024.webp',
+    imageWidth: 1016,
+    imageHeight: 532,
+    imageAlt: 'Archival Wushu Association of Orissa team photograph',
+    caption: 'From the archive · Wushu Association of Orissa, 2024',
+    heading: 'Who are we?',
+    paragraphs: [
+      'The Cuttack District Wushu Association is dedicated to promoting and supporting the development of Wushu in Cuttack, Odisha.',
+      'In 1994, Cuttack hosted the first-ever Sub-Junior and Junior National Wushu Championships, organised by the Wushu Association of Orissa.',
+    ],
+    mission: {
+      title: 'Our mission',
+      text: 'Support the development and visibility of Wushu in Cuttack.',
+    },
+    vision: {
+      title: 'Our vision',
+      text: 'A welcoming and accessible public platform for the local Wushu community.',
+    },
+    readMoreLabel: 'Read more →',
+    readMoreHref: '/about',
+  },
+  wushu: {
+    eyebrow: 'The sport',
+    heading: 'What is Wushu?',
+    description:
+      'Wushu is expressed through Taolu routines and Sanda combat. Learn about each discipline and how they differ.',
+    disciplines: [
+      {
+        title: 'Taolu',
+        image: '/assets/images/wushu/taolu-aerial-flying-kick.webp',
+        imageWidth: 1200,
+        imageHeight: 656,
+        imageAlt: 'Illustrative Wushu aerial technique design visual',
+        text: 'A performance of choreographed martial arts routines. Illustrative Stitch artwork, not a historical CDWA photograph.',
+      },
+      {
+        title: 'Sanda',
+        image: '/assets/images/dojos/sanda-heavy-bag-conditioning.webp',
+        imageWidth: 206,
+        imageHeight: 206,
+        imageAlt: 'Sanda athletes training with a heavy bag',
+        text: 'A full-contact combat sport with striking and wrestling techniques.',
+      },
+    ],
+    exploreLabel: 'Explore more →',
+    exploreHref: '/about#about-wushu',
+  },
+  dojosIntro: {
+    eyebrow: 'Find a place to train',
+    title: 'Explore dojos',
+    description:
+      'Browse the currently listed public training centre. Contact details and timings are shown only when verified.',
+    cardLinkLabel: 'View details →',
+    emptyTitle: 'No listed training centres',
+    emptyMessage: 'Verified dojo information will appear here.',
+  },
+  explore: {
+    eyebrow: 'Stories and records',
+    heading: 'Explore CDWA',
+    cards: [
+      {
+        title: 'Achievements',
+        href: '/achievements',
+        image: '/assets/images/achievements/25th-sub-junior-national-2025-26.webp',
+        imageWidth: 1200,
+        imageHeight: 1599,
+      },
+      {
+        title: 'Newsroom',
+        href: '/news',
+        image: '/assets/images/events/32nd-odisha-state-championship-2026.webp',
+        imageWidth: 415,
+        imageHeight: 250,
+      },
+      {
+        title: 'Events calendar',
+        href: '/events',
+        image: '/assets/images/events/judges-seminar-placeholder.svg',
+        imageWidth: 800,
+        imageHeight: 450,
+      },
+      {
+        title: 'Photo gallery',
+        href: '/gallery',
+        image: '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
+        imageWidth: 1200,
+        imageHeight: 900,
+      },
+    ],
+  },
+  faqBand: {
+    eyebrow: 'Questions?',
+    heading: 'Find an answer',
+    text: 'Read information about Wushu, training centres, and published events.',
+    linkLabel: 'View all FAQs →',
+    linkHref: '/faqs',
+    cardTitle: 'Association information',
+    cardText: 'Verified contact channels are available on the Contact page.',
+    cardLinkLabel: 'Contact us →',
+    cardLinkHref: '/contact',
+  },
+  highlights: {
+    featuredAchievements: {
+      eyebrow: 'From the records',
+      heading: 'Featured achievements',
+      viewAllLabel: 'All records →',
+      viewAllHref: '/achievements',
+      pendingText: 'Verified individual results pending.',
+      emptyTitle: 'No achievement records',
+      emptyMessage: 'Verified results will be published here.',
+    },
+    latestNews: {
+      eyebrow: 'Newsroom',
+      heading: 'Latest news',
+      linkLabel: 'Visit newsroom →',
+      linkHref: '/news',
+      emptyTitle: 'No news published',
+      emptyMessage: 'Verified association updates will appear here.',
+    },
+    upcomingEvents: {
+      eyebrow: 'On the calendar',
+      heading: 'Upcoming events',
+      linkLabel: 'Open events calendar →',
+      linkHref: '/events',
+      emptyMessage: 'No verified upcoming event dates are available yet.',
+    },
+    testimonials: {
+      eyebrow: 'Athlete & parent voices',
+      heading: 'Community voices',
+      pendingLabel: 'Verified testimonial pending',
+      quotes: [
+        'Verified athlete and parent testimonials will be published after approval.',
+        'No personal testimonial has been supplied for publication.',
+      ],
+    },
+    photoJournal: {
+      eyebrow: 'Photo journal',
+      heading: 'Wushu in frame',
+      linkLabel: 'Explore gallery →',
+      linkHref: '/gallery',
+      imageAlt: 'Wushu association gallery',
+    },
+    partners: {
+      heading: 'Our partners & supporters',
+      image: '/assets/images/sponsors/partners-strip-placeholder.svg',
+      imageWidth: 1200,
+      imageHeight: 180,
+      imageAlt: 'Partner and supporter logos pending official asset',
+    },
+  },
+};

@@ -2,15 +2,14 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import SubEventDetailsPage from './SubEventDetailsPage';
+import { visitorContent } from '../data/visitorData';
 
 vi.mock('../hooks/useVisitorContent', () => ({
   useVisitorContent: () => ({
     isLoading: false,
     error: null,
     data: {
-      dojos: [],
-      achievements: [],
-      news: [],
+      ...visitorContent,
       events: [
         {
           slug: 'verified-event',

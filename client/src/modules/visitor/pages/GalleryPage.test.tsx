@@ -1,18 +1,23 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { visitorContent } from '../data/visitorData';
+import { useVisitorContent } from '../hooks/useVisitorContent';
 import GalleryPage from './GalleryPage';
 
 vi.mock('../hooks/useVisitorContent', () => ({
-  useVisitorContent: () => ({
-    data: { albums: [], videos: [] },
-    isLoading: false,
-    error: null,
-  }),
+  useVisitorContent: vi.fn(),
 }));
 
 describe('GalleryPage', () => {
+  beforeEach(() => {
+    vi.mocked(useVisitorContent).mockReturnValue({
+      data: visitorContent,
+      isLoading: false,
+      error: null,
+    });
+  });
   it('updates the photo journal stage and counter with its navigation controls', async () => {
     const user = userEvent.setup();
     render(
