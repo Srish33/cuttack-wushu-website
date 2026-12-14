@@ -132,7 +132,7 @@ export default function ContactPage() {
             </Field>
             <button
               type="submit"
-              className="justify-self-start rounded bg-light-button-primary px-5 py-3 font-label text-label-md text-white hover:bg-light-button-hover dark:bg-dark-button-primary dark:hover:bg-dark-button-hover"
+              className="justify-self-start rounded bg-gradient-to-r from-red to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
             >
               Submit enquiry
             </button>

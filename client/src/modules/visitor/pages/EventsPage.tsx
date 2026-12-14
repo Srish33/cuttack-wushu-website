@@ -111,6 +111,60 @@ export default function EventsPage() {
           </VisitorContentState>
         </div>
       </section>
+      <section className="border-t border-light-border-default dark:border-dark-border-default">
+        <div className="mx-auto max-w-6xl px-6 py-section-y">
+          <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+            Event directory
+          </p>
+          <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
+            All published events
+          </h2>
+          <VisitorContentState state={state}>
+            {(content) => {
+              const today = new Date().toISOString().slice(0, 10);
+              const listed = content.events
+                .filter((event) => {
+                  const matchesTime =
+                    timeFilter === 'all' ||
+                    (timeFilter === 'upcoming' && event.date >= today) ||
+                    (timeFilter === 'past' && event.date < today);
+                  return (category === 'all' || event.category === category) && matchesTime;
+                })
+                .sort((a, b) => a.date.localeCompare(b.date));
+              return listed.length ? (
+                <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                  {listed.map((event) => (
+                    <li
+                      key={event.slug}
+                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
+                    >
+                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                        {event.category} · {event.date}
+                      </p>
+                      <Link
+                        to={`/events/${event.slug}`}
+                        className="mt-2 block font-title text-title-lg underline"
+                      >
+                        {event.title}
+                      </Link>
+                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                        {event.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-6">
+                  <EmptyState
+                    title="No events published yet"
+                    message="Verified event dates will appear here."
+                  />
+                </div>
+              );
+            }}
+          </VisitorContentState>
+        </div>
+      </section>
     </main>
   );
 }

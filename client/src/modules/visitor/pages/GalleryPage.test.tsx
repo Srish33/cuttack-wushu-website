@@ -21,7 +21,7 @@ describe('GalleryPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('01 / 06')).toBeInTheDocument();
+    expect(screen.getByText('01 / 07')).toBeInTheDocument();
     expect(
       screen.getByRole('button', {
         name: 'Open photo: 30th Odisha State Wushu Championship, 2024',
@@ -30,7 +30,7 @@ describe('GalleryPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Next gallery photo' }));
 
-    expect(screen.getByText('02 / 06')).toBeInTheDocument();
+    expect(screen.getByText('02 / 07')).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Open photo: Sanda bout competitor in blue' }),
     ).toBeInTheDocument();

@@ -11,8 +11,30 @@ export default function HomePage() {
   const state = useVisitorContent();
   return (
     <main>
-      <section className="bg-gradient-to-r from-red to-rust px-6 py-3 text-center text-label-md text-white">
-        <p>Association news and official announcements are published after verification.</p>
+      <section
+        aria-label="Latest updates"
+        className="overflow-hidden bg-gradient-to-r from-red to-rust px-6 py-3 text-white"
+      >
+        <div className="animate-ticker font-label text-label-md">
+          {[
+            'Pumas Cuttack is listed in Kalyani Nagar, Kataka, Odisha 753010.',
+            'Verified contact details are available on the Contact page.',
+            'No current announcement has been confirmed for publication.',
+          ].map((notice) => (
+            <span key={notice} className="pr-12">
+              {notice}
+            </span>
+          ))}
+          {[
+            'Pumas Cuttack is listed in Kalyani Nagar, Kataka, Odisha 753010.',
+            'Verified contact details are available on the Contact page.',
+            'No current announcement has been confirmed for publication.',
+          ].map((notice) => (
+            <span key={`copy-${notice}`} aria-hidden="true" className="pr-12">
+              {notice}
+            </span>
+          ))}
+        </div>
       </section>
       <section className="relative min-h-[540px] overflow-hidden bg-navy">
         <img
@@ -46,7 +68,7 @@ export default function HomePage() {
             </Link>
             <Link
               to="/events"
-              className="rounded bg-light-button-primary px-5 py-2.5 font-label text-label-lg text-white hover:bg-light-button-hover dark:bg-dark-button-primary"
+              className="rounded bg-gradient-to-r from-red to-rust px-5 py-2.5 font-label text-label-lg text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
             >
               Explore events ›
             </Link>
@@ -229,29 +251,37 @@ export default function HomePage() {
         {(content) => <HomeHighlights content={content} />}
       </VisitorContentState>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-6 py-section-y md:grid-cols-2">
-        <div>
-          <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
-            Questions?
-          </p>
-          <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            Find an answer
-          </h2>
-          <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            Read information about Wushu, training centres, and published events.
-          </p>
-          <Link to="/faqs" className="mt-4 inline-block font-label text-label-md underline">
-            Visit FAQs →
-          </Link>
-        </div>
-        <div className="rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
-          <h3 className="font-title text-title-lg">Association information</h3>
-          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            Verified contact channels are available on the Contact page.
-          </p>
-          <Link to="/contact" className="mt-4 inline-block font-label text-label-md underline">
-            Contact us →
-          </Link>
+      <section className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
+          <div>
+            <p className="font-label text-label-sm uppercase tracking-widest text-amber">
+              Questions?
+            </p>
+            <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
+              Find an answer
+            </h2>
+            <p className="mt-3 text-body-md text-pale">
+              Read information about Wushu, training centres, and published events.
+            </p>
+            <Link
+              to="/faqs"
+              className="mt-4 inline-block font-label text-label-md text-amber underline"
+            >
+              View all FAQs →
+            </Link>
+          </div>
+          <div className="rounded border border-darkline bg-raised/70 p-6 dark:border-dark-border-default dark:bg-dark-surface">
+            <h3 className="font-title text-title-lg">Association information</h3>
+            <p className="mt-2 text-body-md text-pale dark:text-dark-text-secondary">
+              Verified contact channels are available on the Contact page.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-4 inline-block font-label text-label-md text-amber underline"
+            >
+              Contact us →
+            </Link>
+          </div>
         </div>
       </section>
     </main>

@@ -141,7 +141,7 @@ export default function AboutPage() {
         <h2 className="font-headline text-headline-lg uppercase">Find a listed training centre</h2>
         <Link
           to="/dojos"
-          className="mt-5 inline-block rounded bg-light-button-primary px-5 py-3 font-label text-label-md text-white dark:bg-dark-button-primary"
+          className="mt-5 inline-block rounded bg-gradient-to-r from-red to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
         >
           Explore dojos
         </Link>

@@ -40,6 +40,18 @@ export function EventsCalendar({
   }
 
   const eventDates = new Set(events.map((event) => event.date));
+  const nextEvent = events
+    .filter((event) => event.date > isoDate(new Date(month.getFullYear(), month.getMonth() + 1, 0)))
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+  function jumpToNextEvent() {
+    if (!nextEvent) return;
+    const [year = 0, monthNumber = 1, day = 1] = nextEvent.date.split('-').map(Number);
+    setMonth(new Date(year, monthNumber - 1, 1));
+    const selected = isoDate(new Date(year, monthNumber - 1, day));
+    setSelectedDate(selected);
+    onSelect(selected);
+  }
   return (
     <section
       aria-label="Event calendar"
@@ -99,6 +111,19 @@ export function EventsCalendar({
           ),
         )}
       </div>
+      {nextEvent && (
+        <button
+          type="button"
+          onClick={jumpToNextEvent}
+          className="mt-4 font-label text-label-md text-light-accent-label underline dark:text-dark-accent-label"
+        >
+          Jump to{' '}
+          {formatMonth(
+            new Date(Number(nextEvent.date.slice(0, 4)), Number(nextEvent.date.slice(5, 7)) - 1, 1),
+          )}{' '}
+          ›
+        </button>
+      )}
       <p className="mt-4 text-label-md text-light-text-secondary dark:text-dark-text-secondary">
         Selected date: <time dateTime={selectedDate}>{selectedDate}</time>
       </p>

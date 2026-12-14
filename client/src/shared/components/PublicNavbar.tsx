@@ -61,6 +61,22 @@ export function PublicNavbar() {
                 >
                   {label}
                 </NavLink>
+                {to === '/about' && (
+                  <span className="absolute left-1/2 top-full mt-1 flex -translate-x-1/2 gap-1">
+                    <Link
+                      to="/about#about-association"
+                      aria-label="About Association"
+                      title="About Association"
+                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
+                    />
+                    <Link
+                      to="/about#about-wushu"
+                      aria-label="About Wushu"
+                      title="About Wushu"
+                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
+                    />
+                  </span>
+                )}
               </div>
             ))}
           </nav>

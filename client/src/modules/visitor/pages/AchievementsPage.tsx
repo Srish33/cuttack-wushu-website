@@ -31,18 +31,25 @@ export default function AchievementsPage() {
             );
             return (
               <>
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                  {(['gold', 'silver', 'bronze', 'total'] as const).map((medal) => (
-                    <div
-                      key={medal}
-                      className="rounded border border-light-border-default bg-light-surface p-5 text-center dark:border-dark-border-default dark:bg-dark-surface"
-                    >
-                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
-                        {medal} medals
-                      </p>
-                      <p className="mt-2 font-headline text-headline-lg">{stats[medal]}</p>
-                    </div>
-                  ))}
+                <div className="rounded bg-gradient-to-br from-navy via-raised to-night p-5 dark:from-dark-background-secondary dark:via-navy dark:to-night">
+                  <p className="font-label text-label-sm uppercase tracking-widest text-amber">
+                    Medal record summary
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                    {(['gold', 'silver', 'bronze', 'total'] as const).map((medal) => (
+                      <div
+                        key={medal}
+                        className={`p-5 text-center ${medal === 'total' ? 'rounded bg-amber text-navy' : 'rounded border border-darkline bg-raised/70 text-white dark:border-dark-border-default dark:bg-dark-surface'}`}
+                      >
+                        <p
+                          className={`font-label text-label-sm uppercase ${medal === 'total' ? 'text-navy' : 'text-amber'}`}
+                        >
+                          {medal} medals
+                        </p>
+                        <p className="mt-2 font-headline text-headline-lg">{stats[medal]}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
                   Totals are calculated from published individual results. No verified medal results

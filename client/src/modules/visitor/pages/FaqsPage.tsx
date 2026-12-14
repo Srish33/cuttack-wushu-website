@@ -96,7 +96,7 @@ export default function FaqsPage() {
             </label>
             <button
               type="submit"
-              className="rounded bg-light-button-primary px-4 py-3 font-label text-label-md text-white hover:bg-light-button-hover dark:bg-dark-button-primary"
+              className="rounded bg-gradient-to-r from-red to-rust px-4 py-3 font-label text-label-md text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
             >
               Send for review
             </button>
