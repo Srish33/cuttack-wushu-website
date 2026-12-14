@@ -75,20 +75,17 @@ export function ModalDialog({
         aria-labelledby="modal-heading"
         ref={dialogRef}
         tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded border border-light-border-default dark:border-dark-border-default bg-light-surface dark:bg-dark-surface p-6 shadow-lg"
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded border border-default bg-surface p-6 shadow-lg"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2
-            id="modal-heading"
-            className="font-headline text-headline-lg uppercase text-light-text-primary dark:text-dark-text-primary"
-          >
+          <h2 id="modal-heading" className="font-headline text-headline-lg uppercase text-primary ">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded border border-light-border-default dark:border-dark-border-default px-3 py-1 text-light-text-primary dark:text-dark-text-primary"
+            className="rounded border border-default px-3 py-1 text-primary "
           >
             ×
           </button>

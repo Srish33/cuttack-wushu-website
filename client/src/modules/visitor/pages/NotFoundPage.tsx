@@ -17,10 +17,7 @@ export default function NotFoundPage() {
           message="Check the address or return to the home page."
         />
         <div className="mt-6 text-center">
-          <Link
-            to="/"
-            className="font-label text-label-md uppercase text-light-accent-label underline dark:text-dark-accent-label"
-          >
+          <Link to="/" className="font-label text-label-md uppercase text-accent-label underline ">
             Return to home
           </Link>
         </div>

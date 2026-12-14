@@ -16,21 +16,18 @@ export function ShareModal({ onClose }: { onClose: () => void }) {
 
   return (
     <ModalDialog title="Share the website" onClose={onClose}>
-      <p className="text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+      <p className="text-body-md text-secondary ">
         Share public information from the Cuttack District Wushu Association.
       </p>
       <button
         type="button"
         onClick={copyLink}
-        className="mt-5 rounded bg-light-button-primary px-4 py-3 font-label text-label-md text-white hover:bg-light-button-hover dark:bg-dark-button-primary dark:hover:bg-dark-button-hover"
+        className="mt-5 rounded bg-button-primary px-4 py-3 font-label text-label-md text-white hover:bg-button-hover"
       >
         Copy page link
       </button>
       {message && (
-        <p
-          role="status"
-          className="mt-3 text-body-md text-light-text-primary dark:text-dark-text-primary"
-        >
+        <p role="status" className="mt-3 text-body-md text-primary ">
           {message}
         </p>
       )}

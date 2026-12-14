@@ -33,7 +33,7 @@ export function PublicNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-darkline bg-gradient-to-r from-navy via-raised to-navy text-white shadow-sm dark:border-dark-navy-border dark:from-night dark:via-navy dark:to-night">
+      <header className="sticky top-0 z-40 border-b border-raised bg-gradient-to-r from-header-gradient-from via-header-gradient-via to-header-gradient-to text-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
           <Link
             to="/"
@@ -41,7 +41,9 @@ export function PublicNavbar() {
             className="flex shrink-0 items-center gap-3"
           >
             <img
-              src="/assets/images/logo/cdwa-crest-logo.jpg"
+              src="/assets/images/logo/cdwa-crest-logo.webp"
+              width={96}
+              height={96}
               alt=""
               className="h-10 w-10 rounded-full bg-white object-cover"
             />
@@ -61,6 +63,22 @@ export function PublicNavbar() {
                 >
                   {label}
                 </NavLink>
+                {to === '/about' && (
+                  <span className="absolute left-1/2 top-full mt-1 flex -translate-x-1/2 gap-1">
+                    <Link
+                      to="/about#about-association"
+                      aria-label="About Association"
+                      title="About Association"
+                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
+                    />
+                    <Link
+                      to="/about#about-wushu"
+                      aria-label="About Wushu"
+                      title="About Wushu"
+                      className="h-1.5 w-1.5 rounded-full bg-pale/70 transition-colors hover:bg-amber"
+                    />
+                  </span>
+                )}
               </div>
             ))}
           </nav>
@@ -71,7 +89,7 @@ export function PublicNavbar() {
               aria-pressed={theme === 'dark'}
               title="Toggle light/dark theme"
               onClick={toggleTheme}
-              className="inline-flex h-10 w-10 items-center justify-center rounded border border-darkline bg-raised text-amber transition-colors duration-state-change hover:border-amber/60 hover:bg-navy dark:border-dark-navy-border dark:bg-dark-navy-raised dark:hover:bg-dark-background-primary"
+              className="inline-flex h-10 w-10 items-center justify-center rounded border border-raised bg-raised-surface text-amber transition-colors duration-state-change hover:border-amber/60 hover:bg-raised-hover"
             >
               <span className="material-symbols-outlined text-xl" aria-hidden="true">
                 {theme === 'light' ? 'dark_mode' : 'light_mode'}
@@ -80,7 +98,7 @@ export function PublicNavbar() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              className="hidden rounded border border-darkline bg-raised px-4 py-2 font-label text-label-lg text-white transition-colors duration-state-change hover:bg-navy dark:border-dark-navy-border dark:bg-dark-navy-raised dark:hover:bg-dark-background-primary sm:block"
+              className="hidden rounded border border-raised bg-raised-surface px-4 py-2 font-label text-label-lg text-white transition-colors duration-state-change hover:bg-raised-hover sm:block"
             >
               Share ›
             </button>
@@ -90,7 +108,7 @@ export function PublicNavbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded border border-darkline bg-raised text-white hover:bg-navy dark:border-dark-navy-border dark:bg-dark-navy-raised dark:hover:bg-dark-background-primary lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded border border-raised bg-raised-surface text-white hover:bg-raised-hover lg:hidden"
             >
               <span className="material-symbols-outlined" aria-hidden="true">
                 {menuOpen ? 'close' : 'menu'}
@@ -103,7 +121,7 @@ export function PublicNavbar() {
           aria-label="Mobile navigation"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className={`overflow-hidden border-darkline bg-gradient-to-b from-raised to-navy px-6 transition-[max-height,opacity,padding] duration-surface-enter dark:from-navy dark:to-night lg:hidden ${menuOpen ? 'max-h-96 border-t py-4 opacity-100' : 'pointer-events-none max-h-0 border-t-0 py-0 opacity-0'}`}
+          className={`overflow-hidden border-raised bg-gradient-to-b from-nav-gradient-from to-nav-gradient-to px-6 transition-[max-height,opacity,padding] duration-surface-enter lg:hidden ${menuOpen ? 'max-h-96 border-t py-4 opacity-100' : 'pointer-events-none max-h-0 border-t-0 py-0 opacity-0'}`}
         >
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 sm:grid-cols-3">
             {links.map(([label, to]) => (

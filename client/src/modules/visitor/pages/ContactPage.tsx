@@ -1,10 +1,15 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { PageIntro } from '../../../shared/components/PageIntro';
-import { submitEnquiry } from '../services/visitorService';
-import { validateEnquiry, type FormErrors } from '../utils/validateForms';
+import { Input } from '../../../shared/components/Input';
+import { Textarea } from '../../../shared/components/Textarea';
+import { VisitorContentState } from '../components/VisitorContentState';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getContactContent, submitEnquiry } from '../services/siteContentService';
+import { FORM_FIELD_LIMITS, validateEnquiry, type FormErrors } from '../utils/validateForms';
 
 export default function ContactPage() {
+  const state = useAsyncData(getContactContent);
   const [topic, setTopic] = useState('general');
   const [errors, setErrors] = useState<FormErrors>({});
   const [message, setMessage] = useState('');
@@ -18,113 +23,120 @@ export default function ContactPage() {
     try {
       await submitEnquiry(values);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to submit your enquiry.');
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : (state.data?.form.fallbackErrorMessage ?? 'Unable to submit your enquiry.'),
+      );
     }
   }
 
+  if (!state.data)
+    return (
+      <main>
+        <VisitorContentState state={state}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const contact = state.data;
   return (
     <main>
       <PageIntro
-        eyebrow="Get in touch"
-        title="Contact the association"
-        description="Use the verified public contact details below or prepare an enquiry. Form delivery will be enabled with the visitor API."
+        eyebrow={contact.intro.eyebrow}
+        title={contact.intro.title}
+        description={contact.intro.description}
         dark
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-5">
-          <article className="rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
-            <h2 className="font-title text-title-lg">General Secretary</h2>
-            <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-              <a href="tel:+918908517326">+91 89085 17326</a>
+          <article className="rounded border border-default bg-surface p-6 ">
+            <h2 className="font-title text-title-lg">{contact.secretary.heading}</h2>
+            <p className="mt-3 text-body-md text-secondary ">
+              <a href={contact.secretary.phoneHref}>{contact.secretary.phoneLabel}</a>
             </p>
-            <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-              <a href="mailto:prasadnayak2941@gmail.com">prasadnayak2941@gmail.com</a>
+            <p className="mt-2 text-body-md text-secondary ">
+              <a href={contact.secretary.emailHref}>{contact.secretary.emailLabel}</a>
             </p>
           </article>
           <iframe
-            title="Map showing Cuttack, Odisha"
-            src="https://maps.google.com/maps?q=Cuttack%2C%20Odisha%2C%20India&output=embed"
+            title={contact.map.title}
+            src={contact.map.embedSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-64 w-full rounded border border-light-border-default dark:border-dark-border-default"
+            className="h-64 w-full rounded border border-default "
           />
-          <article className="rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
-            <h2 className="font-title text-title-lg">Location</h2>
-            <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-              Cuttack, Odisha, India
-            </p>
+          <article className="rounded border border-default bg-surface p-6 ">
+            <h2 className="font-title text-title-lg">{contact.location.heading}</h2>
+            <p className="mt-2 text-body-md text-secondary ">{contact.location.addressLabel}</p>
             <a
               className="mt-3 inline-block font-label text-label-md underline"
-              href="https://www.google.com/maps/search/?api=1&query=Cuttack%2C+Odisha%2C+India"
+              href={contact.location.mapsHref}
               target="_blank"
               rel="noreferrer"
             >
-              Open Cuttack in Maps →
+              {contact.location.mapsLabel}
             </a>
           </article>
-          <p className="text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            A specific association office address and verified social media links are not available
-            yet. View the{' '}
-            <Link to="/dojos" className="underline">
-              public dojo listing
+          <p className="text-body-md text-secondary ">
+            {contact.location.noteText}{' '}
+            <Link to={contact.location.noteLinkHref} className="underline">
+              {contact.location.noteLinkLabel}
             </Link>{' '}
-            for training-centre details.
+            {contact.location.noteSuffix}
           </p>
         </div>
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface"
+          className="rounded border border-default bg-surface p-6 "
         >
-          <h2 className="font-headline text-headline-md uppercase">Send an enquiry</h2>
-          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            Fields marked required are validated in your browser. The submission service is not
-            connected yet.
-          </p>
+          <h2 className="font-headline text-headline-md uppercase">{contact.form.heading}</h2>
+          <p className="mt-2 text-body-md text-secondary ">{contact.form.description}</p>
           <div className="mt-6 grid gap-4">
-            <Field label="Your name" error={errors.name}>
-              <input
+            <Field label={contact.form.nameLabel} error={errors.name}>
+              <Input
                 required
                 minLength={2}
+                maxLength={FORM_FIELD_LIMITS.name}
                 autoComplete="name"
                 value={values.name}
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
               />
             </Field>
-            <Field label="Email address" error={errors.email}>
-              <input
+            <Field label={contact.form.emailLabel} error={errors.email}>
+              <Input
                 required
                 type="email"
+                maxLength={FORM_FIELD_LIMITS.email}
                 autoComplete="email"
                 value={values.email}
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
               />
             </Field>
             <label className="font-label text-label-md">
-              Enquiry topic
+              {contact.form.topicLabel}
               <select
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
-                className="mt-2 block w-full rounded border-light-border-default bg-light-background-primary dark:border-dark-border-default dark:bg-dark-background-secondary"
+                className="mt-2 block w-full rounded border-default bg-input "
               >
-                <option value="general">General</option>
-                <option value="dojo">Training centre</option>
-                <option value="media">Media and website</option>
+                {contact.form.topics.map((topicOption) => (
+                  <option key={topicOption.value} value={topicOption.value}>
+                    {topicOption.label}
+                  </option>
+                ))}
               </select>
             </label>
             {topic === 'dojo' && (
               <label className="font-label text-label-md">
-                Training centre
-                <input
-                  className="mt-2 block w-full rounded border-light-border-default bg-light-background-primary dark:border-dark-border-default dark:bg-dark-background-secondary"
-                  placeholder="For example, Pumas Cuttack"
-                />
+                {contact.form.trainingCentreLabel}
+                <Input className="mt-2" placeholder={contact.form.trainingCentrePlaceholder} />
               </label>
             )}
-            <Field label="Message" error={errors.message}>
-              <textarea
+            <Field label={contact.form.messageLabel} error={errors.message}>
+              <Textarea
                 required
                 minLength={10}
+                maxLength={FORM_FIELD_LIMITS.message}
                 rows={5}
                 value={values.message}
                 onChange={(event) => setValues({ ...values, message: event.target.value })}
@@ -132,15 +144,12 @@ export default function ContactPage() {
             </Field>
             <button
               type="submit"
-              className="justify-self-start rounded bg-light-button-primary px-5 py-3 font-label text-label-md text-white hover:bg-light-button-hover dark:bg-dark-button-primary dark:hover:bg-dark-button-hover"
+              className="justify-self-start rounded bg-gradient-to-r from-button-primary to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
             >
-              Submit enquiry
+              {contact.form.submitLabel}
             </button>
             {message && (
-              <p
-                role="alert"
-                className="text-body-md text-light-button-primary dark:text-dark-accent-label"
-              >
+              <p role="alert" className="text-body-md text-form-error">
                 {message}
               </p>
             )}
@@ -155,16 +164,8 @@ function Field({ label, error, children }: { label: string; error?: string; chil
   return (
     <label className="font-label text-label-md">
       {label}
-      {children && (
-        <div className="mt-2 [&_input]:block [&_input]:w-full [&_input]:rounded [&_input]:border-light-border-default [&_input]:bg-light-background-primary [&_input]:dark:border-dark-border-default [&_input]:dark:bg-dark-background-secondary [&_textarea]:block [&_textarea]:w-full [&_textarea]:rounded [&_textarea]:border-light-border-default [&_textarea]:bg-light-background-primary [&_textarea]:dark:border-dark-border-default [&_textarea]:dark:bg-dark-background-secondary">
-          {children}
-        </div>
-      )}
-      {error && (
-        <span className="mt-1 block text-body-md text-light-button-primary dark:text-dark-accent-label">
-          {error}
-        </span>
-      )}
+      {children && <div className="mt-2">{children}</div>}
+      {error && <span className="mt-1 block text-body-md text-error ">{error}</span>}
     </label>
   );
 }

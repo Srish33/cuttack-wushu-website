@@ -1,12 +1,14 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getEventBySlug } from '../services/eventsService';
 
 export default function EventDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getEventBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -17,8 +19,7 @@ export default function EventDetailsPage() {
       />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const event = content.events.find((item) => item.slug === slug);
+          {(event) => {
             if (!event)
               return (
                 <EmptyState
@@ -30,16 +31,16 @@ export default function EventDetailsPage() {
               <article>
                 <img
                   src={event.image}
+                  width={event.imageWidth}
+                  height={event.imageHeight}
                   alt=""
                   className="max-h-[480px] w-full rounded object-cover"
                 />
-                <p className="mt-6 font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                <p className="mt-6 font-label text-label-sm uppercase text-accent-label ">
                   {event.category} · {event.date}
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{event.title}</h2>
-                <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                  {event.description}
-                </p>
+                <p className="mt-4 text-body-lg text-secondary ">{event.description}</p>
                 {event.subEvents.length > 0 && (
                   <ul className="mt-6 space-y-3">
                     {event.subEvents.map((subEvent) => (

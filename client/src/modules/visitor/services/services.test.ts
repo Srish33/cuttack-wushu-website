@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { getAchievementBySlug, listAchievements } from './achievementsService';
+import { getDojoBySlug, listDojos } from './dojosService';
+import { getEventBySlug, getEventSubEvent, listEvents } from './eventsService';
+import { listFaqs, submitVisitorQuestion } from './faqsService';
+import { getAlbumBySlug, getVideoBySlug, listAlbums, listVideos } from './galleryService';
+import { getNewsArticleBySlug, listNews } from './newsService';
+import {
+  getAboutContent,
+  getContactContent,
+  getGalleryContent,
+  getHomeContent,
+  submitEnquiry,
+} from './siteContentService';
+
+describe('visitor services', () => {
+  it('lists dojos and finds a dojo by slug', async () => {
+    const dojos = await listDojos();
+    expect(dojos.map((dojo) => dojo.slug)).toContain('pumas-cuttack');
+    expect((await getDojoBySlug('pumas-cuttack'))?.name).toBe('Pumas Cuttack');
+    expect(await getDojoBySlug('unknown-dojo')).toBeNull();
+  });
+
+  it('lists achievements and finds a record by slug', async () => {
+    const achievements = await listAchievements();
+    expect(achievements.length).toBeGreaterThan(0);
+    expect((await getAchievementBySlug('19th-sub-junior-national-2019'))?.year).toBe('2019');
+    expect(await getAchievementBySlug('unknown-record')).toBeNull();
+  });
+
+  it('lists news and finds an article by slug', async () => {
+    const news = await listNews();
+    expect(news.map((item) => item.slug)).toContain('32nd-odisha-state-championship');
+    expect((await getNewsArticleBySlug('32nd-odisha-state-championship'))?.category).toBe(
+      'Championship',
+    );
+    expect(await getNewsArticleBySlug('unknown-article')).toBeNull();
+  });
+
+  it('returns null for unknown events and sub-events', async () => {
+    expect(await listEvents()).toEqual([]);
+    expect(await getEventBySlug('unknown-event')).toBeNull();
+    expect(await getEventSubEvent('unknown-event', 'unknown-sub-event')).toBeNull();
+  });
+
+  it('lists albums and videos and finds each by slug', async () => {
+    const albums = await listAlbums();
+    expect(albums[0]?.slug).toBe('championship-moments');
+    expect(albums[0]?.photos).toHaveLength(7);
+    expect((await getAlbumBySlug('championship-moments'))?.title).toBe('Championship Moments');
+    expect(await getAlbumBySlug('unknown-album')).toBeNull();
+    expect((await listVideos()).map((video) => video.slug)).toContain('wushu-highlights');
+    expect((await getVideoBySlug('wushu-highlights'))?.title).toBe('Wushu Highlights');
+    expect(await getVideoBySlug('unknown-video')).toBeNull();
+  });
+
+  it('lists FAQs and rejects an unconnected question submission', async () => {
+    expect(await listFaqs()).toHaveLength(5);
+    await expect(
+      submitVisitorQuestion({
+        name: 'Visitor',
+        email: 'visitor@example.com',
+        question: 'I would like to know more.',
+      }),
+    ).rejects.toThrow('Question submission is not connected yet.');
+  });
+
+  it('returns each site-content area and rejects an unconnected enquiry', async () => {
+    expect((await getHomeContent()).hero.title).toBe('Discipline in motion');
+    expect((await getAboutContent()).intro.title).toBe('About the association');
+    expect((await getContactContent()).secretary.phoneLabel).toBe('+91 89085 17326');
+    expect((await getGalleryContent()).intro.title).toBe('Wushu, in every frame.');
+    await expect(
+      submitEnquiry({
+        name: 'Visitor',
+        email: 'visitor@example.com',
+        message: 'I would like to know more.',
+      }),
+    ).rejects.toThrow('Enquiry submission is not connected yet.');
+  });
+});

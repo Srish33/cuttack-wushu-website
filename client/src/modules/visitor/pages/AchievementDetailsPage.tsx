@@ -1,12 +1,14 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getAchievementBySlug } from '../services/achievementsService';
 
 export default function AchievementDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getAchievementBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -17,8 +19,7 @@ export default function AchievementDetailsPage() {
       />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const record = content.achievements.find((item) => item.slug === slug);
+          {(record) => {
             if (!record)
               return (
                 <EmptyState
@@ -30,23 +31,23 @@ export default function AchievementDetailsPage() {
               <article>
                 <img
                   src={record.image}
+                  width={record.imageWidth}
+                  height={record.imageHeight}
                   alt=""
                   className="max-h-[520px] w-full rounded object-cover"
                 />
-                <p className="mt-6 font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                <p className="mt-6 font-label text-label-sm uppercase text-accent-label ">
                   {record.year}
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{record.title}</h2>
-                <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                  {record.description}
-                </p>
-                <dl className="mt-6 grid gap-4 rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface sm:grid-cols-2">
+                <p className="mt-4 text-body-lg text-secondary ">{record.description}</p>
+                <dl className="mt-6 grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-2">
                   <Info label="Competition level" value="Pending verification" />
                   <Info label="Age division" value="Pending verification" />
                   <Info label="Discipline" value={record.discipline} />
                   <Info label="Medal result" value={record.medal ?? 'Not confirmed'} />
                 </dl>
-                <p className="mt-5 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                <p className="mt-5 text-body-md text-secondary ">
                   Athlete names and individual results are not published because verified records
                   are unavailable.
                 </p>
@@ -69,9 +70,7 @@ function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="font-label text-label-md">{label}</dt>
-      <dd className="mt-1 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-        {value}
-      </dd>
+      <dd className="mt-1 text-body-md text-secondary ">{value}</dd>
     </div>
   );
 }

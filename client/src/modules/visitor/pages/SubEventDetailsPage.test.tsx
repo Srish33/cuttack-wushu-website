@@ -1,39 +1,29 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { getEventSubEvent } from '../services/eventsService';
+import type { CalendarEvent, EventSubEvent } from '../types/content';
 import SubEventDetailsPage from './SubEventDetailsPage';
 
-vi.mock('../hooks/useVisitorContent', () => ({
-  useVisitorContent: () => ({
-    isLoading: false,
-    error: null,
-    data: {
-      dojos: [],
-      achievements: [],
-      news: [],
-      events: [
-        {
-          slug: 'verified-event',
-          title: 'Verified event',
-          date: '2025-01-01',
-          category: 'Competition',
-          description: 'Parent event description',
-          image: '',
-          subEvents: [
-            {
-              slug: 'sanda-finals',
-              title: 'Sanda finals',
-              description: 'Verified session details.',
-            },
-          ],
-        },
-      ],
-      albums: [],
-      videos: [],
-      faqs: [],
-    },
-  }),
+vi.mock('../services/eventsService', () => ({
+  getEventSubEvent: vi.fn(),
 }));
+
+const event: CalendarEvent = {
+  slug: 'verified-event',
+  title: 'Verified event',
+  date: '2025-01-01',
+  category: 'Competition',
+  description: 'Parent event description',
+  image: '',
+  subEvents: [],
+};
+
+const subEvent: EventSubEvent = {
+  slug: 'sanda-finals',
+  title: 'Sanda finals',
+  description: 'Verified session details.',
+};
 
 function renderSubEvent(subSlug: string) {
   return render(
@@ -46,6 +36,10 @@ function renderSubEvent(subSlug: string) {
 }
 
 describe('SubEventDetailsPage', () => {
+  beforeEach(() => {
+    vi.mocked(getEventSubEvent).mockResolvedValue({ event, subEvent });
+  });
+
   it('renders only the verified sub-event details', async () => {
     renderSubEvent('sanda-finals');
     expect(await screen.findByRole('heading', { name: 'Sanda finals' })).toBeInTheDocument();
@@ -53,6 +47,7 @@ describe('SubEventDetailsPage', () => {
   });
 
   it('does not render a sub-event title from an unverified URL slug', async () => {
+    vi.mocked(getEventSubEvent).mockResolvedValue(null);
     renderSubEvent('invented-division');
     expect(await screen.findByRole('heading', { name: 'Sub-event not found' })).toBeInTheDocument();
     expect(screen.queryByText('Invented division')).not.toBeInTheDocument();

@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listVideos } from '../services/galleryService';
+import { listNews } from '../services/newsService';
 
 export default function NewsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listNews);
+  const videosState = useAsyncData(listVideos);
   const [category, setCategory] = useState('all');
   const [year, setYear] = useState('all');
   const categories = useMemo(
-    () => (state.data ? [...new Set(state.data.news.map((item) => item.category))] : []),
+    () => (state.data ? [...new Set(state.data.map((item) => item.category))] : []),
     [state.data],
   );
   const years = useMemo(
@@ -18,7 +21,7 @@ export default function NewsPage() {
       state.data
         ? [
             ...new Set(
-              state.data.news
+              state.data
                 .map((item) => item.dateLabel.slice(-4))
                 .filter((item) => /^\d{4}$/.test(item)),
             ),
@@ -35,11 +38,11 @@ export default function NewsPage() {
         dark
       />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <div className="mb-8 rounded border-l-4 border-gold bg-light-surface p-5 dark:bg-dark-surface">
-          <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+        <div className="mb-8 rounded border-l-4 border-gold bg-surface p-5 ">
+          <p className="font-label text-label-sm uppercase text-accent-label ">
             Official announcements
           </p>
-          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+          <p className="mt-2 text-body-md text-secondary ">
             No current announcement has been confirmed for publication.
           </p>
         </div>
@@ -50,7 +53,7 @@ export default function NewsPage() {
               aria-label="Filter news by category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
-              className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+              className="ml-2 rounded border-default bg-surface "
             >
               <option value="all">All categories</option>
               {categories.map((item) => (
@@ -64,7 +67,7 @@ export default function NewsPage() {
               aria-label="Filter news by year"
               value={year}
               onChange={(event) => setYear(event.target.value)}
-              className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+              className="ml-2 rounded border-default bg-surface "
             >
               <option value="all">All years</option>
               {years.map((item) => (
@@ -74,8 +77,8 @@ export default function NewsPage() {
           </label>
         </div>
         <VisitorContentState state={state}>
-          {(content) => {
-            const articles = content.news.filter(
+          {(news) => {
+            const articles = news.filter(
               (item) =>
                 (category === 'all' || item.category === category) &&
                 (year === 'all' || item.dateLabel.endsWith(year)),
@@ -86,22 +89,22 @@ export default function NewsPage() {
                   <Link
                     key={item.slug}
                     to={`/news/${item.slug}`}
-                    className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                    className="overflow-hidden rounded border border-default bg-surface "
                   >
                     <img
                       src={item.image}
+                      width={item.imageWidth}
+                      height={item.imageHeight}
                       alt=""
                       loading="lazy"
                       className="h-64 w-full object-cover"
                     />
                     <div className="p-6">
-                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                      <p className="font-label text-label-sm uppercase text-accent-label ">
                         {item.category} · {item.dateLabel}
                       </p>
                       <h2 className="mt-2 font-title text-title-lg">{item.title}</h2>
-                      <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {item.summary}
-                      </p>
+                      <p className="mt-3 text-body-md text-secondary ">{item.summary}</p>
                       <span className="mt-4 inline-block font-label text-label-md underline">
                         Read update →
                       </span>
@@ -117,24 +120,24 @@ export default function NewsPage() {
             );
           }}
         </VisitorContentState>
-        <section className="mt-14 border-t border-light-border-default pt-8 dark:border-dark-border-default">
+        <section className="mt-14 border-t border-default pt-8 ">
           <h2 className="font-headline text-headline-lg uppercase">Highlight videos</h2>
-          <VisitorContentState state={state}>
-            {(content) =>
-              content.videos.length ? (
+          <VisitorContentState state={videosState}>
+            {(videos) =>
+              videos.length ? (
                 <div className="mt-4 flex flex-wrap gap-4">
-                  {content.videos.map((video) => (
+                  {videos.map((video) => (
                     <Link
                       key={video.slug}
                       to={`/gallery/videos/${video.slug}`}
-                      className="rounded border border-light-border-default bg-light-surface p-5 font-title text-title-md dark:border-dark-border-default dark:bg-dark-surface"
+                      className="rounded border border-default bg-surface p-5 font-title text-title-md "
                     >
                       {video.title} <span className="font-label text-label-sm">→</span>
                     </Link>
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                <p className="mt-3 text-body-md text-secondary ">
                   No verified highlight videos are available.
                 </p>
               )

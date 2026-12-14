@@ -1,12 +1,14 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { Input } from '../../../shared/components/Input';
 import { PageIntro } from '../../../shared/components/PageIntro';
+import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
-import { submitVisitorQuestion } from '../services/visitorService';
-import { validateQuestion, type FormErrors } from '../utils/validateForms';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { listFaqs, submitVisitorQuestion } from '../services/faqsService';
+import { FORM_FIELD_LIMITS, validateQuestion, type FormErrors } from '../utils/validateForms';
 
 export default function FaqsPage() {
-  const state = useVisitorContent();
+  const state = useAsyncData(listFaqs);
   const [topic, setTopic] = useState('All topics');
   const [values, setValues] = useState({ name: '', email: '', question: '' });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -14,7 +16,7 @@ export default function FaqsPage() {
   const topics = useMemo(
     () =>
       state.data
-        ? ['All topics', ...new Set(state.data.faqs.map((item) => item.topic))]
+        ? ['All topics', ...new Set(state.data.map((item) => item.topic))]
         : ['All topics'],
     [state.data],
   );
@@ -43,68 +45,62 @@ export default function FaqsPage() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="self-start rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface"
+          className="self-start rounded border border-default bg-surface p-6 "
         >
-          <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
-            Ask a question
-          </p>
+          <p className="font-label text-label-sm uppercase text-accent-label ">Ask a question</p>
           <h2 className="mt-2 font-title text-title-lg">Send a question</h2>
-          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+          <p className="mt-2 text-body-md text-secondary ">
             Questions are intended for moderation before publication. Submission is not connected
             yet.
           </p>
           <div className="mt-5 space-y-4">
             <label className="block font-label text-label-md">
               Name
-              <input
+              <Input
                 required
                 minLength={2}
+                maxLength={FORM_FIELD_LIMITS.name}
                 value={values.name}
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
-                className="mt-2 block w-full rounded border-light-border-default bg-light-background-primary dark:border-dark-border-default dark:bg-dark-background-secondary"
+                className="mt-2"
               />
-              {errors.name && (
-                <span className="text-body-md text-light-button-primary">{errors.name}</span>
-              )}
+              {errors.name && <span className="text-body-md text-error">{errors.name}</span>}
             </label>
             <label className="block font-label text-label-md">
               Email
-              <input
+              <Input
                 required
                 type="email"
+                maxLength={FORM_FIELD_LIMITS.email}
                 value={values.email}
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
-                className="mt-2 block w-full rounded border-light-border-default bg-light-background-primary dark:border-dark-border-default dark:bg-dark-background-secondary"
+                className="mt-2"
               />
-              {errors.email && (
-                <span className="text-body-md text-light-button-primary">{errors.email}</span>
-              )}
+              {errors.email && <span className="text-body-md text-error">{errors.email}</span>}
             </label>
             <label className="block font-label text-label-md">
               Your question
-              <textarea
+              <Textarea
                 required
                 minLength={10}
+                maxLength={FORM_FIELD_LIMITS.question}
                 rows={4}
                 value={values.question}
                 onChange={(event) => setValues({ ...values, question: event.target.value })}
-                className="mt-2 block w-full rounded border-light-border-default bg-light-background-primary dark:border-dark-border-default dark:bg-dark-background-secondary"
+                className="mt-2"
               />
               {errors.question && (
-                <span className="text-body-md text-light-button-primary">{errors.question}</span>
+                <span className="text-body-md text-error">{errors.question}</span>
               )}
             </label>
             <button
               type="submit"
-              className="rounded bg-light-button-primary px-4 py-3 font-label text-label-md text-white hover:bg-light-button-hover dark:bg-dark-button-primary"
+              className="rounded bg-gradient-to-r from-button-primary to-rust px-4 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
             >
               Send for review
             </button>
             {message && (
-              <p
-                role="alert"
-                className="text-body-md text-light-button-primary dark:text-dark-accent-label"
-              >
+              <p role="alert" className="text-body-md text-form-error">
                 {message}
               </p>
             )}
@@ -118,30 +114,26 @@ export default function FaqsPage() {
                 key={item}
                 aria-pressed={topic === item}
                 onClick={() => setTopic(item)}
-                className={`rounded-full border px-4 py-2 font-label text-label-md ${topic === item ? 'border-navy bg-navy text-white dark:border-amber dark:bg-amber dark:text-navy' : 'border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface'}`}
+                className={`rounded-full border px-4 py-2 font-label text-label-md ${topic === item ? 'border-selected-border bg-selected-background text-selected-text' : 'border-default bg-surface'}`}
               >
                 {item}
               </button>
             ))}
           </div>
           <VisitorContentState state={state}>
-            {(content) => {
-              const entries = content.faqs.filter(
-                (item) => topic === 'All topics' || item.topic === topic,
-              );
+            {(faqs) => {
+              const entries = faqs.filter((item) => topic === 'All topics' || item.topic === topic);
               return (
                 <div className="space-y-3">
                   {entries.map((item) => (
                     <details
                       key={item.question}
-                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
+                      className="rounded border border-default bg-surface p-5 "
                     >
                       <summary className="cursor-pointer font-title text-title-md">
                         {item.question}
                       </summary>
-                      <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {item.answer}
-                      </p>
+                      <p className="mt-4 text-body-md text-secondary ">{item.answer}</p>
                     </details>
                   ))}
                 </div>

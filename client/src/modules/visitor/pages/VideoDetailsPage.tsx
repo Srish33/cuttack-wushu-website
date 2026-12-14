@@ -1,13 +1,15 @@
+import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { YouTubeEmbed } from '../../../shared/components/YouTubeEmbed';
 import { VisitorContentState } from '../components/VisitorContentState';
-import { useVisitorContent } from '../hooks/useVisitorContent';
+import { useAsyncData } from '../hooks/useAsyncData';
+import { getVideoBySlug } from '../services/galleryService';
 
 export default function VideoDetailsPage() {
   const { slug = '' } = useParams();
-  const state = useVisitorContent();
+  const state = useAsyncData(useCallback(() => getVideoBySlug(slug), [slug]));
   return (
     <main>
       <PageIntro
@@ -18,16 +20,13 @@ export default function VideoDetailsPage() {
       />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
-          {(content) => {
-            const video = content.videos.find((item) => item.slug === slug);
+          {(video) => {
             if (!video)
               return <EmptyState title="Video not found" message="This video is not available." />;
             return (
               <article>
                 <h2 className="font-headline text-headline-lg uppercase">{video.title}</h2>
-                <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                  {video.description}
-                </p>
+                <p className="mt-3 text-body-md text-secondary ">{video.description}</p>
                 <div className="mt-6">
                   {video.videoId ? (
                     <YouTubeEmbed videoId={video.videoId} title={video.title} />
