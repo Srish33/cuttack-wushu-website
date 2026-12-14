@@ -28,7 +28,7 @@
 
 - **Frontend (`client/src/`):**
   - `app/` — `layouts/`, `providers/`, `router/`. Keep layouts separate from page content.
-  - `modules/visitor/` — Public visitor `pages/`, `components/`, `sections/`, `hooks/`, `services/`, `types/`.
+  - `modules/visitor/` — Public visitor `pages/`, `components/`, `sections/`, `hooks/`, `data/`, `services/`, `types/`.
   - `modules/association-admin/` — Admin `pages/`, `components/`, `sections/`, `hooks/`, `services/`, `types/` (M3–M4).
   - `shared/` — Cross-module `components/`, `hooks/`, `utils/`, `constants/`, `permissions/`, `types/`. Never duplicate components across modules.
   - `themes/` — `tokens/`, `light/`, `dark/`, `index.ts`. All theme configuration and CSS variables live here.
@@ -38,6 +38,7 @@
   - `shared/` — `permissions/`, `middleware/`, `errors/`, `utils/`.
   - `config/` — Environment validation (`env.ts`) and adapters.
   - `app.ts` & `index.ts` — Express app factory separated from TCP server startup.
+- **Service architecture (frontend):** One service per content area under `modules/visitor/services/`, exposing list and by-slug fetch functions. Only files inside `services/` may import from `data/`; pages and components must consume content exclusively through services.
 
 ---
 
@@ -54,7 +55,8 @@
 
 - Break pages into small, single-responsibility sections and reusable components; avoid monolithic page files and prop drilling.
 - Keep business logic and API adapters out of presentational components.
-- Zero hardcoded colour values scattered in components; use design tokens / Tailwind semantic theme classes (`DESIGN.md` and `src/themes/`).
+- **Content separation:** Components must contain no hardcoded content — no literal sentences, headings, image paths, or link lists in JSX. All content lives in `modules/visitor/data/` and reaches pages through a service.
+- Zero hardcoded colour values scattered in components; use design tokens / Tailwind semantic theme classes (`DESIGN.md` and `src/themes/`). Always use semantic colour classes mapped to theme tokens; never introduce paired `light-*` and `dark:*` classes.
 - Avoid unnecessary dependencies, dead code, unused imports, or duplicated logic.
 - Comment **why**, not **what**.
 - Never commit `.env` files or real credentials; keep `.env.example` updated.
@@ -70,6 +72,7 @@
 - **Permission source of truth:** `server/src/shared/permissions/permissions.ts` is authoritative. The client copy (`client/src/shared/permissions/permissions.ts`) must mirror it identifier-for-identifier. Always modify the server file first, synchronize the client file if necessary, then run `npm run ci` — its `check:permissions` step (`scripts/check-permissions.mjs`) fails on any missing, additional, duplicate, or mismatched identifier.
 - Enforce authorization on the backend for every protected route; frontend guards are UX-only.
 - Validate all inputs with Zod on the backend before persistence.
+- **Form field limits:** Every form field must have an appropriate `maxLength` (frontend limits live in `FORM_FIELD_LIMITS` in `validateForms.ts`). The backend must enforce exactly the same limits through server-side Zod validation — frontend limits are UX-only.
 - **Privacy rule (Dojos):** Never display instructor/coach names on public Dojo cards, modals, or detail views.
 
 ---
@@ -80,6 +83,8 @@
 - Store all static images in `client/public/assets/images/<category>/` separated from React source code; never embed large images in source files.
 - **Never fabricate:** association history, athlete names, medal counts, achievements, dojo addresses, phone numbers/emails, championship records, or official names. Use clearly labelled placeholders where verified facts are unavailable.
 - **Image authenticity:** Never present illustrative/AI-generated Stitch visuals as genuine historical CDWA photographs, and never silently substitute missing assets (`docs/assets/asset-inventory.md`).
+- **Image optimisation:** All photos must be WebP, under 150 KB (hero images under 250 KB), and rendered with explicit `width` and `height` attributes. The first image on each page must use `fetchPriority="high"` (remaining images stay lazy-loaded per §8).
+- **No unused images:** Every image file in the repository must be used by the site; delete unused images rather than keeping them.
 
 ---
 
@@ -94,7 +99,8 @@
 ## 9. Git Workflow, Testing & Milestone Verification
 
 - **Branches:** Never commit or push directly to `main`. Work on milestone/feature branches (e.g., `milestone-0/project-foundation`, `milestone-1/public-website`) and merge via review/PR.
-- **Commit messages:** Short conventional commits (e.g. `feat: add gallery albums`). Use correct verb forms — "Implement", never "Implementated".
+- **Commit messages:** Make small, focused commits using short conventional commit messages (e.g. `feat: add gallery albums`). Use correct verb forms — "Implement", never "Implementated".
+- **Pull requests:** Maintain one pull request per milestone. Never merge before `npm run ci` passes and a fresh-agent review is complete (see Milestone Cycle below).
 - **Single CI Gate:** `npm run ci` must pass before any review or merge:
   1. `npm run lint`
   2. `npm run format:check`
