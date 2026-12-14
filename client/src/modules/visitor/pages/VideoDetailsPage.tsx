@@ -26,9 +26,7 @@ export default function VideoDetailsPage() {
             return (
               <article>
                 <h2 className="font-headline text-headline-lg uppercase">{video.title}</h2>
-                <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                  {video.description}
-                </p>
+                <p className="mt-3 text-body-md text-secondary ">{video.description}</p>
                 <div className="mt-6">
                   {video.videoId ? (
                     <YouTubeEmbed videoId={video.videoId} title={video.title} />

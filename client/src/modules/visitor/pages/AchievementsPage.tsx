@@ -32,7 +32,7 @@ export default function AchievementsPage() {
             );
             return (
               <>
-                <div className="rounded bg-gradient-to-br from-navy via-raised to-night p-5 dark:from-dark-background-secondary dark:via-navy dark:to-night">
+                <div className="rounded bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to p-5">
                   <p className="font-label text-label-sm uppercase tracking-widest text-amber">
                     Medal record summary
                   </p>
@@ -40,7 +40,7 @@ export default function AchievementsPage() {
                     {(['gold', 'silver', 'bronze', 'total'] as const).map((medal) => (
                       <div
                         key={medal}
-                        className={`p-5 text-center ${medal === 'total' ? 'rounded bg-amber text-navy' : 'rounded border border-darkline bg-raised/70 text-white dark:border-dark-border-default dark:bg-dark-surface'}`}
+                        className={`p-5 text-center ${medal === 'total' ? 'rounded bg-amber text-navy' : 'rounded border border-raised bg-medal-surface text-white'}`}
                       >
                         <p
                           className={`font-label text-label-sm uppercase ${medal === 'total' ? 'text-navy' : 'text-amber'}`}
@@ -52,7 +52,7 @@ export default function AchievementsPage() {
                     ))}
                   </div>
                 </div>
-                <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                <p className="mt-4 text-body-md text-secondary ">
                   Totals are calculated from published individual results. No verified medal results
                   are currently available.
                 </p>
@@ -67,7 +67,7 @@ export default function AchievementsPage() {
                       type="button"
                       aria-pressed={filter === name}
                       onClick={() => setFilter(name)}
-                      className={`rounded border px-4 py-2 font-label text-label-md ${filter === name ? 'border-navy bg-navy text-white dark:border-amber dark:bg-amber dark:text-navy' : 'border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface'}`}
+                      className={`rounded border px-4 py-2 font-label text-label-md ${filter === name ? 'border-selected-border bg-selected-background text-selected-text' : 'border-default bg-surface'}`}
                     >
                       {name}
                     </button>
@@ -95,9 +95,9 @@ export default function AchievementsPage() {
             );
           }}
         </VisitorContentState>
-        <section className="mt-14 border-t border-light-border-default pt-8 dark:border-dark-border-default">
+        <section className="mt-14 border-t border-default pt-8 ">
           <h2 className="font-headline text-headline-lg uppercase">Association milestones</h2>
-          <p className="mt-3 max-w-3xl text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+          <p className="mt-3 max-w-3xl text-body-md text-secondary ">
             In 1994, Cuttack hosted India’s inaugural Sub-Junior and Junior National Wushu
             Championships.
           </p>
@@ -112,9 +112,7 @@ export default function AchievementsPage() {
             alt=""
             className="h-52 w-full rounded object-cover"
           />
-          <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            {selected.description}
-          </p>
+          <p className="mt-4 text-body-md text-secondary ">{selected.description}</p>
           <Link
             to={`/achievements/${selected.slug}`}
             onClick={() => setSelected(null)}
@@ -130,7 +128,7 @@ export default function AchievementsPage() {
 
 function AchievementCard({ item, onPreview }: { item: Achievement; onPreview: () => void }) {
   return (
-    <article className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface">
+    <article className="overflow-hidden rounded border border-default bg-surface ">
       <img
         src={item.image}
         width={item.imageWidth}
@@ -140,13 +138,9 @@ function AchievementCard({ item, onPreview }: { item: Achievement; onPreview: ()
         className="h-52 w-full object-cover"
       />
       <div className="p-5">
-        <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
-          {item.year}
-        </p>
+        <p className="font-label text-label-sm uppercase text-accent-label ">{item.year}</p>
         <h2 className="mt-2 font-title text-title-lg">{item.title}</h2>
-        <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-          {item.description}
-        </p>
+        <p className="mt-3 text-body-md text-secondary ">{item.description}</p>
         <Link
           to={`/achievements/${item.slug}`}
           className="mt-4 inline-block font-label text-label-md underline"

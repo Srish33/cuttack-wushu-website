@@ -30,9 +30,7 @@ export default function AlbumDetailsPage() {
             return (
               <>
                 <h2 className="font-headline text-headline-lg uppercase">{album.title}</h2>
-                <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                  {album.description}
-                </p>
+                <p className="mt-3 text-body-md text-secondary ">{album.description}</p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {album.photos.map((photo) => (
                     <button

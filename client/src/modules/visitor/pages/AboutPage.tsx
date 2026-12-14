@@ -27,7 +27,7 @@ export default function AboutPage() {
       />
       <section
         id="about-association"
-        className="border-b border-darkline bg-gradient-to-br from-navy via-raised to-night py-section-y text-white dark:border-dark-navy-border dark:from-dark-background-secondary dark:via-navy dark:to-night"
+        className="border-b border-raised bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to py-section-y text-white"
       >
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid items-center gap-10 md:grid-cols-2">
@@ -41,7 +41,7 @@ export default function AboutPage() {
               <p className="mt-4 text-body-lg text-pale">{about.association.paragraphs[0]}</p>
               <p className="mt-4 text-body-lg text-pale">{about.association.paragraphs[1]}</p>
             </div>
-            <figure className="rounded border border-darkline bg-gradient-to-br from-light-surface to-light-background-primary p-3 dark:border-dark-navy-border dark:from-dark-surface dark:to-dark-background-secondary">
+            <figure className="rounded border border-raised bg-gradient-to-br from-surface to-input p-3">
               <img
                 src={about.association.image}
                 width={about.association.imageWidth}
@@ -50,14 +50,14 @@ export default function AboutPage() {
                 loading="lazy"
                 className="h-80 w-full rounded-sm object-cover"
               />
-              <figcaption className="mt-2 px-1 font-label text-label-sm uppercase text-light-text-secondary dark:text-dark-text-secondary">
+              <figcaption className="mt-2 px-1 font-label text-label-sm uppercase text-secondary ">
                 {about.association.caption}
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
-      <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
+      <section className="bg-background-secondary px-6 py-section-y ">
         <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
           {about.values.map((value) => (
             <InfoCard key={value.title} title={value.title} text={value.text} />
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+        <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
           {about.members.eyebrow}
         </p>
         <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
@@ -73,14 +73,9 @@ export default function AboutPage() {
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {about.members.groups.map((group) => (
-            <article
-              key={group}
-              className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
-            >
+            <article key={group} className="rounded border border-default bg-surface p-5 ">
               <h3 className="font-title text-title-lg">{group}</h3>
-              <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                {about.members.placeholderText}
-              </p>
+              <p className="mt-2 text-body-md text-secondary ">{about.members.placeholderText}</p>
               <button
                 type="button"
                 onClick={() => setSelectedMember(group)}
@@ -94,7 +89,7 @@ export default function AboutPage() {
       </section>
       <section
         id="about-wushu"
-        className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night"
+        className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
       >
         <div className="mx-auto max-w-6xl">
           <p className="font-label text-label-sm uppercase tracking-widest text-amber">
@@ -117,29 +112,27 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="bg-navy px-6 py-12 text-center text-white dark:bg-night">
+      <section className="bg-night-surface px-6 py-12 text-center text-white">
         <h2 className="font-headline text-headline-lg uppercase">
           {about.trainingCentreCta.heading}
         </h2>
         <Link
           to={about.trainingCentreCta.buttonHref}
-          className="mt-5 inline-block rounded bg-gradient-to-r from-red to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary"
+          className="mt-5 inline-block rounded bg-gradient-to-r from-button-primary to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
         >
           {about.trainingCentreCta.buttonLabel}
         </Link>
       </section>
-      <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
+      <section className="bg-background-secondary px-6 py-section-y ">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+            <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
               {about.affiliations.eyebrow}
             </p>
             <h2 className="mt-2 font-headline text-headline-lg uppercase">
               {about.affiliations.heading}
             </h2>
-            <p className="mt-3 max-w-2xl text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-              {about.affiliations.text}
-            </p>
+            <p className="mt-3 max-w-2xl text-body-md text-secondary ">{about.affiliations.text}</p>
             <button
               type="button"
               onClick={() => setShowAffiliationDetails(true)}
@@ -160,9 +153,7 @@ export default function AboutPage() {
       </section>
       {selectedMember && (
         <ModalDialog title={selectedMember} onClose={() => setSelectedMember(null)}>
-          <p className="text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            {about.members.modalText}
-          </p>
+          <p className="text-body-md text-secondary ">{about.members.modalText}</p>
         </ModalDialog>
       )}
       {showAffiliationDetails && (
@@ -170,9 +161,7 @@ export default function AboutPage() {
           title={about.affiliations.modalTitle}
           onClose={() => setShowAffiliationDetails(false)}
         >
-          <p className="text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-            {about.affiliations.modalText}
-          </p>
+          <p className="text-body-md text-secondary ">{about.affiliations.modalText}</p>
         </ModalDialog>
       )}
     </main>
@@ -195,7 +184,7 @@ function InfoCard({
   imageAlt?: string;
 }) {
   return (
-    <article className="overflow-hidden rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
+    <article className="overflow-hidden rounded border border-default bg-surface p-6 ">
       {image && (
         <img
           src={image}
@@ -207,9 +196,7 @@ function InfoCard({
         />
       )}
       <h3 className="font-title text-title-lg">{title}</h3>
-      <p className="mt-3 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-        {text}
-      </p>
+      <p className="mt-3 text-body-md text-secondary ">{text}</p>
     </article>
   );
 }

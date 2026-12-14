@@ -13,7 +13,7 @@ const explore: [string, string][] = [
 
 export function PublicFooter() {
   return (
-    <footer className="bg-gradient-to-br from-navy via-raised to-night text-white dark:from-dark-background-secondary dark:via-navy dark:to-night">
+    <footer className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <img

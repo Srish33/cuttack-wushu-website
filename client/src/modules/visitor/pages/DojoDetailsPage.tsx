@@ -37,25 +37,19 @@ export default function DojoDetailsPage() {
                   className="h-80 w-full rounded object-cover"
                 />
                 <div>
-                  <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                  <p className="font-label text-label-sm uppercase text-accent-label ">
                     {dojo.location}
                   </p>
                   <h2 className="mt-2 font-headline text-headline-lg uppercase">{dojo.name}</h2>
-                  <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                    {dojo.description}
-                  </p>
+                  <p className="mt-4 text-body-lg text-secondary ">{dojo.description}</p>
                   <dl className="mt-6 space-y-4">
                     <div>
                       <dt className="font-label text-label-md">Address</dt>
-                      <dd className="mt-1 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {dojo.address}
-                      </dd>
+                      <dd className="mt-1 text-body-md text-secondary ">{dojo.address}</dd>
                     </div>
                     <div>
                       <dt className="font-label text-label-md">Training schedule</dt>
-                      <dd className="mt-1 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {dojo.scheduleStatus}
-                      </dd>
+                      <dd className="mt-1 text-body-md text-secondary ">{dojo.scheduleStatus}</dd>
                     </div>
                   </dl>
                   <a
@@ -70,7 +64,7 @@ export default function DojoDetailsPage() {
                     title={`Map for ${dojo.name}`}
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(dojo.mapQuery)}&output=embed`}
                     loading="lazy"
-                    className="mt-6 h-72 w-full rounded border border-light-border-default dark:border-dark-border-default"
+                    className="mt-6 h-72 w-full rounded border border-default "
                   />
                   <p className="mt-6">
                     <Link to="/contact" className="font-label text-label-md underline">

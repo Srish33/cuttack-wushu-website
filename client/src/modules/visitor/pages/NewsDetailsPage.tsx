@@ -42,14 +42,12 @@ export default function NewsDetailsPage() {
                   alt=""
                   className="max-h-[480px] w-full rounded object-cover"
                 />
-                <p className="mt-6 font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                <p className="mt-6 font-label text-label-sm uppercase text-accent-label ">
                   {article.category} · {article.dateLabel}
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{article.title}</h2>
-                <p className="mt-5 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                  {article.summary}
-                </p>
-                <div className="mt-8 rounded border border-dashed border-light-border-default p-5 text-body-md text-light-text-secondary dark:border-dark-border-default dark:text-dark-text-secondary">
+                <p className="mt-5 text-body-lg text-secondary ">{article.summary}</p>
+                <div className="mt-8 rounded border border-dashed border-default p-5 text-body-md text-secondary ">
                   Full article text and additional media are pending verified publication.
                 </div>
                 {album && (
@@ -65,7 +63,7 @@ export default function NewsDetailsPage() {
                     <YouTubeEmbed videoId={video.videoId} title={video.title} />
                   </div>
                 ) : (
-                  <p className="mt-8 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                  <p className="mt-8 text-body-md text-secondary ">
                     No verified highlight video is attached to this update.
                   </p>
                 )}

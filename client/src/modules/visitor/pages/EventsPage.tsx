@@ -47,7 +47,7 @@ export default function EventsPage() {
                 aria-label="Filter events by time"
                 value={timeFilter}
                 onChange={(event) => setTimeFilter(event.target.value)}
-                className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                className="ml-2 rounded border-default bg-surface "
               >
                 <option value="all">All</option>
                 <option value="upcoming">Upcoming</option>
@@ -60,7 +60,7 @@ export default function EventsPage() {
                 aria-label="Filter events by category"
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
-                className="ml-2 rounded border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                className="ml-2 rounded border-default bg-surface "
               >
                 <option value="all">All</option>
                 <option value="Championship">Championship</option>
@@ -85,11 +85,8 @@ export default function EventsPage() {
               return selected.length ? (
                 <ul className="space-y-4">
                   {selected.map((event) => (
-                    <li
-                      key={event.slug}
-                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
-                    >
-                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                    <li key={event.slug} className="rounded border border-default bg-surface p-5 ">
+                      <p className="font-label text-label-sm uppercase text-accent-label ">
                         {event.category} · {event.date}
                       </p>
                       <Link
@@ -98,9 +95,7 @@ export default function EventsPage() {
                       >
                         {event.title}
                       </Link>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {event.description}
-                      </p>
+                      <p className="mt-2 text-body-md text-secondary ">{event.description}</p>
                     </li>
                   ))}
                 </ul>
@@ -114,9 +109,9 @@ export default function EventsPage() {
           </VisitorContentState>
         </div>
       </section>
-      <section className="border-t border-light-border-default dark:border-dark-border-default">
+      <section className="border-t border-default ">
         <div className="mx-auto max-w-6xl px-6 py-section-y">
-          <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+          <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
             Event directory
           </p>
           <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
@@ -137,11 +132,8 @@ export default function EventsPage() {
               return listed.length ? (
                 <ul className="mt-6 grid gap-4 md:grid-cols-2">
                   {listed.map((event) => (
-                    <li
-                      key={event.slug}
-                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
-                    >
-                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                    <li key={event.slug} className="rounded border border-default bg-surface p-5 ">
+                      <p className="font-label text-label-sm uppercase text-accent-label ">
                         {event.category} · {event.date}
                       </p>
                       <Link
@@ -150,9 +142,7 @@ export default function EventsPage() {
                       >
                         {event.title}
                       </Link>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {event.description}
-                      </p>
+                      <p className="mt-2 text-body-md text-secondary ">{event.description}</p>
                     </li>
                   ))}
                 </ul>

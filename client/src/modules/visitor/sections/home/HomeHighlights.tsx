@@ -21,7 +21,7 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+            <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
               {featuredAchievements.eyebrow}
             </p>
             <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
@@ -43,7 +43,7 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
                   <Link
                     to={`/achievements/${item.slug}`}
                     key={item.slug}
-                    className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                    className="overflow-hidden rounded border border-default bg-surface "
                   >
                     <img
                       src={item.image}
@@ -54,11 +54,9 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
                       className="h-48 w-full object-cover"
                     />
                     <div className="p-4">
-                      <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
-                        {item.year}
-                      </p>
+                      <p className="font-label text-label-sm text-accent-label ">{item.year}</p>
                       <h3 className="mt-2 font-title text-title-md">{item.title}</h3>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                      <p className="mt-2 text-body-md text-secondary ">
                         {featuredAchievements.pendingText}
                       </p>
                     </div>
@@ -77,11 +75,11 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
         </VisitorContentState>
       </section>
 
-      <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
+      <section className="bg-background-secondary px-6 py-section-y ">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+              <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
                 {latestNews.eyebrow}
               </p>
               <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
@@ -100,7 +98,7 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
                     <Link
                       key={item.slug}
                       to={`/news/${item.slug}`}
-                      className="grid overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface sm:grid-cols-[40%_60%]"
+                      className="grid overflow-hidden rounded border border-default bg-surface sm:grid-cols-[40%_60%]"
                     >
                       <img
                         src={item.image}
@@ -111,13 +109,11 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
                         className="h-48 w-full object-cover"
                       />
                       <div className="p-5">
-                        <p className="font-label text-label-sm text-light-accent-label dark:text-dark-accent-label">
+                        <p className="font-label text-label-sm text-accent-label ">
                           {item.dateLabel}
                         </p>
                         <h3 className="mt-2 font-title text-title-lg">{item.title}</h3>
-                        <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                          {item.summary}
-                        </p>
+                        <p className="mt-2 text-body-md text-secondary ">{item.summary}</p>
                       </div>
                     </Link>
                   ))}
@@ -132,7 +128,7 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night">
+      <section className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
           <div>
             <p className="font-label text-label-sm uppercase tracking-widest text-amber">
@@ -174,11 +170,11 @@ export function HomeHighlights({ highlights }: { highlights: HomeHighlightsConte
 
       <TestimonialsCarousel content={testimonials} />
 
-      <section className="bg-light-background-secondary px-6 py-section-y dark:bg-dark-background-secondary">
+      <section className="bg-background-secondary px-6 py-section-y ">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-label text-label-sm uppercase tracking-widest text-light-accent-label dark:text-dark-accent-label">
+              <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
                 {photoJournal.eyebrow}
               </p>
               <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">

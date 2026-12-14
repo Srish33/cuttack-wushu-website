@@ -118,7 +118,7 @@ export default function GalleryPage() {
                       <Link
                         key={album.slug}
                         to={`/gallery/albums/${album.slug}`}
-                        className="overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                        className="overflow-hidden rounded border border-default bg-surface "
                       >
                         <img
                           src={album.image}
@@ -130,9 +130,7 @@ export default function GalleryPage() {
                         />
                         <div className="p-5">
                           <h3 className="font-title text-title-lg">{album.title}</h3>
-                          <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                            {album.description}
-                          </p>
+                          <p className="mt-2 text-body-md text-secondary ">{album.description}</p>
                         </div>
                       </Link>
                     ))}
@@ -159,15 +157,13 @@ export default function GalleryPage() {
                     <Link
                       key={video.slug}
                       to={`/gallery/videos/${video.slug}`}
-                      className="rounded border border-light-border-default bg-light-surface p-5 dark:border-dark-border-default dark:bg-dark-surface"
+                      className="rounded border border-default bg-surface p-5 "
                     >
-                      <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                      <p className="font-label text-label-sm uppercase text-accent-label ">
                         {gallery.videoLabel}
                       </p>
                       <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {video.description}
-                      </p>
+                      <p className="mt-2 text-body-md text-secondary ">{video.description}</p>
                     </Link>
                   ))}
                 </div>

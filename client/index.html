@@ -6,12 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cuttack District Wushu Association</title>
     <script>
+      let savedTheme = null;
       try {
-        if (localStorage.getItem('cdwa-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        savedTheme = localStorage.getItem('cdwa-theme');
       } catch {
         // Storage access can be blocked in strict privacy browsers.
+      }
+      if (
+        savedTheme === 'dark' ||
+        (!savedTheme && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+      ) {
+        document.documentElement.classList.add('dark');
       }
     </script>
     <link
@@ -24,7 +29,7 @@
     />
   </head>
   <body
-    class="min-h-screen bg-light-background-primary dark:bg-night text-light-text-primary dark:text-dark-text-primary font-body antialiased overflow-x-hidden transition-colors duration-state-change"
+    class="min-h-screen bg-page text-primary font-body antialiased overflow-x-hidden transition-colors duration-state-change"
   >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

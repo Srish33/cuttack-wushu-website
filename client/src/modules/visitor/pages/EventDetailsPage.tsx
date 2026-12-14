@@ -36,13 +36,11 @@ export default function EventDetailsPage() {
                   alt=""
                   className="max-h-[480px] w-full rounded object-cover"
                 />
-                <p className="mt-6 font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+                <p className="mt-6 font-label text-label-sm uppercase text-accent-label ">
                   {event.category} · {event.date}
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{event.title}</h2>
-                <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                  {event.description}
-                </p>
+                <p className="mt-4 text-body-lg text-secondary ">{event.description}</p>
                 {event.subEvents.length > 0 && (
                   <ul className="mt-6 space-y-3">
                     {event.subEvents.map((subEvent) => (

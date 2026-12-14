@@ -30,15 +30,13 @@ export default function SubEventDetailsPage() {
                 />
               );
             return (
-              <article className="rounded border border-light-border-default bg-light-surface p-6 dark:border-dark-border-default dark:bg-dark-surface">
-                <p className="font-label text-label-sm uppercase text-light-accent-label dark:text-dark-accent-label">
+              <article className="rounded border border-default bg-surface p-6 ">
+                <p className="font-label text-label-sm uppercase text-accent-label ">
                   {event.title}
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{subEvent.title}</h2>
-                <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-                  {subEvent.description}
-                </p>
-                <p className="mt-4 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+                <p className="mt-4 text-body-lg text-secondary ">{subEvent.description}</p>
+                <p className="mt-4 text-body-md text-secondary ">
                   Session schedule and divisions are pending verified publication.
                 </p>
                 <Link

@@ -9,9 +9,9 @@ function readInitialTheme(): ThemeMode {
       return stored;
     }
   } catch {
-    // Ignore storage restriction errors.
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  return 'light';
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

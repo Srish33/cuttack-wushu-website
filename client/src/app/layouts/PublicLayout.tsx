@@ -45,7 +45,7 @@ export function PublicLayout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen bg-light-background-primary text-light-text-primary transition-colors duration-state-change dark:bg-night dark:text-dark-text-primary">
+    <div className="min-h-screen bg-page text-primary transition-colors duration-state-change">
       <PublicNavbar />
       {pathname !== '/' && pageName && <Breadcrumbs items={[{ label: pageName }]} />}
       <Outlet />

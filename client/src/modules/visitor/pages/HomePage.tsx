@@ -61,7 +61,7 @@ export default function HomePage() {
                 to={button.href}
                 className={
                   button.variant === 'primary'
-                    ? 'rounded bg-gradient-to-r from-red to-rust px-5 py-2.5 font-label text-label-lg text-white hover:from-rust hover:to-red dark:from-dark-button-primary dark:to-rust dark:hover:from-rust dark:hover:to-dark-button-primary'
+                    ? 'rounded bg-gradient-to-r from-button-primary to-rust px-5 py-2.5 font-label text-label-lg text-white hover:from-rust hover:to-button-primary'
                     : button.variant === 'light'
                       ? 'rounded bg-white px-5 py-2.5 font-label text-label-lg text-navy hover:bg-pale'
                       : 'rounded border border-darkline bg-navy/90 px-5 py-2.5 font-label text-label-lg text-white hover:bg-raised'
@@ -77,10 +77,10 @@ export default function HomePage() {
 
       <section
         id="about-association"
-        className="border-b border-light-border-default bg-gradient-to-b from-light-background-primary via-light-background-primary to-light-background-secondary/45 py-section-y dark:border-dark-border-default dark:from-night dark:via-dark-background-primary dark:to-dark-background-secondary"
+        className="border-b border-default bg-gradient-to-b from-section-gradient-from via-section-gradient-via to-section-gradient-to/45 py-section-y"
       >
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
-          <figure className="flex flex-col gap-2 rounded border border-light-border-default bg-gradient-to-br from-light-surface to-light-background-primary p-3 shadow-sm dark:border-dark-border-default dark:from-dark-surface dark:to-dark-background-secondary">
+          <figure className="flex flex-col gap-2 rounded border border-default bg-gradient-to-br from-surface to-input p-3 shadow-sm ">
             <img
               src={home.about.image}
               width={home.about.imageWidth}
@@ -89,36 +89,27 @@ export default function HomePage() {
               loading="lazy"
               className="h-72 w-full rounded-sm object-cover"
             />
-            <figcaption className="px-1 font-label text-label-sm uppercase text-light-text-secondary dark:text-dark-text-secondary">
+            <figcaption className="px-1 font-label text-label-sm uppercase text-secondary ">
               {home.about.caption}
             </figcaption>
           </figure>
           <div>
-            <h2 className="font-headline text-display-lg-mobile uppercase leading-none text-light-text-primary dark:text-dark-text-primary md:text-display-lg">
+            <h2 className="font-headline text-display-lg-mobile uppercase leading-none text-primary md:text-display-lg">
               {home.about.heading}
             </h2>
-            <p className="mt-4 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-              {home.about.paragraphs[0]}
-            </p>
-            <p className="mt-3 text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
-              {home.about.paragraphs[1]}
-            </p>
+            <p className="mt-4 text-body-lg text-secondary ">{home.about.paragraphs[0]}</p>
+            <p className="mt-3 text-body-lg text-secondary ">{home.about.paragraphs[1]}</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {[home.about.mission, home.about.vision].map((card) => (
-                <article
-                  key={card.title}
-                  className="rounded border border-light-border-default bg-light-surface p-4 dark:border-dark-border-default dark:bg-dark-surface"
-                >
+                <article key={card.title} className="rounded border border-default bg-surface p-4 ">
                   <h3 className="font-title text-title-md">{card.title}</h3>
-                  <p className="mt-1 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                    {card.text}
-                  </p>
+                  <p className="mt-1 text-body-md text-secondary ">{card.text}</p>
                 </article>
               ))}
             </div>
             <Link
               to={home.about.readMoreHref}
-              className="mt-5 inline-block font-label text-label-lg text-light-accent-label underline dark:text-dark-accent-label"
+              className="mt-5 inline-block font-label text-label-lg text-accent-label underline "
             >
               {home.about.readMoreLabel}
             </Link>
@@ -128,7 +119,7 @@ export default function HomePage() {
 
       <section
         id="about-wushu"
-        className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night"
+        className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
       >
         <div className="mx-auto max-w-6xl">
           <p className="font-label text-label-sm uppercase tracking-widest text-amber">
@@ -169,7 +160,7 @@ export default function HomePage() {
                   <Link
                     to={`/dojos/${dojo.slug}`}
                     key={dojo.slug}
-                    className="group overflow-hidden rounded border border-light-border-default bg-light-surface dark:border-dark-border-default dark:bg-dark-surface"
+                    className="group overflow-hidden rounded border border-default bg-surface "
                   >
                     <img
                       src={dojo.image}
@@ -181,10 +172,8 @@ export default function HomePage() {
                     />
                     <div className="p-5">
                       <h3 className="font-title text-title-lg">{dojo.name}</h3>
-                      <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-                        {dojo.address}
-                      </p>
-                      <span className="mt-4 inline-block font-label text-label-md text-light-accent-label dark:text-dark-accent-label">
+                      <p className="mt-2 text-body-md text-secondary ">{dojo.address}</p>
+                      <span className="mt-4 inline-block font-label text-label-md text-accent-label ">
                         {home.dojosIntro.cardLinkLabel}
                       </span>
                     </div>
@@ -201,7 +190,7 @@ export default function HomePage() {
         </VisitorContentState>
       </section>
 
-      <section className="bg-navy px-6 py-section-y text-white dark:bg-dark-background-secondary">
+      <section className="bg-deep-surface px-6 py-section-y text-white">
         <div className="mx-auto max-w-6xl">
           <p className="font-label text-label-sm uppercase tracking-widest text-amber">
             {home.explore.eyebrow}
@@ -219,7 +208,7 @@ export default function HomePage() {
 
       <HomeHighlights highlights={home.highlights} />
 
-      <section className="bg-gradient-to-br from-navy via-raised to-night px-6 py-section-y text-white dark:from-dark-background-secondary dark:via-navy dark:to-night">
+      <section className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
           <div>
             <p className="font-label text-label-sm uppercase tracking-widest text-amber">
@@ -236,11 +225,9 @@ export default function HomePage() {
               {home.faqBand.linkLabel}
             </Link>
           </div>
-          <div className="rounded border border-darkline bg-raised/70 p-6 dark:border-dark-border-default dark:bg-dark-surface">
+          <div className="rounded border border-raised bg-medal-surface p-6">
             <h3 className="font-title text-title-lg">{home.faqBand.cardTitle}</h3>
-            <p className="mt-2 text-body-md text-pale dark:text-dark-text-secondary">
-              {home.faqBand.cardText}
-            </p>
+            <p className="mt-2 text-body-md text-muted-on-dark ">{home.faqBand.cardText}</p>
             <Link
               to={home.faqBand.cardLinkHref}
               className="mt-4 inline-block font-label text-label-md text-amber underline"
@@ -270,7 +257,7 @@ function DisciplineCard({
   text: string;
 }) {
   return (
-    <article className="overflow-hidden rounded border border-darkline bg-light-surface text-light-text-primary dark:border-dark-navy-border dark:bg-dark-surface dark:text-dark-text-primary">
+    <article className="overflow-hidden rounded border border-raised bg-surface text-primary">
       <img
         src={image}
         width={imageWidth}
@@ -281,9 +268,7 @@ function DisciplineCard({
       />
       <div className="p-5">
         <h3 className="font-title text-title-lg">{title}</h3>
-        <p className="mt-2 text-body-md text-light-text-secondary dark:text-dark-text-secondary">
-          {text}
-        </p>
+        <p className="mt-2 text-body-md text-secondary ">{text}</p>
         <Link
           to="/about#about-wushu"
           className="mt-4 inline-block font-label text-label-lg underline"
