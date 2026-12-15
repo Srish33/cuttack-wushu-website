@@ -1,6 +1,5 @@
 import type { AboutContent, ContactContent, GalleryContent } from '../types/content';
 import type * as PageContents from '../types/pageContent';
-const t = (title: string, description: string) => ({ title, description });
 type HeroTuple = [string, string, string, number, number];
 const hero = ([title, description, image, imageWidth, imageHeight]: HeroTuple) => ({
   title,
@@ -53,6 +52,8 @@ export const aboutContent: AboutContent = {
   },
   objectives: {
     heading: 'Our Objectives',
+    demoNote:
+      'Illustrative demo objectives — to be confirmed as official association objectives after approval.',
     items: [
       {
         title: 'Promote Wushu',
@@ -90,6 +91,8 @@ export const aboutContent: AboutContent = {
     heading: 'History',
     intro:
       'Key milestones in the association’s journey will be published here once verified records are confirmed.',
+    demoNote:
+      'Illustrative layout — the timeline entries shown are placeholders pending verification and are not recorded history.',
     milestones: [
       {
         period: 'Milestone 01',
@@ -110,6 +113,8 @@ export const aboutContent: AboutContent = {
   },
   members: {
     heading: 'Association Members',
+    demoNote:
+      'Illustrative demo members — fictional names and non-operational contact details are shown for layout until verified office-bearer records are published.',
     viewAllLabel: 'View All Members',
     showLessLabel: 'Show Less',
     members: [
@@ -245,11 +250,12 @@ export const contactContent: ContactContent = {
   ]),
   secretary: {
     heading: 'Contact Information',
-    phoneLabel: '+91 89085 17326',
-    phoneHref: 'tel:+918908517326',
+    phoneLabel: '+91 90000 00006',
+    phoneHref: 'tel:+919000000006',
     emailLabel: 'prasadnayak2941@gmail.com',
     emailHref: 'mailto:prasadnayak2941@gmail.com',
   },
+  associationContactLabel: 'Contact the association',
   map: {
     title: 'Map showing Cuttack, Odisha',
     embedSrc: 'https://maps.google.com/maps?q=Cuttack%2C%20Odisha%2C%20India&output=embed',
@@ -325,7 +331,8 @@ export const achievementsContent: PageContents.AchievementsPageContent = {
   featuredLabel: 'Featured achievement',
   viewDetailsLabel: 'View Details',
   cardDetailsLabel: 'View details',
-  statsNote: 'Totals are calculated from published individual results.',
+  statsNote:
+    'Totals are calculated from published individual results. No verified medal results are currently available.',
   emptyTitle: 'No records in this category',
   emptyMessage: 'Verified achievements will appear here.',
 };
@@ -364,29 +371,4 @@ export const eventsContent: PageContents.EventsPageContent = {
   directoryEmptyMessage:
     'Try a different search or category. Verified event dates will appear here.',
   statusTabs: ['Upcoming', 'Ongoing', 'Past events'],
-};
-export const faqsIntro = t(
-  'Frequently asked questions',
-  'Browse common topics or prepare a question for the Association.',
-);
-export const detailIntros: PageContents.DetailPageIntros = {
-  dojo: t(
-    'Dojo details',
-    'Public listing information. Instructor and coach names are not displayed.',
-  ),
-  achievement: t('Record details', 'Only verified event information is shown.'),
-  album: t('Album details', 'A selection of available association and championship photographs.'),
-  event: t(
-    'Event details',
-    'Dates, venue details, and sub-events are listed only after confirmation.',
-  ),
-  news: t(
-    'Association update',
-    'Verified editorial content from the Cuttack District Wushu Association.',
-  ),
-  video: t('Video view', 'Watch association videos when a verified YouTube source is available.'),
-  subEvent: t(
-    'Sub-event details',
-    'Competition divisions and session information appear when confirmed.',
-  ),
 };

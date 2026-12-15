@@ -298,10 +298,12 @@ function AchievementCard({
       <span className="absolute inset-x-0 bottom-0 block p-5 text-white transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0">
         <span className="block font-label text-label-sm uppercase text-amber">{item.year}</span>
         <span className="mt-1 block font-title text-title-lg">{item.title}</span>
-        {item.medal && (
+        {item.medal ? (
           <span className="mt-2 inline-block rounded-full bg-white px-3 py-1 font-label text-label-sm font-semibold uppercase text-navy">
             {item.medal} medal
           </span>
+        ) : (
+          <span className="mt-1 block text-body-md text-pale">{item.description}</span>
         )}
       </span>
       <span className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">

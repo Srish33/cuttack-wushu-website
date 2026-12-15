@@ -297,15 +297,18 @@ export interface AboutContent {
   };
   objectives: {
     heading: string;
+    demoNote: string;
     items: AboutObjectiveContent[];
   };
   history: {
     heading: string;
     intro: string;
+    demoNote: string;
     milestones: AboutHistoryMilestoneContent[];
   };
   members: {
     heading: string;
+    demoNote: string;
     viewAllLabel: string;
     showLessLabel: string;
     members: AboutMemberContent[];
@@ -332,6 +335,7 @@ export interface ContactTopicOption {
 
 export interface ContactContent {
   intro: PageHeroContent;
+  associationContactLabel: string;
   secretary: {
     heading: string;
     phoneLabel: string;

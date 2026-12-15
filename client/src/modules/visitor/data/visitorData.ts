@@ -1,45 +1,6 @@
-import type { AlbumPhoto, VisitorContent } from '../types/content';
+import type { VisitorContent } from '../types/content';
 import { homeContent } from './homeContent';
 import { aboutContent, contactContent, galleryContent } from './pageContent';
-
-const trainingPhotos: AlbumPhoto[] = [
-  {
-    src: '/assets/images/dojos/pumas-cuttack-training-floor.webp',
-    width: 417,
-    height: 238,
-    alt: 'Wushu training floor',
-  },
-  {
-    src: '/assets/images/gallery/sanda-bout-winner-blue.webp',
-    width: 720,
-    height: 960,
-    alt: 'Sanda bout competitor in blue',
-  },
-  {
-    src: '/assets/images/gallery/sanda-bout-winner-red.webp',
-    width: 720,
-    height: 960,
-    alt: 'Sanda bout competitor in red',
-  },
-  {
-    src: '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
-    width: 1200,
-    height: 900,
-    alt: '30th Odisha State Wushu Championship, 2024',
-  },
-  {
-    src: '/assets/images/athletes/taolu-national-games-2025.webp',
-    width: 225,
-    height: 225,
-    alt: 'Taolu at the 38th National Games, 2025',
-  },
-  {
-    src: '/assets/images/dojos/sanda-heavy-bag-conditioning.webp',
-    width: 206,
-    height: 206,
-    alt: 'Sanda heavy bag conditioning',
-  },
-];
 
 export const visitorContent: VisitorContent = {
   dojos: [
@@ -51,17 +12,9 @@ export const visitorContent: VisitorContent = {
       image: '/assets/images/dojos/pumas-cuttack-training-floor.webp',
       imageWidth: 417,
       imageHeight: 238,
-      description:
-        'A Wushu training centre in Kalyani Nagar offering structured Taolu and Sanda training for youth and senior athletes, with supervised conditioning sessions through the week.',
-      scheduleStatus: 'Mon – Sat: 6:00 AM – 8:30 AM & 5:00 PM – 7:30 PM',
+      description: 'A listed Wushu training centre in Cuttack.',
+      scheduleStatus: 'Training days and timings are pending confirmation.',
       mapQuery: 'Pumas Cuttack, Kalyani Nagar, Kataka, Odisha 753010',
-      disciplines: [
-        'Taolu (Forms)',
-        'Sanda (Free Fighting)',
-        'Self-Defense',
-        'Youth & Senior Conditioning',
-      ],
-      photos: trainingPhotos,
     },
     {
       slug: 'sample-taolu-centre',
@@ -73,12 +26,11 @@ export const visitorContent: VisitorContent = {
       imageHeight: 238,
       description: 'Sample listing demonstrating how a Taolu-focused training centre will appear.',
       disciplineFocus: 'Taolu',
-      scheduleStatus: 'Mon – Fri: 6:00 AM – 8:00 AM',
+      scheduleStatus: 'Training days and timings are pending confirmation.',
       mapQuery: 'Cuttack, Odisha, India',
       disciplines: ['Taolu (Forms)', 'Youth & Senior Conditioning'],
-      phone: '+91 98765 43210',
+      phone: '+91 90000 00007',
       email: 'sample.taolu.centre@example.com',
-      photos: trainingPhotos,
       placeholder: true,
     },
     {
@@ -91,12 +43,11 @@ export const visitorContent: VisitorContent = {
       imageHeight: 206,
       description: 'Sample listing demonstrating how a Sanda-focused training centre will appear.',
       disciplineFocus: 'Sanda',
-      scheduleStatus: 'Tue – Sat: 5:00 PM – 7:30 PM',
+      scheduleStatus: 'Training days and timings are pending confirmation.',
       mapQuery: 'Cuttack, Odisha, India',
       disciplines: ['Sanda (Free Fighting)', 'Self-Defense', 'Youth & Senior Conditioning'],
-      phone: '+91 98765 43211',
+      phone: '+91 90000 00008',
       email: 'sample.sanda.centre@example.com',
-      photos: trainingPhotos,
       placeholder: true,
     },
   ],
@@ -108,9 +59,9 @@ export const visitorContent: VisitorContent = {
       image: '/assets/images/achievements/27th-odisha-state-championship-2019.webp',
       imageWidth: 1200,
       imageHeight: 395,
-      description: 'Archival event image.',
+      description: 'Archival event image. Individual results are pending verification.',
       discipline: 'Unspecified',
-      medal: 'gold',
+      medal: null,
     },
     {
       slug: '19th-sub-junior-national-2019',
@@ -119,9 +70,9 @@ export const visitorContent: VisitorContent = {
       image: '/assets/images/achievements/19th-sub-junior-national-2019.webp',
       imageWidth: 1052,
       imageHeight: 774,
-      description: 'Archival event image.',
+      description: 'Archival event image. Individual results are pending verification.',
       discipline: 'Unspecified',
-      medal: 'silver',
+      medal: null,
     },
     {
       slug: '18th-junior-national-chandigarh',
@@ -130,9 +81,9 @@ export const visitorContent: VisitorContent = {
       image: '/assets/images/achievements/18th-junior-national-chandigarh.webp',
       imageWidth: 206,
       imageHeight: 206,
-      description: 'Archival event image.',
+      description: 'Archival event image. Individual results are pending verification.',
       discipline: 'Unspecified',
-      medal: 'bronze',
+      medal: null,
     },
     {
       slug: '25th-sub-junior-national-2025-26',
@@ -141,9 +92,9 @@ export const visitorContent: VisitorContent = {
       image: '/assets/images/achievements/25th-sub-junior-national-2025-26.webp',
       imageWidth: 1200,
       imageHeight: 1599,
-      description: 'Event image.',
+      description: 'Event image. Individual results are pending verification.',
       discipline: 'Unspecified',
-      medal: 'gold',
+      medal: null,
     },
   ],
   news: [

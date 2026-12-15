@@ -80,7 +80,7 @@ describe('visitor services', () => {
   it('returns each site-content area and rejects an unconnected enquiry', async () => {
     expect((await getHomeContent()).hero.title).toBe('Discipline in motion');
     expect((await getAboutContent()).intro.title).toBe('About Us');
-    expect((await getContactContent()).secretary.phoneLabel).toBe('+91 89085 17326');
+    expect((await getContactContent()).secretary.phoneLabel).toBe('+91 90000 00006');
     expect((await getGalleryContent()).intro.title).toBe('Gallery');
     await expect(
       submitEnquiry({
