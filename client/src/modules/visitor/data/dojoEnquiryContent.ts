@@ -34,4 +34,5 @@ export const dojoEnquiryContent: DojoEnquiryContent = {
   successMessage:
     'Thank you for sharing your training centre details. The association will review your enquiry and get back to you.',
   closeLabel: 'Close',
+  fallbackErrorMessage: 'Unable to send your message. Please try again later.',
 };

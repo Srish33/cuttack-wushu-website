@@ -145,7 +145,7 @@ function DojoDetails({
         </div>
         <p className="mt-4 max-w-3xl text-body-lg text-secondary">{dojo.description}</p>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-          {dojo.disciplines?.length && (
+          {dojo.disciplines?.length ? (
             <div>
               <dt className="font-label text-label-md font-semibold">Training Disciplines</dt>
               <dd className="mt-2 flex flex-wrap gap-2">
@@ -159,7 +159,7 @@ function DojoDetails({
                 ))}
               </dd>
             </div>
-          )}
+          ) : null}
           <div>
             <dt className="font-label text-label-md font-semibold">Training Schedule</dt>
             <dd className="mt-1 text-body-md text-secondary">{dojo.scheduleStatus}</dd>

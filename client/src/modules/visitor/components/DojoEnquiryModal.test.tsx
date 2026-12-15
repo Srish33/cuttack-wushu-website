@@ -76,4 +76,33 @@ describe('DojoEnquiryModal', () => {
       }),
     );
   });
+
+  it('shows the submit error in an alert and never shows success when sending fails', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn(async () => {
+      throw new Error(dojoEnquiryContent.fallbackErrorMessage);
+    });
+    render(
+      <DojoEnquiryModal
+        content={dojoEnquiryContent}
+        onClose={() => undefined}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    await user.type(screen.getByLabelText('Full name'), 'Visitor');
+    await user.type(screen.getByLabelText('Email address'), 'visitor@example.com');
+    await user.type(screen.getByLabelText('Phone number'), '9876543210');
+    await user.type(screen.getByLabelText('Dojo name'), 'Pumas Cuttack');
+    await user.type(screen.getByLabelText('Location'), 'Kalyani Nagar, Cuttack 753010');
+    await user.type(screen.getByLabelText('Contact information'), 'visitor@example.com');
+    await user.type(screen.getByLabelText('Message'), 'I would like to feature my dojo.');
+
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(dojoEnquiryContent.fallbackErrorMessage);
+    expect(screen.queryByText('Enquiry sent')).not.toBeInTheDocument();
+  });
 });
