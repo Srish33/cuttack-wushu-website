@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../../app/providers/ThemeContext';
+import { getSiteIdentityContent } from '../../modules/visitor/services/siteContentService';
+import type { SiteIdentityContent } from '../../modules/visitor/types/siteIdentity';
 import { ShareModal } from './ShareModal';
 import { sharePageNative } from '../utils/sharePage';
 
@@ -20,6 +22,43 @@ export function PublicNavbar() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [identity, setIdentity] = useState<SiteIdentityContent | null>(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  // Hide while scrolling down and reveal again when scrolling up; the
+  // sticky header keeps its layout space, so page content never jumps.
+  // The anchor only moves once the threshold is crossed, so slow
+  // trackpad scrolling still accumulates enough travel to toggle.
+  useEffect(() => {
+    function handleScroll() {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 80) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+      } else if (currentScrollY > lastScrollY.current + 4) {
+        setIsVisible(false);
+        lastScrollY.current = currentScrollY;
+      } else if (currentScrollY < lastScrollY.current - 4) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    getSiteIdentityContent()
+      .then((siteIdentity) => {
+        if (active) setIdentity(siteIdentity);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
@@ -45,24 +84,34 @@ export function PublicNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-raised bg-gradient-to-r from-header-gradient-from via-header-gradient-via to-header-gradient-to text-white shadow-sm">
+      <header
+        className={`sticky top-0 z-40 border-b border-raised bg-gradient-to-r from-header-gradient-from via-header-gradient-via to-header-gradient-to text-white shadow-sm transition-transform duration-300 motion-reduce:transition-none ${isVisible || menuOpen || shareOpen ? 'translate-y-0' : '-translate-y-full'}`}
+      >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            aria-label="Cuttack Wushu Association home"
+            aria-label={identity ? `${identity.associationName} home` : undefined}
             className="flex shrink-0 items-center gap-3"
           >
-            <img
-              src="/assets/images/logo/cdwa-crest-logo.webp"
-              width={96}
-              height={96}
-              alt=""
-              className="h-12 w-12 rounded-full bg-white object-cover"
-            />
-            <span className="hidden font-bold font-label text-label-lg sm:inline">
-              Cuttack District Wushu Association
-            </span>
-            <span className="font-bold font-label text-label-lg sm:hidden">CDWA</span>
+            {identity && (
+              <img
+                src={identity.logo.src}
+                width={identity.logo.width}
+                height={identity.logo.height}
+                alt={identity.logo.alt}
+                className="h-12 w-12 rounded-full bg-white object-cover"
+              />
+            )}
+            {identity && (
+              <span className="hidden font-bold font-label text-label-lg sm:inline">
+                {identity.associationName}
+              </span>
+            )}
+            {identity && (
+              <span className="font-bold font-label text-label-lg sm:hidden">
+                {identity.shortName}
+              </span>
+            )}
           </Link>
           <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex">
             {links.map(([label, to]) => (

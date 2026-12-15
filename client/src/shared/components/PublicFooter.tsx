@@ -1,25 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getContactContent } from '../../modules/visitor/services/siteContentService';
-
-const explore: [string, string][] = [
-  ['Home', '/'],
-  ['About', '/about'],
-  ['Dojos', '/dojos'],
-  ['Achievements', '/achievements'],
-  ['News', '/news'],
-  ['Events', '/events'],
-  ['Gallery', '/gallery'],
-  ['FAQs', '/faqs'],
-];
-
-// Verified profile URLs are not yet published; entries stay link-free until official URLs exist.
-const socials: { label: string; url: string }[] = [
-  { label: 'Instagram', url: '' },
-  { label: 'Facebook', url: '' },
-  { label: 'X', url: '' },
-  { label: 'YouTube', url: '' },
-];
+import {
+  getContactContent,
+  getFooterContent,
+  getSiteIdentityContent,
+} from '../../modules/visitor/services/siteContentService';
+import type { FooterContent, SiteIdentityContent } from '../../modules/visitor/types/siteIdentity';
 
 function SocialGlyph({ label }: { label: string }) {
   const common = {
@@ -64,6 +50,8 @@ export function PublicFooter() {
   const [secretary, setSecretary] = useState<
     Awaited<ReturnType<typeof getContactContent>>['secretary'] | null
   >(null);
+  const [identity, setIdentity] = useState<SiteIdentityContent | null>(null);
+  const [footer, setFooter] = useState<FooterContent | null>(null);
   useEffect(() => {
     let active = true;
     getContactContent()
@@ -75,26 +63,48 @@ export function PublicFooter() {
       active = false;
     };
   }, []);
+  useEffect(() => {
+    let active = true;
+    getSiteIdentityContent()
+      .then((siteIdentity) => {
+        if (active) setIdentity(siteIdentity);
+      })
+      .catch(() => undefined);
+    getFooterContent()
+      .then((footerContent) => {
+        if (active) setFooter(footerContent);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <footer className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:px-8 py-8 sm:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <img
-            src="/assets/images/logo/cdwa-crest-logo.webp"
-            width={96}
-            height={96}
-            alt="CDWA crest"
-            className="h-16 w-16 rounded-full bg-white object-cover"
-          />
-          <h2 className="mt-4 font-headline text-headline-md uppercase">
-            Cuttack District Wushu Association
-          </h2>
-          <p className="mt-3 text-body-md text-pale">Promoting Wushu in Cuttack, Odisha.</p>
+          {identity && (
+            <>
+              <img
+                src={identity.logo.src}
+                width={identity.logo.width}
+                height={identity.logo.height}
+                alt={identity.logo.alt}
+                className="h-16 w-16 rounded-full bg-white object-cover"
+              />
+              <h2 className="mt-4 font-headline text-headline-md uppercase">
+                {identity.associationName}
+              </h2>
+              <p className="mt-3 text-body-md text-pale">{identity.tagline}</p>
+            </>
+          )}
         </div>
         <div>
-          <h3 className="font-label text-label-md uppercase tracking-widest text-gold">Explore</h3>
+          <h3 className="font-label text-label-md uppercase tracking-widest text-gold">
+            {footer?.exploreHeading}
+          </h3>
           <ul className="mt-4 flex flex-col gap-2">
-            {explore.map(([label, href]) => (
+            {(footer?.exploreLinks ?? []).map(({ label, href }) => (
               <li key={href}>
                 <Link className="text-body-md text-pale hover:text-white" to={href}>
                   {label}
@@ -105,11 +115,16 @@ export function PublicFooter() {
         </div>
         <div>
           <h3 className="font-label text-label-md uppercase tracking-widest text-gold">
-            Get in touch
+            {footer?.contactHeading}
           </h3>
-          <Link to="/contact" className="mt-4 inline-block text-body-md text-pale hover:text-white">
-            Contact the Association →
-          </Link>
+          {footer && (
+            <Link
+              to={footer.contactLinkHref}
+              className="mt-4 inline-block text-body-md text-pale hover:text-white"
+            >
+              {footer.contactLinkLabel}
+            </Link>
+          )}
           {secretary && (
             <>
               <a
@@ -129,10 +144,10 @@ export function PublicFooter() {
         </div>
         <div>
           <h3 className="font-label text-label-md uppercase tracking-widest text-gold">
-            Social media
+            {footer?.socialHeading}
           </h3>
           <div className="mt-4 flex gap-3">
-            {socials.map((social) =>
+            {(footer?.socialLinks ?? []).map((social) =>
               social.url ? (
                 <a
                   key={social.label}
@@ -160,7 +175,11 @@ export function PublicFooter() {
         </div>
       </div>
       <div className="border-t border-darkline px-4 sm:px-6 lg:px-8 py-4 text-center text-body-md text-pale">
-        © {new Date().getFullYear()} Cuttack District Wushu Association. All rights reserved.
+        {identity && footer && (
+          <>
+            © {new Date().getFullYear()} {identity.associationName}. {footer.rightsReservedLabel}
+          </>
+        )}
       </div>
     </footer>
   );

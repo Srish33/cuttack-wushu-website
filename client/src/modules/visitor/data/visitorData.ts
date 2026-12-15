@@ -1,6 +1,8 @@
 import type { VisitorContent } from '../types/content';
 import { homeContent } from './homeContent';
-import { aboutContent, contactContent, galleryContent } from './pageContent';
+import { aboutContent } from './aboutContent';
+import { contactContent } from './contactPageContent';
+import { galleryContent } from './galleryPageContent';
 
 export const visitorContent: VisitorContent = {
   dojos: [
