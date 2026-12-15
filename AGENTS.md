@@ -38,7 +38,7 @@
   - `shared/` — `permissions/`, `middleware/`, `errors/`, `utils/`.
   - `config/` — Environment validation (`env.ts`) and adapters.
   - `app.ts` & `index.ts` — Express app factory separated from TCP server startup.
-- **Service architecture (frontend):** One service per content area under `modules/visitor/services/`, exposing list and by-slug fetch functions. Only files inside `services/` may import from `data/`; pages and components must consume content exclusively through services.
+- **Service architecture (frontend):** One service per content area under `modules/visitor/services/`, exposing list and by-slug fetch functions. Only files inside `services/` may import from `data/`; pages and components must consume content exclusively through services. **Single source of truth:** Every shared piece of information must have one authoritative data source, and every consumer must retrieve it from that source (e.g. the footer and Contact page read the same secretary contact details from contact content) — never duplicate data.
 
 ---
 
@@ -55,8 +55,9 @@
 
 - Break pages into small, single-responsibility sections and reusable components; avoid monolithic page files and prop drilling.
 - Keep business logic and API adapters out of presentational components.
-- **Content separation:** Components must contain no hardcoded content — no literal sentences, headings, image paths, or link lists in JSX. All content lives in `modules/visitor/data/` and reaches pages through a service.
-- Zero hardcoded colour values scattered in components; use design tokens / Tailwind semantic theme classes (`DESIGN.md` and `src/themes/`). Always use semantic colour classes mapped to theme tokens; never introduce paired `light-*` and `dark:*` classes.
+- **Content separation:** Components must contain no hardcoded content — no literal sentences, headings, image paths, or link lists in JSX. All content lives in `modules/visitor/data/` and reaches pages through a service. All new components and pages must follow this content-management architecture: never hardcode user-facing text, headings, labels, descriptions, or image paths inside page components, even when creating entirely new designs.
+- Zero hardcoded colour values scattered in components; use design tokens / Tailwind semantic theme classes (`DESIGN.md` and `src/themes/`). Always use semantic colour classes mapped to theme tokens; never introduce paired `light-*` and `dark:*` classes. Shared components must use the existing theme variables — never hardcoded hexadecimal colours — and every UI change must be verified in both light and dark modes.
+- **Navigation integrity:** Every section navigation link must point to a valid ID belonging to its intended section. Never leave broken, missing, or incorrectly assigned section IDs.
 - Avoid unnecessary dependencies, dead code, unused imports, or duplicated logic.
 - Comment **why**, not **what**.
 - Never commit `.env` files or real credentials; keep `.env.example` updated.
@@ -100,6 +101,7 @@
 
 - **Branches:** Never commit or push directly to `main`. Work on milestone/feature branches (e.g., `milestone-0/project-foundation`, `milestone-1/public-website`) and merge via review/PR.
 - **Commit messages:** Make small, focused commits using short conventional commit messages (e.g. `feat: add gallery albums`). Use correct verb forms — "Implement", never "Implementated".
+- **Repository hygiene:** Never add ZIP archives, design exports, browser debug dumps, or unnecessary generated files to the repository. Keep large design reference files (e.g. Stitch exports) in Google Drive instead of the repository.
 - **Pull requests:** Maintain one pull request per milestone. Never merge before `npm run ci` passes and a fresh-agent review is complete (see Milestone Cycle below).
 - **Single CI Gate:** `npm run ci` must pass before any review or merge:
   1. `npm run lint`

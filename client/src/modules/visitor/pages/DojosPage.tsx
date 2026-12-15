@@ -7,11 +7,13 @@ import { SectionNav, type SectionNavItem } from '../../../shared/components/Sect
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listDojos } from '../services/dojosService';
+import { getDojosContent } from '../services/siteContentService';
 import { filterDojos } from '../utils/filterDojos';
 import type { Dojo } from '../types/content';
 
 export default function DojosPage() {
   const state = useAsyncData(listDojos);
+  const contentState = useAsyncData(getDojosContent);
   const [query, setQuery] = useState('');
   const [location, setLocation] = useState('all');
   const [selectedPhoto, setSelectedPhoto] = useState<Dojo | null>(null);
@@ -22,17 +24,18 @@ export default function DojosPage() {
   );
 
   const sections: SectionNavItem[] = [{ id: 'dojo-directory', label: 'Dojos' }];
+  if (!contentState.data)
+    return (
+      <main>
+        <VisitorContentState state={contentState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const content = contentState.data;
 
   return (
     <main>
       <SectionNav sections={sections} />
-      <PageHero
-        title="Our Dojos"
-        description="Search public listings for Wushu training centres in Cuttack. Training details are shown only when confirmed."
-        image="/assets/images/dojos/pumas-cuttack-training-floor.webp"
-        imageWidth={417}
-        imageHeight={238}
-      />
+      <PageHero {...content.hero} />
       <section id="dojo-directory" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
         <div className="grid gap-4 rounded border border-default bg-surface p-5 md:grid-cols-[1fr_auto]">
           <label className="font-label text-label-md">
@@ -103,17 +106,14 @@ export default function DojosPage() {
                           to={`/dojos/${dojo.slug}`}
                           className="mt-4 w-fit rounded bg-button-primary px-4 py-2 font-label text-label-lg text-white transition-colors hover:bg-button-hover"
                         >
-                          View Details →
+                          {content.viewDetailsLabel} →
                         </Link>
                       </div>
                     </article>
                   ))}
                 </div>
               ) : (
-                <EmptyState
-                  title="No matching dojos"
-                  message="Try a different search or location."
-                />
+                <EmptyState title={content.emptyTitle} message={content.emptyMessage} />
               );
             }}
           </VisitorContentState>

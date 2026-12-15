@@ -6,20 +6,25 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getEventSubEvent } from '../services/eventsService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function SubEventDetailsPage() {
   const { slug = '', subSlug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getEventSubEvent(slug, subSlug), [slug, subSlug]));
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.subEvent;
   return (
     <main>
       <div className="mx-auto max-w-5xl px-6 pt-6">
         <BackLink to={`/events/${slug}`} label="Event details" />
       </div>
-      <PageIntro
-        title="Sub-event details"
-        description="Competition divisions and session information appear when confirmed."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(result) => {

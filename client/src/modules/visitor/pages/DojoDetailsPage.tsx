@@ -6,20 +6,25 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getDojoBySlug } from '../services/dojosService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function DojoDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getDojoBySlug(slug), [slug]));
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.dojo;
   return (
     <main>
       <div className="mx-auto max-w-6xl px-6 pt-6">
         <BackLink to="/dojos" label="Back to dojos" />
       </div>
-      <PageIntro
-        title="Dojo details"
-        description="Public listing information. Instructor and coach names are not displayed."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(dojo) => {

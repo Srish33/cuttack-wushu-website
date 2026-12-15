@@ -4,6 +4,7 @@ export interface FormErrors {
   phone?: string;
   message?: string;
   question?: string;
+  trainingCentre?: string;
 }
 
 // Single source for form field limits; the Milestone 2 backend Zod schemas must mirror these values.
@@ -13,6 +14,7 @@ export const FORM_FIELD_LIMITS = {
   phone: 20,
   message: 2000,
   question: 2000,
+  trainingCentre: 100,
 } as const;
 
 function isValidEmail(email: string): boolean {
@@ -30,6 +32,7 @@ export function validateEnquiry(values: {
   email: string;
   phone?: string;
   message: string;
+  trainingCentre?: string;
 }): FormErrors {
   const errors: FormErrors = {};
   if (values.name.trim().length < 2) errors.name = 'Enter your name.';
@@ -46,6 +49,8 @@ export function validateEnquiry(values: {
   if (values.message.trim().length < 10) errors.message = 'Please provide at least 10 characters.';
   else if (values.message.length > FORM_FIELD_LIMITS.message)
     errors.message = `Please keep your message to ${FORM_FIELD_LIMITS.message} characters or fewer.`;
+  if ((values.trainingCentre?.length ?? 0) > FORM_FIELD_LIMITS.trainingCentre)
+    errors.trainingCentre = `Please keep your training centre to ${FORM_FIELD_LIMITS.trainingCentre} characters or fewer.`;
   return errors;
 }
 

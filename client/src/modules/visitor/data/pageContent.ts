@@ -1,4 +1,15 @@
 import type { AboutContent, ContactContent, GalleryContent } from '../types/content';
+import type * as PageContents from '../types/pageContent';
+
+const t = (title: string, description: string) => ({ title, description });
+
+const hero = ([title, description, image, imageWidth, imageHeight]: [
+  string,
+  string,
+  string,
+  number,
+  number,
+]) => ({ title, description, image, imageWidth, imageHeight, imageAlt: '' });
 
 export const aboutContent: AboutContent = {
   intro: {
@@ -230,12 +241,14 @@ export const aboutContent: AboutContent = {
     ],
   },
 };
-
 export const contactContent: ContactContent = {
-  intro: {
-    title: 'Contact Us',
-    description: 'Use the verified public contact details below or prepare an enquiry.',
-  },
+  intro: hero([
+    'Contact Us',
+    'Use the verified public contact details below or prepare an enquiry.',
+    '/assets/images/association/wao-archival-team-2024.webp',
+    1016,
+    532,
+  ]),
   secretary: {
     heading: 'Contact Information',
     phoneLabel: '+91 89085 17326',
@@ -278,13 +291,14 @@ export const contactContent: ContactContent = {
     messageLabel: 'Message *',
   },
 };
-
 export const galleryContent: GalleryContent = {
-  intro: {
-    title: 'Gallery',
-    description:
-      'Browse available association and championship imagery. Design visuals are identified as illustrative, not archival.',
-  },
+  intro: hero([
+    'Gallery',
+    'Browse available association and championship imagery. Design visuals are identified as illustrative, not archival.',
+    '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
+    1200,
+    900,
+  ]),
   allMomentsHeading: 'All Moments',
   albumsHeading: 'Championship Gallery',
   albumsEmptyTitle: 'No albums published',
@@ -292,4 +306,93 @@ export const galleryContent: GalleryContent = {
   eventsHeading: 'Events Gallery',
   videosHeading: 'Video Gallery',
   videoLabel: 'Video',
+  videoUpdatingLabel: 'Video to be updated',
+};
+export const dojosContent: PageContents.DojosPageContent = {
+  hero: hero([
+    'Our Dojos',
+    'Search public listings for Wushu training centres in Cuttack. Training details are shown only when confirmed.',
+    '/assets/images/dojos/pumas-cuttack-training-floor.webp',
+    417,
+    238,
+  ]),
+  viewDetailsLabel: 'View Details',
+  emptyTitle: 'No matching dojos',
+  emptyMessage: 'Try a different search or location.',
+};
+export const achievementsContent: PageContents.AchievementsPageContent = {
+  hero: hero([
+    'Great Achievements',
+    'Explore available championship records. Individual athletes and medal counts are listed only when verified.',
+    '/assets/images/achievements/27th-odisha-state-championship-2019.webp',
+    1200,
+    395,
+  ]),
+  featuredLabel: 'Featured achievement',
+  viewDetailsLabel: 'View Details',
+  cardDetailsLabel: 'View details',
+  statsNote:
+    'Totals are calculated from published individual results. No verified medal results are currently available.',
+  emptyTitle: 'No records in this category',
+  emptyMessage: 'Verified achievements will appear here.',
+};
+export const newsContent: PageContents.NewsPageContent = {
+  hero: hero([
+    'News & Updates',
+    'Official announcements and editorial updates are published here when details are verified.',
+    '/assets/images/events/32nd-odisha-state-championship-2026.webp',
+    415,
+    250,
+  ]),
+  announcementsHeading: 'Official Announcements',
+  announcementHeadings: ['Reference No', 'Title', 'Published Date', 'View'],
+  updatingLabel: 'To be updated',
+  announcementsEmptyMessage: 'No current announcement has been confirmed for publication.',
+  articlesEmptyTitle: 'No articles match these filters',
+  articlesEmptyMessage: 'Try another year. Verified news will appear here.',
+  readArticleLabel: 'Read Article',
+  videosHeading: 'Highlight Videos',
+  videoUpdatingLabel: 'Video to be updated',
+  videosEmptyMessage: 'No verified highlight videos are available.',
+};
+export const eventsContent: PageContents.EventsPageContent = {
+  hero: hero([
+    'Events',
+    'Browse confirmed association events. Calendar entries are derived from published event dates.',
+    '/assets/images/gallery/30th-odisha-state-championship-2024.webp',
+    1200,
+    900,
+  ]),
+  directoryHeading: 'Event Directory',
+  viewDetailsLabel: 'View Details',
+  emptyDateTitle: 'No events on this date',
+  emptyDateMessage: 'No verified events are published for {date}.',
+  directoryEmptyTitle: 'No events match this search',
+  directoryEmptyMessage:
+    'Try a different search or category. Verified event dates will appear here.',
+};
+export const faqsIntro = t(
+  'Frequently asked questions',
+  'Browse common topics or prepare a question for the Association.',
+);
+export const detailIntros: PageContents.DetailPageIntros = {
+  dojo: t(
+    'Dojo details',
+    'Public listing information. Instructor and coach names are not displayed.',
+  ),
+  achievement: t('Record details', 'Only verified event information is shown.'),
+  album: t('Album details', 'A selection of available association and championship photographs.'),
+  event: t(
+    'Event details',
+    'Dates, venue details, and sub-events are listed only after confirmation.',
+  ),
+  news: t(
+    'Association update',
+    'Verified editorial content from the Cuttack District Wushu Association.',
+  ),
+  video: t('Video view', 'Watch association videos when a verified YouTube source is available.'),
+  subEvent: t(
+    'Sub-event details',
+    'Competition divisions and session information appear when confirmed.',
+  ),
 };

@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getContactContent } from '../../modules/visitor/services/siteContentService';
 
 const explore: [string, string][] = [
   ['Home', '/'],
@@ -59,6 +61,20 @@ function SocialGlyph({ label }: { label: string }) {
 }
 
 export function PublicFooter() {
+  const [secretary, setSecretary] = useState<
+    Awaited<ReturnType<typeof getContactContent>>['secretary'] | null
+  >(null);
+  useEffect(() => {
+    let active = true;
+    getContactContent()
+      .then((contact) => {
+        if (active) setSecretary(contact.secretary);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <footer className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 sm:grid-cols-2 xl:grid-cols-[1.3fr_2fr_1fr_1fr]">
@@ -94,18 +110,22 @@ export function PublicFooter() {
           <Link to="/contact" className="mt-4 inline-block text-body-md text-pale hover:text-white">
             Contact the Association →
           </Link>
-          <a
-            href="tel:+918908517326"
-            className="mt-3 block text-body-md text-pale hover:text-white"
-          >
-            +91 89085 17326
-          </a>
-          <a
-            href="mailto:prasadnayak2941@gmail.com"
-            className="mt-2 block break-all text-body-md text-pale hover:text-white"
-          >
-            prasadnayak2941@gmail.com
-          </a>
+          {secretary && (
+            <>
+              <a
+                href={secretary.phoneHref}
+                className="mt-3 block text-body-md text-pale hover:text-white"
+              >
+                {secretary.phoneLabel}
+              </a>
+              <a
+                href={secretary.emailHref}
+                className="mt-2 block break-all text-body-md text-pale hover:text-white"
+              >
+                {secretary.emailLabel}
+              </a>
+            </>
+          )}
         </div>
         <div>
           <h3 className="font-label text-label-md uppercase tracking-widest text-gold">

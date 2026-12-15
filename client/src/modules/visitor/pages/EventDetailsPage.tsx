@@ -6,20 +6,25 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getEventBySlug } from '../services/eventsService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function EventDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getEventBySlug(slug), [slug]));
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.event;
   return (
     <main>
       <div className="mx-auto max-w-5xl px-6 pt-6">
         <BackLink to="/events" label="Back to events" />
       </div>
-      <PageIntro
-        title="Event details"
-        description="Dates, venue details, and sub-events are listed only after confirmation."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(event) => {

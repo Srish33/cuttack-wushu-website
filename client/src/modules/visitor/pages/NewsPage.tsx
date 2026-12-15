@@ -9,6 +9,7 @@ import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listVideos } from '../services/galleryService';
 import { listAnnouncements, listNews } from '../services/newsService';
+import { getNewsContent } from '../services/siteContentService';
 import type { NewsArticle, VideoItem } from '../types/content';
 
 function articleYear(item: NewsArticle): string {
@@ -24,6 +25,7 @@ export default function NewsPage() {
   const state = useAsyncData(listNews);
   const announcementsState = useAsyncData(listAnnouncements);
   const videosState = useAsyncData(listVideos);
+  const contentState = useAsyncData(getNewsContent);
   const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
   const [year, setYear] = useState('all');
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
@@ -34,6 +36,13 @@ export default function NewsPage() {
         : [],
     [state.data],
   );
+  if (!contentState.data)
+    return (
+      <main>
+        <VisitorContentState state={contentState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const content = contentState.data;
   return (
     <main>
       <SectionNav
@@ -45,16 +54,13 @@ export default function NewsPage() {
           ] as SectionNavItem[]
         }
       />
-      <PageHero
-        title="News & Updates"
-        description="Official announcements and editorial updates are published here when details are verified."
-        image="/assets/images/events/32nd-odisha-state-championship-2026.webp"
-        imageWidth={415}
-        imageHeight={250}
-      />
+      <PageHero {...content.hero} />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <h2 className="font-headline text-headline-lg uppercase text-primary">
-          Official Announcements
+        <h2
+          id="announcements"
+          className="scroll-mt-24 font-headline text-headline-lg uppercase text-primary"
+        >
+          {content.announcementsHeading}
         </h2>
         <VisitorContentState state={announcementsState}>
           {(announcements) =>
@@ -63,18 +69,11 @@ export default function NewsPage() {
                 <table className="w-full min-w-[560px] text-left">
                   <thead>
                     <tr className="border-b border-default bg-background-secondary font-label text-label-md text-primary">
-                      <th scope="col" className="px-4 py-3">
-                        Reference No
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Title
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Published Date
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        View
-                      </th>
+                      {content.announcementHeadings.map((heading) => (
+                        <th key={heading} scope="col" className="px-4 py-3">
+                          {heading}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
@@ -90,7 +89,7 @@ export default function NewsPage() {
                         <td className="px-4 py-3">{item.dateLabel}</td>
                         <td className="px-4 py-3">
                           <span className="font-label text-label-md text-accent-label">
-                            To be updated
+                            {content.updatingLabel}
                           </span>
                         </td>
                       </tr>
@@ -100,7 +99,7 @@ export default function NewsPage() {
               </div>
             ) : (
               <p className="mt-4 text-body-md text-secondary">
-                No current announcement has been confirmed for publication.
+                {content.announcementsEmptyMessage}
               </p>
             )
           }
@@ -160,7 +159,7 @@ export default function NewsPage() {
                       to={`/news/${featured.slug}`}
                       className="mt-6 inline-block rounded bg-navy px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-button-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
-                      Read Article →
+                      {content.readArticleLabel} →
                     </Link>
                   </div>
                   <Link
@@ -214,18 +213,15 @@ export default function NewsPage() {
               </div>
             ) : (
               <EmptyState
-                title="No articles match these filters"
-                message="Try another year. Verified news will appear here."
+                title={content.articlesEmptyTitle}
+                message={content.articlesEmptyMessage}
               />
             );
           }}
         </VisitorContentState>
         <section id="highlight-videos" className="mt-14 scroll-mt-24 border-t border-default pt-8">
-          <h2
-            id="announcements"
-            className="scroll-mt-24 font-headline text-headline-lg uppercase text-primary"
-          >
-            Highlight Videos
+          <h2 className="font-headline text-headline-lg uppercase text-primary">
+            {content.videosHeading}
           </h2>
           <VisitorContentState state={videosState}>
             {(videos) =>
@@ -259,16 +255,14 @@ export default function NewsPage() {
                         <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
                         <p className="mt-2 text-body-md text-secondary">{video.description}</p>
                         <p className="mt-3 font-label text-label-md text-accent-label">
-                          Video to be updated
+                          {content.videoUpdatingLabel}
                         </p>
                       </div>
                     ),
                   )}
                 </div>
               ) : (
-                <p className="mt-3 text-body-md text-secondary">
-                  No verified highlight videos are available.
-                </p>
+                <p className="mt-3 text-body-md text-secondary">{content.videosEmptyMessage}</p>
               )
             }
           </VisitorContentState>

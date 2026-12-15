@@ -42,9 +42,10 @@ export default function GalleryPage() {
       <PageHero
         title={gallery.intro.title}
         description={gallery.intro.description}
-        image="/assets/images/gallery/30th-odisha-state-championship-2024.webp"
-        imageWidth={1200}
-        imageHeight={900}
+        image={gallery.intro.image}
+        imageWidth={gallery.intro.imageWidth}
+        imageHeight={gallery.intro.imageHeight}
+        imageAlt={gallery.intro.imageAlt}
       />
       <section className="py-section-y">
         {activePhoto && (
@@ -244,7 +245,7 @@ export default function GalleryPage() {
                         <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
                         <p className="mt-2 text-body-md text-secondary">{video.description}</p>
                         <p className="mt-3 font-label text-label-md text-accent-label">
-                          Video to be updated
+                          {gallery.videoUpdatingLabel}
                         </p>
                       </div>
                     ),

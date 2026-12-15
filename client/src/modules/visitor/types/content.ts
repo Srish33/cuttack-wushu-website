@@ -102,6 +102,13 @@ export interface PageIntroContent {
   description: string;
 }
 
+export interface PageHeroContent extends PageIntroContent {
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+}
+
 export interface HomeHeroButton {
   label: string;
   href: string;
@@ -327,7 +334,7 @@ export interface ContactTopicOption {
 }
 
 export interface ContactContent {
-  intro: PageIntroContent;
+  intro: PageHeroContent;
   secretary: {
     heading: string;
     phoneLabel: string;
@@ -362,7 +369,7 @@ export interface ContactContent {
 }
 
 export interface GalleryContent {
-  intro: PageIntroContent;
+  intro: PageHeroContent;
   allMomentsHeading: string;
   albumsHeading: string;
   albumsEmptyTitle: string;
@@ -370,6 +377,7 @@ export interface GalleryContent {
   eventsHeading: string;
   videosHeading: string;
   videoLabel: string;
+  videoUpdatingLabel: string;
 }
 
 export interface VisitorContent {

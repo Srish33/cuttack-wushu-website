@@ -7,22 +7,27 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getAlbumBySlug } from '../services/galleryService';
+import { getDetailIntros } from '../services/siteContentService';
 import type { AlbumPhoto } from '../types/content';
 
 export default function AlbumDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getAlbumBySlug(slug), [slug]));
   const [photo, setPhoto] = useState<AlbumPhoto | null>(null);
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.album;
   return (
     <main>
       <div className="mx-auto max-w-6xl px-6 pt-6">
         <BackLink to="/gallery" label="Back to gallery" />
       </div>
-      <PageIntro
-        title="Album details"
-        description="A selection of available association and championship photographs."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(album) => {
