@@ -42,8 +42,8 @@ export default function AboutPage() {
         imageAlt={about.association.imageAlt}
       />
 
-      <section id="about-association" className="scroll-mt-24 px-6 py-section-y">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+      <section id="about-association" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-section-y">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
           <div>
             <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
               {about.association.heading}

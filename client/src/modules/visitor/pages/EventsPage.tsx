@@ -16,10 +16,9 @@ export default function EventsPage() {
     const date = new Date();
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   });
-  const [timeFilter, setTimeFilter] = useState('all');
-  const [category, setCategory] = useState('all');
   const [directoryQuery, setDirectoryQuery] = useState('');
   const [directoryCategory, setDirectoryCategory] = useState('all');
+  const [statusFilter, setStatusFilter] = useState<'upcoming' | 'ongoing' | 'past'>('upcoming');
   const categories = useMemo(
     () => (state.data ? [...new Set(state.data.map((item) => item.category))] : []),
     [state.data],
@@ -44,55 +43,15 @@ export default function EventsPage() {
       <PageHero {...content.hero} />
       <section
         id="event-calendar"
-        className="mx-auto grid max-w-6xl scroll-mt-24 gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]"
+        className="mx-auto grid max-w-7xl scroll-mt-24 gap-8 px-4 sm:px-6 lg:px-8 py-section-y lg:grid-cols-[1.1fr_0.9fr]"
       >
         <div>
           <EventsCalendar events={state.data ?? []} onSelect={setSelectedDate} />
         </div>
         <div>
-          <div className="mb-4 flex flex-wrap gap-3">
-            <label className="font-label text-label-md">
-              Show
-              <select
-                aria-label="Filter events by time"
-                value={timeFilter}
-                onChange={(event) => setTimeFilter(event.target.value)}
-                className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
-              >
-                <option value="all">All</option>
-                <option value="upcoming">Upcoming</option>
-                <option value="past">Past</option>
-              </select>
-            </label>
-            <label className="font-label text-label-md">
-              Category
-              <select
-                aria-label="Filter events by category"
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-                className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
-              >
-                <option value="all">All</option>
-                {categories.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
-            </label>
-          </div>
           <VisitorContentState state={state}>
             {(events) => {
-              const today = new Date().toISOString().slice(0, 10);
-              const selected = events.filter((event) => {
-                const matchesTime =
-                  timeFilter === 'all' ||
-                  (timeFilter === 'upcoming' && event.date >= today) ||
-                  (timeFilter === 'past' && event.date < today);
-                return (
-                  event.date === selectedDate &&
-                  (category === 'all' || event.category === category) &&
-                  matchesTime
-                );
-              });
+              const selected = events.filter((event) => event.date === selectedDate);
               return selected.length ? (
                 <ul className="space-y-4">
                   {selected.map((event) => (
@@ -124,28 +83,28 @@ export default function EventsPage() {
         </div>
       </section>
       <section id="event-directory" className="scroll-mt-24 border-t border-default">
-        <div className="mx-auto max-w-6xl px-6 py-section-y">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-section-y">
           <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
             {content.directoryHeading}
           </h2>
-          <div className="mt-6 grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-[1fr_auto]">
-            <label className="font-label text-label-md">
+          <div className="mt-6 grid items-end gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-[1fr_16rem]">
+            <label className="block font-semibold font-label text-label-md">
               Search events
               <input
                 aria-label="Search events"
                 value={directoryQuery}
                 onChange={(event) => setDirectoryQuery(event.target.value)}
-                className="mt-2 block w-full rounded border-default bg-input text-primary"
+                className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
                 placeholder="Search by title or description"
               />
             </label>
-            <label className="font-label text-label-md">
+            <label className="block font-semibold font-label text-label-md">
               Category
               <select
                 aria-label="Filter directory by category"
                 value={directoryCategory}
                 onChange={(event) => setDirectoryCategory(event.target.value)}
-                className="mt-2 block w-full rounded border-default bg-input text-primary"
+                className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
               >
                 <option value="all">All categories</option>
                 {categories.map((item) => (
@@ -154,9 +113,37 @@ export default function EventsPage() {
               </select>
             </label>
           </div>
+          <div
+            role="group"
+            aria-label="Filter events by status"
+            className="mt-4 flex flex-wrap justify-center gap-2"
+          >
+            {(
+              [
+                { value: 'upcoming', label: content.statusTabs[0] },
+                { value: 'ongoing', label: content.statusTabs[1] },
+                { value: 'past', label: content.statusTabs[2] },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                aria-pressed={statusFilter === tab.value}
+                onClick={() => setStatusFilter(tab.value)}
+                className={`inline-flex h-11 items-center rounded-md border px-4 font-label text-label-md font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  statusFilter === tab.value
+                    ? 'border-navy-button bg-navy-button text-white hover:bg-navy-button-hover'
+                    : 'border-navy-button bg-filter-surface text-navy-button hover:bg-navy-button/10'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
           <VisitorContentState state={state}>
             {(events) => {
               const query = directoryQuery.trim().toLocaleLowerCase();
+              const today = new Date().toISOString().slice(0, 10);
               const listed = events
                 .filter((event) => {
                   const matchesText =
@@ -166,15 +153,21 @@ export default function EventsPage() {
                       .includes(query);
                   const matchesCategory =
                     directoryCategory === 'all' || event.category === directoryCategory;
-                  return matchesText && matchesCategory;
+                  const matchesStatus =
+                    statusFilter === 'ongoing'
+                      ? event.date === today
+                      : statusFilter === 'upcoming'
+                        ? event.date > today
+                        : event.date < today;
+                  return matchesText && matchesCategory && matchesStatus;
                 })
                 .sort((a, b) => a.date.localeCompare(b.date));
               return listed.length ? (
                 <ul className="mt-6 space-y-4">
-                  {listed.map((event, index) => (
+                  {listed.map((event) => (
                     <li
                       key={event.slug}
-                      className={`flex flex-col gap-4 rounded border border-default bg-surface p-5 sm:flex-row sm:items-center ${index % 2 === 1 ? 'sm:ml-10' : ''}`}
+                      className="flex flex-col gap-4 rounded border border-default bg-surface p-5 sm:flex-row sm:items-center"
                     >
                       <img
                         src={event.image}

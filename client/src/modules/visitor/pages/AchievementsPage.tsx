@@ -64,7 +64,7 @@ export default function AchievementsPage() {
       <PageHero {...content.hero} />
       <section
         id="achievement-records"
-        className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-section-y"
       >
         <VisitorContentState state={state}>
           {(achievements) => {
@@ -103,13 +103,20 @@ export default function AchievementsPage() {
                     </div>
                   </div>
                 )}
-                <div className="rounded bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to p-5">
+                <div className="rounded bg-navy p-5">
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     {(['gold', 'silver', 'bronze', 'total'] as const).map((medal) => (
                       <div
                         key={medal}
-                        className={`p-5 text-center ${medal === 'total' ? 'rounded bg-amber text-navy' : 'rounded border border-raised bg-medal-surface text-white'}`}
+                        className={`flex flex-col items-center p-5 text-center ${medal === 'total' ? 'rounded bg-amber text-navy' : 'rounded border border-raised bg-medal-surface text-white'}`}
                       >
+                        {medal === 'total' ? (
+                          <TrophyIcon className="h-10 w-10 text-navy" />
+                        ) : (
+                          <MedalIcon
+                            className={`h-10 w-10 ${medal === 'gold' ? 'text-gold' : medal === 'silver' ? 'text-dark-silver' : 'text-bronze'}`}
+                          />
+                        )}
                         <p
                           className={`font-label text-label-sm uppercase ${medal === 'total' ? 'text-navy' : 'text-amber'}`}
                         >
@@ -121,14 +128,14 @@ export default function AchievementsPage() {
                   </div>
                 </div>
                 <p className="mt-4 text-body-md text-secondary">{content.statsNote}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <label className="font-label text-label-md">
+                <div className="mt-8 flex flex-wrap items-end gap-4">
+                  <label className="block w-56 max-w-full font-label text-label-md font-semibold">
                     Sort achievements
                     <select
                       aria-label="Sort achievements"
                       value={sort}
                       onChange={(event) => setSort(event.target.value as SortMode)}
-                      className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
+                      className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
                     >
                       <option value="newest">Newest first</option>
                       <option value="oldest">Oldest first</option>
@@ -140,7 +147,7 @@ export default function AchievementsPage() {
                     aria-expanded={medalMenuOpen}
                     aria-label="Medal filter"
                     onClick={() => setMedalMenuOpen((value) => !value)}
-                    className={`rounded border px-4 py-2 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    className={`inline-flex h-[46px] items-center rounded-md border px-4 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                       medalFilter !== 'all'
                         ? 'border-gold bg-gold text-navy'
                         : 'border-default bg-surface text-primary'
@@ -149,14 +156,18 @@ export default function AchievementsPage() {
                     Medal{medalFilter !== 'all' ? `: ${medalFilter}` : ''} ▾
                   </button>
                   {medalMenuOpen && (
-                    <span role="group" aria-label="Medal options" className="flex flex-wrap gap-2">
+                    <span
+                      role="group"
+                      aria-label="Medal options"
+                      className="flex flex-wrap items-center gap-2"
+                    >
                       {MEDAL_OPTIONS.map((option) => (
                         <button
                           key={option.value}
                           type="button"
                           aria-pressed={medalFilter === option.value}
                           onClick={() => setMedalFilter(option.value)}
-                          className={`rounded-full border px-4 py-2 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                          className={`inline-flex h-[46px] items-center rounded-full border px-4 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                             medalFilter === option.value
                               ? 'border-gold bg-gold text-navy'
                               : 'border-default bg-surface text-primary'
@@ -169,7 +180,7 @@ export default function AchievementsPage() {
                         <button
                           type="button"
                           onClick={() => setMedalFilter('all')}
-                          className="rounded-full border border-default bg-surface px-4 py-2 font-label text-label-md text-primary underline"
+                          className="inline-flex h-[46px] items-center rounded-full border border-default bg-surface px-4 font-label text-label-md text-primary underline"
                         >
                           Clear
                         </button>
@@ -230,6 +241,32 @@ export default function AchievementsPage() {
   );
 }
 
+function MedalIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+      <polygon points="10,2 15,2 13,13 7,10" fill="currentColor" opacity="0.75" />
+      <polygon points="22,2 17,2 19,13 25,10" fill="currentColor" opacity="0.75" />
+      <circle cx="16" cy="20" r="9" fill="currentColor" />
+      <circle cx="16" cy="20" r="5.5" fill="none" strokeWidth="1.6" className="stroke-navy" />
+      <polygon
+        points="16,16.8 17.3,19.3 20,19.6 18,21.4 18.5,24.1 16,22.7 13.5,24.1 14,21.4 12,19.6 14.7,19.3"
+        className="fill-navy"
+      />
+    </svg>
+  );
+}
+
+function TrophyIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M9 3h14v8c0 4-3 7-7 7s-7-3-7-7V3zm0 3H4.5C4 9 6.5 13 10 13.6c.3 1.1 1 2.1 2 2.9V22H8v3h16v-3h-4v-5.5c1-.8 1.7-1.8 2-2.9C25.5 13 28 9 27.5 6H23V3H9v3zm-2 3c.2 1.7 1.2 3 2.6 3.4-.2-1.1-.3-2.2-.3-3.4H7zm18 0h-2.3c0 1.2-.1 2.3-.3 3.4C23.8 12 24.8 10.7 25 9z"
+      />
+    </svg>
+  );
+}
+
 function AchievementCard({
   item,
   onPreview,
@@ -262,7 +299,9 @@ function AchievementCard({
         <span className="block font-label text-label-sm uppercase text-amber">{item.year}</span>
         <span className="mt-1 block font-title text-title-lg">{item.title}</span>
         {item.medal && (
-          <span className="mt-1 block text-body-md text-pale">{item.medal} medal</span>
+          <span className="mt-2 inline-block rounded-full bg-white px-3 py-1 font-label text-label-sm font-semibold uppercase text-navy">
+            {item.medal} medal
+          </span>
         )}
       </span>
       <span className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
@@ -271,6 +310,11 @@ function AchievementCard({
         <span className="mt-2 line-clamp-1 max-w-full text-body-md text-pale">
           {item.description}
         </span>
+        {item.medal && (
+          <span className="mt-2 font-label text-label-md uppercase text-amber">
+            {item.medal} medal
+          </span>
+        )}
         <span className="mt-3 font-label text-label-md underline">{detailsLabel} →</span>
       </span>
     </button>

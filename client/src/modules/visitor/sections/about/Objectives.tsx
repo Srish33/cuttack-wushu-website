@@ -4,8 +4,11 @@ type ObjectivesContent = AboutContent['objectives'];
 
 export function Objectives({ content }: { content: ObjectivesContent }) {
   return (
-    <section id="objectives" className="scroll-mt-24 bg-background-secondary px-6 py-section-y">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="objectives"
+      className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-section-y"
+    >
+      <div className="mx-auto max-w-7xl">
         <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
           {content.heading}
         </h2>
@@ -25,7 +28,6 @@ export function Objectives({ content }: { content: ObjectivesContent }) {
             </article>
           ))}
         </div>
-        <p className="mt-5 font-label text-label-sm text-secondary">{content.demoNote}</p>
       </div>
     </section>
   );

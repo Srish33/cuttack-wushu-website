@@ -4,7 +4,7 @@ type PartnersContent = HomeHighlightsContent['partners'];
 
 export function PartnersSection({ content }: { content: PartnersContent }) {
   return (
-    <section id="partners" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-12">
+    <section id="partners" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-12">
       <h2 className="text-center font-headline text-headline-md uppercase text-primary">
         {content.heading}
       </h2>

@@ -55,7 +55,7 @@ export default function NewsPage() {
         }
       />
       <PageHero {...content.hero} />
-      <section className="mx-auto max-w-6xl px-6 py-section-y">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-section-y">
         <h2
           id="announcements"
           className="scroll-mt-24 font-headline text-headline-lg uppercase text-primary"
@@ -104,26 +104,26 @@ export default function NewsPage() {
             )
           }
         </VisitorContentState>
-        <div className="mb-6 mt-10 flex flex-wrap gap-4">
-          <label className="font-label text-label-md">
+        <div className="mb-6 mt-10 grid gap-4 sm:grid-cols-[repeat(2,minmax(0,14rem))]">
+          <label className="block font-semibold font-label text-label-md">
             Sort news
             <select
               aria-label="Sort news"
               value={sort}
               onChange={(event) => setSort(event.target.value as 'newest' | 'oldest')}
-              className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
+              className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
             </select>
           </label>
-          <label className="font-label text-label-md">
+          <label className="block font-semibold font-label text-label-md">
             Year
             <select
               aria-label="Filter news by year"
               value={year}
               onChange={(event) => setYear(event.target.value)}
-              className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
+              className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
             >
               <option value="all">All years</option>
               {years.map((item) => (
@@ -240,7 +240,7 @@ export default function NewsPage() {
                         </p>
                         <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
                         <p className="mt-2 text-body-md text-secondary">{video.description}</p>
-                        <span className="mt-3 inline-block font-label text-label-md underline">
+                        <span className="mt-3 inline-block font-semibold font-label text-label-md underline">
                           Watch video →
                         </span>
                       </button>

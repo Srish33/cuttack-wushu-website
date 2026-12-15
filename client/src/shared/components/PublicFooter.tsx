@@ -77,7 +77,7 @@ export function PublicFooter() {
   }, []);
   return (
     <footer className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 sm:grid-cols-2 xl:grid-cols-[1.3fr_2fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:px-8 py-8 sm:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <img
             src="/assets/images/logo/cdwa-crest-logo.webp"
@@ -159,7 +159,7 @@ export function PublicFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-darkline px-6 py-4 text-center text-body-md text-pale">
+      <div className="border-t border-darkline px-4 sm:px-6 lg:px-8 py-4 text-center text-body-md text-pale">
         © {new Date().getFullYear()} Cuttack District Wushu Association. All rights reserved.
       </div>
     </footer>

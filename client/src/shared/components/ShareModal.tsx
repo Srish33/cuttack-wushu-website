@@ -61,7 +61,7 @@ export function ShareModal({ onClose }: { onClose: () => void }) {
           Email
         </a>
       </div>
-      <label className="mt-5 block font-label text-label-md text-primary">
+      <label className="mt-5 block font-semibold font-label text-label-md text-primary">
         Page link
         <input
           readOnly

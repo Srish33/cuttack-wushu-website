@@ -5,6 +5,7 @@ import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageHero } from '../../../shared/components/PageHero';
 import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
+import { GalleryShowcase } from '../components/GalleryShowcase';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listEvents } from '../services/eventsService';
 import { listAlbums, listVideos } from '../services/galleryService';
@@ -16,7 +17,6 @@ export default function GalleryPage() {
   const albumsState = useAsyncData(listAlbums);
   const videosState = useAsyncData(listVideos);
   const eventsState = useAsyncData(listEvents);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<AlbumPhoto | null>(null);
   if (!state.data)
     return (
@@ -26,7 +26,6 @@ export default function GalleryPage() {
     );
   const gallery = state.data;
   const photos = albumsState.data?.[0]?.photos ?? [];
-  const activePhoto = photos[activeIndex] ?? photos[0];
   return (
     <main>
       <SectionNav
@@ -48,54 +47,13 @@ export default function GalleryPage() {
         imageAlt={gallery.intro.imageAlt}
       />
       <section className="py-section-y">
-        {activePhoto && (
-          <div className="relative overflow-hidden bg-ink">
-            <button
-              type="button"
-              onClick={() => setSelectedPhoto(activePhoto)}
-              aria-label={`Open photo: ${activePhoto.alt}`}
-              className="block h-[min(60vh,600px)] w-full"
-            >
-              <img
-                src={activePhoto.src}
-                width={activePhoto.width}
-                height={activePhoto.height}
-                alt={activePhoto.alt}
-                className="h-full w-full object-cover"
-              />
-            </button>
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent">
-              <div className="mx-auto flex max-w-6xl items-end justify-between gap-4 px-6 pb-5 pt-16 text-white">
-                <p className="max-w-2xl font-title text-title-lg">{activePhoto.alt}</p>
-                <p className="shrink-0 font-label text-label-md">
-                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
-                  {String(photos.length).padStart(2, '0')}
-                </p>
-              </div>
-            </div>
-            <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-3">
-              <button
-                type="button"
-                aria-label="Previous gallery photo"
-                onClick={() =>
-                  setActiveIndex((index) => (index - 1 + photos.length) % photos.length)
-                }
-                className="rounded-full border border-white/60 bg-ink/70 px-4 py-3 text-white hover:bg-ink"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                aria-label="Next gallery photo"
-                onClick={() => setActiveIndex((index) => (index + 1) % photos.length)}
-                className="rounded-full border border-white/60 bg-ink/70 px-4 py-3 text-white hover:bg-ink"
-              >
-                →
-              </button>
-            </div>
-          </div>
+        {photos.length > 0 && (
+          <GalleryShowcase
+            title={albumsState.data?.[0]?.title ?? gallery.allMomentsHeading}
+            photos={photos}
+          />
         )}
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2
             id="all-moments"
             className="mt-12 scroll-mt-24 font-headline text-display-lg-mobile uppercase md:text-display-lg"

@@ -39,6 +39,7 @@ export interface EventsPageContent {
   emptyDateMessage: string;
   directoryEmptyTitle: string;
   directoryEmptyMessage: string;
+  statusTabs: string[];
 }
 
 export interface DetailPageIntros {

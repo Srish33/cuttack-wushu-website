@@ -14,7 +14,10 @@ function initialsFor(name: string): string {
 
 export function TestimonialsSection({ content }: { content: TestimonialsContentData }) {
   return (
-    <section id="testimonials" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
+    <section
+      id="testimonials"
+      className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-section-y"
+    >
       <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
         {content.heading}
       </h2>

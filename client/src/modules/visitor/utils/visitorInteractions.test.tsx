@@ -1,13 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { listAchievements } from '../services/achievementsService';
 import { listDojos } from '../services/dojosService';
 import { EventsCalendar } from '../components/EventsCalendar';
 import { filterDojos } from './filterDojos';
 import { calculateMedalStats } from './medalStats';
-import { FORM_FIELD_LIMITS, validateEnquiry, validateQuestion } from './validateForms';
+import {
+  FORM_FIELD_LIMITS,
+  validateDojoEnquiry,
+  validateEnquiry,
+  validateQuestion,
+} from './validateForms';
 import { submitEnquiry } from '../services/siteContentService';
 import type { Achievement } from '../types/content';
 
@@ -57,7 +62,12 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       record('unconfirmed-result', null),
     ];
     expect(calculateMedalStats(records)).toEqual({ gold: 1, silver: 1, bronze: 1, total: 3 });
-    expect(calculateMedalStats(await listAchievements()).total).toBe(0);
+    expect(calculateMedalStats(await listAchievements())).toEqual({
+      gold: 2,
+      silver: 1,
+      bronze: 1,
+      total: 4,
+    });
   });
 
   it('selects a calendar date and reports it to the event list', async () => {
@@ -98,7 +108,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
         phone: '12345',
         message: 'I would like to know more.',
       }),
-    ).toEqual({ phone: 'Enter a valid Indian mobile number.' });
+    ).toEqual({ phone: 'Enter a valid mobile number.' });
     expect(
       validateQuestion({ name: 'A', email: 'visitor@example.com', question: 'Short' }),
     ).toEqual({
@@ -115,13 +125,18 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       message: 2000,
       question: 2000,
       trainingCentre: 100,
+      subject: 100,
+      location: 200,
+      website: 254,
+      contactInfo: 254,
+      description: 500,
     });
 
     const atLimitEmail = `${'a'.repeat(242)}@example.com`;
     expect(atLimitEmail).toHaveLength(FORM_FIELD_LIMITS.email);
     expect(
       validateEnquiry({
-        name: 'a'.repeat(FORM_FIELD_LIMITS.name),
+        name: 'ab'.repeat(FORM_FIELD_LIMITS.name / 2),
         email: atLimitEmail,
         phone: '+91 89085 17326',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message),
@@ -130,7 +145,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     ).toEqual({});
     expect(
       validateQuestion({
-        name: 'a'.repeat(FORM_FIELD_LIMITS.name),
+        name: 'ab'.repeat(FORM_FIELD_LIMITS.name / 2),
         email: atLimitEmail,
         question: 'a'.repeat(FORM_FIELD_LIMITS.question),
       }),
@@ -139,7 +154,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     const overLimitEmail = `${'a'.repeat(243)}@example.com`;
     expect(
       validateEnquiry({
-        name: 'a'.repeat(FORM_FIELD_LIMITS.name + 1),
+        name: 'ab'.repeat(51),
         email: overLimitEmail,
         phone: 'invalid-phone!',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message + 1),
@@ -148,13 +163,13 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     ).toEqual({
       name: 'Please keep your name to 100 characters or fewer.',
       email: 'Please keep your email to 254 characters or fewer.',
-      phone: 'Enter a valid Indian mobile number.',
+      phone: 'Enter a valid mobile number.',
       message: 'Please keep your message to 2000 characters or fewer.',
       trainingCentre: 'Please keep your training centre to 100 characters or fewer.',
     });
     expect(
       validateQuestion({
-        name: 'a'.repeat(FORM_FIELD_LIMITS.name + 1),
+        name: 'ab'.repeat(51),
         email: overLimitEmail,
         question: 'a'.repeat(FORM_FIELD_LIMITS.question + 1),
       }),
@@ -177,6 +192,9 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: /Your name/ }), 'Visitor');
+    expect(screen.queryByText('Enter your name.')).not.toBeInTheDocument();
+    expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
   });
 
   it('submits the enquiry topic and training centre from the contact form', async () => {
@@ -227,6 +245,103 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
+  });
+
+  it('validates dojo enquiry fields including email, phone and website', () => {
+    const valid = {
+      fullName: 'Visitor',
+      email: 'visitor@example.com',
+      phone: '9876543210',
+      subject: 'Get Your Dojo Featured',
+      dojoName: 'Pumas Cuttack',
+      location: 'Kalyani Nagar, Cuttack 753010',
+      website: 'https://example.com',
+      contactInfo: '+91 98765 43210',
+      description: 'A training centre.',
+      message: 'I would like to feature my dojo.',
+    };
+    expect(validateDojoEnquiry(valid)).toEqual({});
+    expect(
+      validateDojoEnquiry({
+        ...valid,
+        email: 'not-an-email',
+        phone: '12345',
+        website: 'example.com',
+        contactInfo: 'ssssssssssss',
+      }),
+    ).toEqual({
+      email: 'Enter a valid email address.',
+      phone: 'Enter a valid mobile number.',
+      website: 'Enter a valid website URL starting with https://.',
+      contactInfo: 'Enter a valid mobile number or email address.',
+    });
+    expect(validateDojoEnquiry({ ...valid, contactInfo: 'visitor@example.com' })).toEqual({});
+  });
+
+  it('toggles dojo visibility and opens the featured dojo enquiry from the listing', async () => {
+    const user = userEvent.setup();
+    const { default: DojosPage } = await import('../pages/DojosPage');
+    render(
+      <MemoryRouter>
+        <DojosPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Pumas Cuttack' })).toBeInTheDocument();
+    const viewAll = screen.getByRole('button', { name: 'View all' });
+    expect(viewAll).toHaveAttribute('aria-expanded', 'false');
+    await user.click(viewAll);
+    expect(screen.getByRole('button', { name: 'Show less' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await user.click(screen.getByRole('button', { name: 'Get your Dojo featured' }));
+    expect(
+      await screen.findByRole('dialog', { name: 'Get your dojo featured' }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Full name')).toBeInTheDocument();
+    expect(screen.getByLabelText('Subject')).toHaveValue('Get Your Dojo Featured');
+  });
+
+  it('filters directory events by the upcoming, ongoing and past status tabs', async () => {
+    const user = userEvent.setup();
+    const { default: EventsPage } = await import('../pages/EventsPage');
+    render(
+      <MemoryRouter>
+        <EventsPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('Illustrative State Wushu Championship')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Filter events by time')).not.toBeInTheDocument();
+    const pastTab = screen.getByRole('button', { name: 'Past events' });
+    await user.click(pastTab);
+    expect(pastTab).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByText('No events match this search')).toBeInTheDocument();
+    expect(screen.queryByText('Illustrative State Wushu Championship')).not.toBeInTheDocument();
+  });
+
+  it('shows the dojo photo collage, map and structured details on the details page', async () => {
+    const user = userEvent.setup();
+    const { default: DojoDetailsPage } = await import('../pages/DojoDetailsPage');
+    render(
+      <MemoryRouter initialEntries={['/dojos/pumas-cuttack']}>
+        <Routes>
+          <Route path="/dojos/:slug" element={<DojoDetailsPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('Training Disciplines')).toBeInTheDocument();
+    expect(screen.getByText('Taolu (Forms)')).toBeInTheDocument();
+    expect(screen.getByText('Training Schedule')).toBeInTheDocument();
+    expect(screen.getByTitle('Map for Pumas Cuttack')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open in Google Maps ↗' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('google.com/maps/search'),
+    );
+    expect(screen.getByText('+3 View More')).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: 'View photo: Sanda bout competitor in red' }),
+    );
+    expect(await screen.findByText('3 / 6')).toBeInTheDocument();
   });
 
   it('filters FAQ content by topic', async () => {

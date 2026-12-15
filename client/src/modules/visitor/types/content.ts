@@ -10,9 +10,12 @@ export interface Dojo {
   disciplineFocus?: 'Taolu' | 'Sanda' | 'Both';
   scheduleStatus: string;
   mapQuery: string;
+  disciplines?: string[];
+  phone?: string;
+  email?: string;
+  photos?: AlbumPhoto[];
   placeholder?: boolean;
 }
-
 export interface Achievement {
   slug: string;
   title: string;
@@ -24,7 +27,6 @@ export interface Achievement {
   discipline: 'Taolu' | 'Sanda' | 'Unspecified';
   medal: 'gold' | 'silver' | 'bronze' | null;
 }
-
 export interface NewsArticle {
   slug: string;
   title: string;
@@ -36,7 +38,6 @@ export interface NewsArticle {
   category: string;
   summary: string;
 }
-
 export interface CalendarEvent {
   slug: string;
   title: string;
@@ -51,7 +52,6 @@ export interface CalendarEvent {
   durationLabel?: string;
   placeholder?: boolean;
 }
-
 export interface OfficialAnnouncement {
   referenceNo: string;
   title: string;
@@ -297,18 +297,15 @@ export interface AboutContent {
   };
   objectives: {
     heading: string;
-    demoNote: string;
     items: AboutObjectiveContent[];
   };
   history: {
     heading: string;
     intro: string;
-    demoNote: string;
     milestones: AboutHistoryMilestoneContent[];
   };
   members: {
     heading: string;
-    demoNote: string;
     viewAllLabel: string;
     showLessLabel: string;
     members: AboutMemberContent[];

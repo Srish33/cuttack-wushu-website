@@ -21,6 +21,16 @@
   }
 }
 
+/* Deep bottom-up navy overlay keeps hero text legible over photography. */
+.hero-dark-overlay {
+  background-image: linear-gradient(
+    to top,
+    rgba(10, 22, 48, 0.92) 0%,
+    rgba(10, 22, 48, 0.55) 55%,
+    rgba(10, 22, 48, 0.25) 100%
+  );
+}
+
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0);

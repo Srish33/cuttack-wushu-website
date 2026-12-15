@@ -25,15 +25,12 @@ export function PageHero({
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-br from-navy/90 via-navy/75 to-burgundy/60"
-      />
-      <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <h1 className="max-w-3xl font-headline text-display-lg-mobile uppercase md:text-display-lg">
+      <div aria-hidden="true" className="hero-dark-overlay absolute inset-0" />
+      <div className="relative mx-auto flex min-h-[340px] max-w-7xl flex-col items-center justify-end px-4 pb-10 pt-24 text-center sm:px-6 md:min-h-[400px] md:pb-14 lg:px-8">
+        <h1 className="mx-auto max-w-3xl font-headline text-display-lg-mobile uppercase md:text-display-lg">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-body-lg text-pale">{description}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-body-lg text-pale">{description}</p>
       </div>
     </header>
   );

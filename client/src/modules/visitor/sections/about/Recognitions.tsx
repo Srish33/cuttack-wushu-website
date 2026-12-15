@@ -38,8 +38,11 @@ export function Recognitions({ content }: { content: RecognitionsContent }) {
 
   return (
     <>
-      <section id="recognitions" className="scroll-mt-24 bg-background-secondary px-6 py-section-y">
-        <div className="mx-auto max-w-6xl">
+      <section
+        id="recognitions"
+        className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-section-y"
+      >
+        <div className="mx-auto max-w-7xl">
           <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {content.heading}
           </h2>
