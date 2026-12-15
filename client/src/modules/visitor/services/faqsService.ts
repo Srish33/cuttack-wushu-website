@@ -1,9 +1,8 @@
-import { visitorContent } from '../data/visitorData';
 import type { FaqItem } from '../types/content';
+import { fetchJson, postJson } from './apiClient';
 
 export async function listFaqs(): Promise<FaqItem[]> {
-  await Promise.resolve();
-  return visitorContent.faqs;
+  return fetchJson<FaqItem[]>('/faqs');
 }
 
 export async function submitVisitorQuestion(values: {
@@ -11,7 +10,9 @@ export async function submitVisitorQuestion(values: {
   email: string;
   question: string;
 }): Promise<void> {
-  await Promise.resolve();
-  void values;
-  throw new Error('Unable to submit your question. Please try again later.');
+  await postJson(
+    '/faqs/questions',
+    values,
+    'Unable to submit your question. Please try again later.',
+  );
 }

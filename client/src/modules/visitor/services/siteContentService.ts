@@ -1,12 +1,3 @@
-import { visitorContent } from '../data/visitorData';
-import {
-  achievementsContent,
-  detailIntros,
-  dojosContent,
-  eventsContent,
-  faqsIntro,
-  newsContent,
-} from '../data/pageContent';
 import type {
   AboutContent,
   ContactContent,
@@ -21,55 +12,46 @@ import type {
   EventsPageContent,
   NewsPageContent,
 } from '../types/pageContent';
+import { fetchJson, postJson } from './apiClient';
 
 export async function getHomeContent(): Promise<HomeContent> {
-  await Promise.resolve();
-  return visitorContent.home;
+  return fetchJson<HomeContent>('/content/home');
 }
 
 export async function getAboutContent(): Promise<AboutContent> {
-  await Promise.resolve();
-  return visitorContent.about;
+  return fetchJson<AboutContent>('/content/about');
 }
 
 export async function getContactContent(): Promise<ContactContent> {
-  await Promise.resolve();
-  return visitorContent.contact;
+  return fetchJson<ContactContent>('/content/contact');
 }
 
 export async function getGalleryContent(): Promise<GalleryContent> {
-  await Promise.resolve();
-  return visitorContent.gallery;
+  return fetchJson<GalleryContent>('/content/gallery');
 }
 
 export async function getDojosContent(): Promise<DojosPageContent> {
-  await Promise.resolve();
-  return dojosContent;
+  return fetchJson<DojosPageContent>('/content/dojosPage');
 }
 
 export async function getAchievementsContent(): Promise<AchievementsPageContent> {
-  await Promise.resolve();
-  return achievementsContent;
+  return fetchJson<AchievementsPageContent>('/content/achievementsPage');
 }
 
 export async function getNewsContent(): Promise<NewsPageContent> {
-  await Promise.resolve();
-  return newsContent;
+  return fetchJson<NewsPageContent>('/content/newsPage');
 }
 
 export async function getEventsContent(): Promise<EventsPageContent> {
-  await Promise.resolve();
-  return eventsContent;
+  return fetchJson<EventsPageContent>('/content/eventsPage');
 }
 
 export async function getFaqsIntro(): Promise<PageIntroContent> {
-  await Promise.resolve();
-  return faqsIntro;
+  return fetchJson<PageIntroContent>('/content/faqsIntro');
 }
 
 export async function getDetailIntros(): Promise<DetailPageIntros> {
-  await Promise.resolve();
-  return detailIntros;
+  return fetchJson<DetailPageIntros>('/content/detailIntros');
 }
 
 export async function submitEnquiry(values: {
@@ -80,7 +62,5 @@ export async function submitEnquiry(values: {
   topic?: string;
   trainingCentre?: string;
 }): Promise<void> {
-  await Promise.resolve();
-  void values;
-  throw new Error('Unable to submit your enquiry. Please try again later.');
+  await postJson('/enquiries', values, 'Unable to submit your enquiry. Please try again later.');
 }

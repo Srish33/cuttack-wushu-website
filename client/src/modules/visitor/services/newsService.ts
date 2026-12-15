@@ -1,17 +1,14 @@
-import { visitorContent } from '../data/visitorData';
 import type { NewsArticle, OfficialAnnouncement } from '../types/content';
+import { fetchJson, fetchJsonOrNull } from './apiClient';
 
 export async function listNews(): Promise<NewsArticle[]> {
-  await Promise.resolve();
-  return visitorContent.news;
+  return fetchJson<NewsArticle[]>('/news');
 }
 
 export async function getNewsArticleBySlug(slug: string): Promise<NewsArticle | null> {
-  await Promise.resolve();
-  return visitorContent.news.find((item) => item.slug === slug) ?? null;
+  return fetchJsonOrNull<NewsArticle>(`/news/${encodeURIComponent(slug)}`);
 }
 
 export async function listAnnouncements(): Promise<OfficialAnnouncement[]> {
-  await Promise.resolve();
-  return visitorContent.announcements;
+  return fetchJson<OfficialAnnouncement[]>('/announcements');
 }
