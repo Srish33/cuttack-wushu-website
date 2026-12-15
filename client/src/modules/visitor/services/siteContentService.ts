@@ -77,6 +77,8 @@ export async function submitEnquiry(values: {
   email: string;
   phone?: string;
   message: string;
+  topic?: string;
+  trainingCentre?: string;
 }): Promise<void> {
   await Promise.resolve();
   void values;

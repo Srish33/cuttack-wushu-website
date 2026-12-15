@@ -8,7 +8,15 @@ import { EventsCalendar } from '../components/EventsCalendar';
 import { filterDojos } from './filterDojos';
 import { calculateMedalStats } from './medalStats';
 import { FORM_FIELD_LIMITS, validateEnquiry, validateQuestion } from './validateForms';
+import { submitEnquiry } from '../services/siteContentService';
 import type { Achievement } from '../types/content';
+
+vi.mock('../services/siteContentService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../services/siteContentService')>();
+  return { ...actual, submitEnquiry: vi.fn(async () => undefined) };
+});
+
+const submitEnquiryMock = vi.mocked(submitEnquiry);
 
 describe('Visitor search, record calculations, calendar, and form validation', () => {
   it('filters dojo listings by search text and location', async () => {
@@ -106,6 +114,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       phone: 20,
       message: 2000,
       question: 2000,
+      trainingCentre: 100,
     });
 
     const atLimitEmail = `${'a'.repeat(242)}@example.com`;
@@ -116,6 +125,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
         email: atLimitEmail,
         phone: '+91 89085 17326',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message),
+        trainingCentre: 'a'.repeat(FORM_FIELD_LIMITS.trainingCentre),
       }),
     ).toEqual({});
     expect(
@@ -133,12 +143,14 @@ describe('Visitor search, record calculations, calendar, and form validation', (
         email: overLimitEmail,
         phone: 'invalid-phone!',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message + 1),
+        trainingCentre: 'a'.repeat(FORM_FIELD_LIMITS.trainingCentre + 1),
       }),
     ).toEqual({
       name: 'Please keep your name to 100 characters or fewer.',
       email: 'Please keep your email to 254 characters or fewer.',
       phone: 'Enter a valid Indian mobile number.',
       message: 'Please keep your message to 2000 characters or fewer.',
+      trainingCentre: 'Please keep your training centre to 100 characters or fewer.',
     });
     expect(
       validateQuestion({
@@ -165,6 +177,46 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
+  });
+
+  it('submits the enquiry topic and training centre from the contact form', async () => {
+    const user = userEvent.setup();
+    submitEnquiryMock.mockClear();
+    const { default: ContactPage } = await import('../pages/ContactPage');
+    render(
+      <MemoryRouter>
+        <ContactPage />
+      </MemoryRouter>,
+    );
+    await user.type(await screen.findByRole('textbox', { name: 'Your name *' }), 'Visitor');
+    await user.type(
+      screen.getByRole('textbox', { name: 'Email address *' }),
+      'visitor@example.com',
+    );
+    await user.type(screen.getByRole('textbox', { name: 'Phone number *' }), '9876543210');
+    await user.selectOptions(screen.getByLabelText('Enquiry topic'), 'dojo-information');
+    const trainingCentreInput = screen.getByRole('textbox', { name: 'Training centre' });
+    expect(trainingCentreInput).toHaveAttribute(
+      'maxlength',
+      String(FORM_FIELD_LIMITS.trainingCentre),
+    );
+    await user.type(trainingCentreInput, 'Pumas Cuttack');
+    await user.type(
+      screen.getByRole('textbox', { name: 'Message *' }),
+      'I would like to know more about training.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Submit Inquiry' }));
+    await vi.waitFor(() => expect(submitEnquiryMock).toHaveBeenCalledTimes(1));
+    expect(submitEnquiryMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Visitor',
+        email: 'visitor@example.com',
+        phone: '9876543210',
+        message: 'I would like to know more about training.',
+        topic: 'dojo-information',
+        trainingCentre: 'Pumas Cuttack',
+      }),
+    );
   });
 
   it('marks empty visitor questions as invalid in the rendered form', async () => {

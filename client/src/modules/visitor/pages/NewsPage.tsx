@@ -56,7 +56,10 @@ export default function NewsPage() {
       />
       <PageHero {...content.hero} />
       <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <h2 className="font-headline text-headline-lg uppercase text-primary">
+        <h2
+          id="announcements"
+          className="scroll-mt-24 font-headline text-headline-lg uppercase text-primary"
+        >
           {content.announcementsHeading}
         </h2>
         <VisitorContentState state={announcementsState}>
@@ -217,10 +220,7 @@ export default function NewsPage() {
           }}
         </VisitorContentState>
         <section id="highlight-videos" className="mt-14 scroll-mt-24 border-t border-default pt-8">
-          <h2
-            id="announcements"
-            className="scroll-mt-24 font-headline text-headline-lg uppercase text-primary"
-          >
+          <h2 className="font-headline text-headline-lg uppercase text-primary">
             {content.videosHeading}
           </h2>
           <VisitorContentState state={videosState}>

@@ -11,17 +11,23 @@ import { FORM_FIELD_LIMITS, validateEnquiry, type FormErrors } from '../utils/va
 export default function ContactPage() {
   const state = useAsyncData(getContactContent);
   const [topic, setTopic] = useState('general');
+  const [trainingCentre, setTrainingCentre] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [message, setMessage] = useState('');
   const [values, setValues] = useState({ name: '', email: '', phone: '', message: '' });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors = validateEnquiry(values);
+    const enquiryValues = {
+      ...values,
+      topic,
+      ...(topic === 'dojo-information' ? { trainingCentre } : {}),
+    };
+    const nextErrors = validateEnquiry(enquiryValues);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
     try {
-      await submitEnquiry(values);
+      await submitEnquiry(enquiryValues);
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -142,7 +148,7 @@ export default function ContactPage() {
               <select
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
-                className="mt-2 block h-[46px] w-full rounded-md border border-[#D1D5DB] bg-[#FFFFFF] px-[14px] text-base text-[#2B2F36] focus:border-[#0B1D42] focus:outline-none focus:ring-2 focus:ring-[#0B1D42]/30"
+                className="mt-2 block h-[46px] w-full rounded-md border border-default bg-input px-[14px] text-base text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-gold"
               >
                 {contact.form.topics.map((topicOption) => (
                   <option key={topicOption.value} value={topicOption.value}>
@@ -152,10 +158,14 @@ export default function ContactPage() {
               </select>
             </label>
             {topic === 'dojo-information' && (
-              <label className="text-[14px] font-bold text-primary">
-                {contact.form.trainingCentreLabel}
-                <Input className="mt-2" placeholder={contact.form.trainingCentrePlaceholder} />
-              </label>
+              <Field label={contact.form.trainingCentreLabel} error={errors.trainingCentre}>
+                <Input
+                  maxLength={FORM_FIELD_LIMITS.trainingCentre}
+                  placeholder={contact.form.trainingCentrePlaceholder}
+                  value={trainingCentre}
+                  onChange={(event) => setTrainingCentre(event.target.value)}
+                />
+              </Field>
             )}
             <Field label={contact.form.messageLabel} error={errors.message}>
               <Textarea
