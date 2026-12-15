@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../../app/providers/ThemeContext';
 import { ShareModal } from './ShareModal';
+import { sharePageNative } from '../utils/sharePage';
 
 const links: [string, string][] = [
   ['Home', '/'],
@@ -27,6 +28,14 @@ export function PublicNavbar() {
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
   }, []);
+
+  async function handleShare() {
+    const outcome = await sharePageNative();
+    if (outcome === 'unavailable') {
+      setMenuOpen(false);
+      setShareOpen(true);
+    }
+  }
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `whitespace-nowrap font-label text-label-lg transition-colors ${isActive ? 'border-b-2 border-amber pb-1 text-amber' : 'text-pale hover:text-white'}`;
@@ -81,7 +90,7 @@ export function PublicNavbar() {
             </button>
             <button
               type="button"
-              onClick={() => setShareOpen(true)}
+              onClick={() => void handleShare()}
               className="hidden rounded border border-raised bg-raised-surface px-4 py-2 font-label text-label-lg text-white transition-colors duration-state-change hover:bg-raised-hover sm:block"
             >
               Share ›
@@ -121,7 +130,7 @@ export function PublicNavbar() {
             ))}
             <button
               type="button"
-              onClick={() => setShareOpen(true)}
+              onClick={() => void handleShare()}
               className="text-left font-label text-label-lg text-pale"
             >
               Share ›
