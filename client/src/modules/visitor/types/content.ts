@@ -7,8 +7,10 @@ export interface Dojo {
   imageWidth?: number;
   imageHeight?: number;
   description: string;
+  disciplineFocus?: 'Taolu' | 'Sanda' | 'Both';
   scheduleStatus: string;
   mapQuery: string;
+  placeholder?: boolean;
 }
 
 export interface Achievement {
@@ -27,6 +29,7 @@ export interface NewsArticle {
   slug: string;
   title: string;
   dateLabel: string;
+  dateISO?: string;
   image: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -44,6 +47,17 @@ export interface CalendarEvent {
   imageWidth?: number;
   imageHeight?: number;
   subEvents: EventSubEvent[];
+  venue?: string;
+  durationLabel?: string;
+  placeholder?: boolean;
+}
+
+export interface OfficialAnnouncement {
+  referenceNo: string;
+  title: string;
+  dateLabel: string;
+  dateISO?: string;
+  placeholder?: boolean;
 }
 
 export interface EventSubEvent {
@@ -74,6 +88,7 @@ export interface VideoItem {
   title: string;
   description: string;
   videoId: string | null;
+  placeholder?: boolean;
 }
 
 export interface FaqItem {
@@ -83,7 +98,6 @@ export interface FaqItem {
 }
 
 export interface PageIntroContent {
-  eyebrow: string;
   title: string;
   description: string;
 }
@@ -95,19 +109,13 @@ export interface HomeHeroButton {
 }
 
 export interface HomeHeroContent {
-  eyebrow: string;
   title: string;
   description: string;
   image: string;
   imageWidth: number;
   imageHeight: number;
-  illustrativeNote: string;
+  imageAlt: string;
   buttons: HomeHeroButton[];
-}
-
-export interface HomeCardContent {
-  title: string;
-  text: string;
 }
 
 export interface HomeAboutContent {
@@ -115,58 +123,29 @@ export interface HomeAboutContent {
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
-  caption: string;
   heading: string;
   paragraphs: string[];
-  mission: HomeCardContent;
-  vision: HomeCardContent;
   readMoreLabel: string;
   readMoreHref: string;
 }
 
-export interface HomeDisciplineContent {
-  title: string;
-  image: string;
-  imageWidth: number;
-  imageHeight: number;
-  imageAlt: string;
-  text: string;
-}
-
 export interface HomeWushuContent {
-  eyebrow: string;
   heading: string;
   description: string;
-  disciplines: HomeDisciplineContent[];
   exploreLabel: string;
   exploreHref: string;
 }
 
 export interface HomeDojosIntroContent {
-  eyebrow: string;
   title: string;
   description: string;
+  disciplineLabel: string;
   cardLinkLabel: string;
   emptyTitle: string;
   emptyMessage: string;
 }
 
-export interface HomeExploreCardContent {
-  title: string;
-  href: string;
-  image: string;
-  imageWidth: number;
-  imageHeight: number;
-}
-
-export interface HomeExploreContent {
-  eyebrow: string;
-  heading: string;
-  cards: HomeExploreCardContent[];
-}
-
 export interface HomeFaqBandContent {
-  eyebrow: string;
   heading: string;
   text: string;
   linkLabel: string;
@@ -177,39 +156,51 @@ export interface HomeFaqBandContent {
   cardLinkHref: string;
 }
 
+export interface TestimonialItemContent {
+  name: string;
+  role: string;
+  quote: string;
+}
+
+export interface HomeDemoEventContent {
+  title: string;
+  dateLabel: string;
+  venueLabel: string;
+  description: string;
+  category: string;
+}
+
 export interface HomeHighlightsContent {
   featuredAchievements: {
-    eyebrow: string;
     heading: string;
-    viewAllLabel: string;
-    viewAllHref: string;
-    pendingText: string;
+    viewDetailsLabel: string;
+    medalPendingText: string;
     emptyTitle: string;
     emptyMessage: string;
   };
   latestNews: {
     eyebrow: string;
-    heading: string;
     linkLabel: string;
     linkHref: string;
+    readLabel: string;
     emptyTitle: string;
     emptyMessage: string;
   };
   upcomingEvents: {
-    eyebrow: string;
     heading: string;
     linkLabel: string;
     linkHref: string;
+    viewDetailsLabel: string;
+    venuePendingLabel: string;
     emptyMessage: string;
+    demoNote: string;
+    demoItems: HomeDemoEventContent[];
   };
   testimonials: {
-    eyebrow: string;
     heading: string;
-    pendingLabel: string;
-    quotes: string[];
+    items: TestimonialItemContent[];
   };
   photoJournal: {
-    eyebrow: string;
     heading: string;
     linkLabel: string;
     linkHref: string;
@@ -217,10 +208,7 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    image: string;
-    imageWidth: number;
-    imageHeight: number;
-    imageAlt: string;
+    items: { name: string }[];
   };
 }
 
@@ -230,7 +218,6 @@ export interface HomeContent {
   about: HomeAboutContent;
   wushu: HomeWushuContent;
   dojosIntro: HomeDojosIntroContent;
-  explore: HomeExploreContent;
   faqBand: HomeFaqBandContent;
   highlights: HomeHighlightsContent;
 }
@@ -244,10 +231,43 @@ export interface AboutInfoCardContent {
   imageAlt?: string;
 }
 
+export interface AboutObjectiveContent {
+  title: string;
+  text: string;
+  icon: string;
+}
+
+export interface AboutHistoryMilestoneContent {
+  period: string;
+  title: string;
+  text: string;
+}
+
+export interface AboutMemberContent {
+  id: string;
+  name: string;
+  designation: string;
+  bio: string;
+  email: string;
+  phone: string;
+  displayOrder: number;
+  reportsTo: string | null;
+}
+
+export interface AboutCertificateContent {
+  title: string;
+  issuer: string;
+  category: string;
+  kind: 'image' | 'pdf';
+  src?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+}
+
 export interface AboutContent {
   intro: PageIntroContent;
   association: {
-    eyebrow: string;
     heading: string;
     paragraphs: string[];
     image: string;
@@ -256,39 +276,48 @@ export interface AboutContent {
     imageAlt: string;
     caption: string;
   };
-  values: AboutInfoCardContent[];
-  members: {
-    eyebrow: string;
+  mission: {
     heading: string;
-    groups: string[];
-    placeholderText: string;
-    detailsLabel: string;
-    modalText: string;
+    statement: string;
+    points: string[];
+    icon: string;
+  };
+  vision: {
+    heading: string;
+    statement: string;
+    points: string[];
+    icon: string;
+  };
+  objectives: {
+    heading: string;
+    demoNote: string;
+    items: AboutObjectiveContent[];
+  };
+  history: {
+    heading: string;
+    intro: string;
+    demoNote: string;
+    milestones: AboutHistoryMilestoneContent[];
+  };
+  members: {
+    heading: string;
+    demoNote: string;
+    viewAllLabel: string;
+    showLessLabel: string;
+    members: AboutMemberContent[];
   };
   wushu: {
-    eyebrow: string;
     heading: string;
     description: string;
+    topicsHeading: string;
+    topics: string[];
     disciplines: AboutInfoCardContent[];
-    traditionTitle: string;
-    traditionText: string;
   };
-  trainingCentreCta: {
+  recognitions: {
     heading: string;
-    buttonLabel: string;
-    buttonHref: string;
-  };
-  affiliations: {
-    eyebrow: string;
-    heading: string;
-    text: string;
-    detailsLabel: string;
-    modalTitle: string;
-    modalText: string;
-    image: string;
-    imageWidth: number;
-    imageHeight: number;
-    imageAlt: string;
+    demoNote: string;
+    viewLabel: string;
+    items: AboutCertificateContent[];
   };
 }
 
@@ -315,10 +344,6 @@ export interface ContactContent {
     addressLabel: string;
     mapsLabel: string;
     mapsHref: string;
-    noteText: string;
-    noteLinkLabel: string;
-    noteLinkHref: string;
-    noteSuffix: string;
   };
   form: {
     heading: string;
@@ -327,6 +352,7 @@ export interface ContactContent {
     fallbackErrorMessage: string;
     nameLabel: string;
     emailLabel: string;
+    phoneLabel: string;
     topicLabel: string;
     topics: ContactTopicOption[];
     trainingCentreLabel: string;
@@ -341,6 +367,7 @@ export interface GalleryContent {
   albumsHeading: string;
   albumsEmptyTitle: string;
   albumsEmptyMessage: string;
+  eventsHeading: string;
   videosHeading: string;
   videoLabel: string;
 }
@@ -349,6 +376,7 @@ export interface VisitorContent {
   dojos: Dojo[];
   achievements: Achievement[];
   news: NewsArticle[];
+  announcements: OfficialAnnouncement[];
   events: CalendarEvent[];
   albums: PhotoAlbum[];
   videos: VideoItem[];

@@ -1,15 +1,28 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ModalDialog } from '../../../shared/components/ModalDialog';
-import { PageIntro } from '../../../shared/components/PageIntro';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getAboutContent } from '../services/siteContentService';
+import { AboutHero } from '../sections/about/AboutHero';
+import { AboutWushu } from '../sections/about/AboutWushu';
+import { HistoryTimeline } from '../sections/about/HistoryTimeline';
+import { MembersSection } from '../sections/about/MembersSection';
+import { MissionVision } from '../sections/about/MissionVision';
+import { Objectives } from '../sections/about/Objectives';
+import { Recognitions } from '../sections/about/Recognitions';
+
+const ABOUT_SECTIONS: SectionNavItem[] = [
+  { id: 'about-association', label: 'Association' },
+  { id: 'mission', label: 'Mission' },
+  { id: 'vision', label: 'Vision' },
+  { id: 'objectives', label: 'Objectives' },
+  { id: 'history', label: 'History' },
+  { id: 'members', label: 'Members' },
+  { id: 'about-wushu', label: 'About Wushu' },
+  { id: 'recognitions', label: 'Recognitions' },
+];
 
 export default function AboutPage() {
   const state = useAsyncData(getAboutContent);
-  const [selectedMember, setSelectedMember] = useState<string | null>(null);
-  const [showAffiliationDetails, setShowAffiliationDetails] = useState(false);
   if (!state.data)
     return (
       <main>
@@ -19,184 +32,50 @@ export default function AboutPage() {
   const about = state.data;
   return (
     <main>
-      <PageIntro
-        eyebrow={about.intro.eyebrow}
+      <SectionNav sections={ABOUT_SECTIONS} />
+      <AboutHero
         title={about.intro.title}
         description={about.intro.description}
-        dark
+        image={about.association.image}
+        imageWidth={about.association.imageWidth}
+        imageHeight={about.association.imageHeight}
+        imageAlt={about.association.imageAlt}
       />
-      <section
-        id="about-association"
-        className="border-b border-raised bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to py-section-y text-white"
-      >
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            <div>
-              <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-                {about.association.eyebrow}
+
+      <section id="about-association" className="scroll-mt-24 px-6 py-section-y">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
+              {about.association.heading}
+            </h2>
+            {about.association.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-body-lg text-secondary">
+                {paragraph}
               </p>
-              <h2 className="mt-3 font-headline text-display-lg-mobile uppercase text-white md:text-display-lg">
-                {about.association.heading}
-              </h2>
-              <p className="mt-4 text-body-lg text-pale">{about.association.paragraphs[0]}</p>
-              <p className="mt-4 text-body-lg text-pale">{about.association.paragraphs[1]}</p>
-            </div>
-            <figure className="rounded border border-raised bg-gradient-to-br from-surface to-input p-3">
-              <img
-                src={about.association.image}
-                width={about.association.imageWidth}
-                height={about.association.imageHeight}
-                alt={about.association.imageAlt}
-                loading="lazy"
-                className="h-80 w-full rounded-sm object-cover"
-              />
-              <figcaption className="mt-2 px-1 font-label text-label-sm uppercase text-secondary ">
-                {about.association.caption}
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section className="bg-background-secondary px-6 py-section-y ">
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
-          {about.values.map((value) => (
-            <InfoCard key={value.title} title={value.title} text={value.text} />
-          ))}
-        </div>
-      </section>
-      <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
-          {about.members.eyebrow}
-        </p>
-        <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-          {about.members.heading}
-        </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {about.members.groups.map((group) => (
-            <article key={group} className="rounded border border-default bg-surface p-5 ">
-              <h3 className="font-title text-title-lg">{group}</h3>
-              <p className="mt-2 text-body-md text-secondary ">{about.members.placeholderText}</p>
-              <button
-                type="button"
-                onClick={() => setSelectedMember(group)}
-                className="mt-4 font-label text-label-md underline"
-              >
-                {about.members.detailsLabel}
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section
-        id="about-wushu"
-        className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
-      >
-        <div className="mx-auto max-w-6xl">
-          <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-            {about.wushu.eyebrow}
-          </p>
-          <h2 className="mt-2 font-headline text-display-lg-mobile uppercase text-white md:text-display-lg">
-            {about.wushu.heading}
-          </h2>
-          <p className="mt-4 max-w-3xl text-body-lg text-pale">{about.wushu.description}</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {about.wushu.disciplines.map((discipline) => (
-              <InfoCard key={discipline.title} {...discipline} />
             ))}
           </div>
-          <div className="mt-10 border-t border-darkline pt-8">
-            <h3 className="font-headline text-headline-lg uppercase text-white">
-              {about.wushu.traditionTitle}
-            </h3>
-            <p className="mt-3 max-w-3xl text-body-lg text-pale">{about.wushu.traditionText}</p>
-          </div>
+          <figure className="rounded border border-default bg-surface p-3 shadow-sm">
+            <img
+              src={about.association.image}
+              width={about.association.imageWidth}
+              height={about.association.imageHeight}
+              alt={about.association.imageAlt}
+              loading="lazy"
+              className="h-80 w-full rounded-sm object-cover"
+            />
+            <figcaption className="mt-2 px-1 font-label text-label-sm uppercase text-secondary">
+              {about.association.caption}
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section className="bg-night-surface px-6 py-12 text-center text-white">
-        <h2 className="font-headline text-headline-lg uppercase">
-          {about.trainingCentreCta.heading}
-        </h2>
-        <Link
-          to={about.trainingCentreCta.buttonHref}
-          className="mt-5 inline-block rounded bg-gradient-to-r from-button-primary to-rust px-5 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
-        >
-          {about.trainingCentreCta.buttonLabel}
-        </Link>
-      </section>
-      <section className="bg-background-secondary px-6 py-section-y ">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
-              {about.affiliations.eyebrow}
-            </p>
-            <h2 className="mt-2 font-headline text-headline-lg uppercase">
-              {about.affiliations.heading}
-            </h2>
-            <p className="mt-3 max-w-2xl text-body-md text-secondary ">{about.affiliations.text}</p>
-            <button
-              type="button"
-              onClick={() => setShowAffiliationDetails(true)}
-              className="mt-4 font-label text-label-md underline"
-            >
-              {about.affiliations.detailsLabel}
-            </button>
-          </div>
-          <img
-            src={about.affiliations.image}
-            width={about.affiliations.imageWidth}
-            height={about.affiliations.imageHeight}
-            alt={about.affiliations.imageAlt}
-            loading="lazy"
-            className="h-24 w-48 object-contain"
-          />
-        </div>
-      </section>
-      {selectedMember && (
-        <ModalDialog title={selectedMember} onClose={() => setSelectedMember(null)}>
-          <p className="text-body-md text-secondary ">{about.members.modalText}</p>
-        </ModalDialog>
-      )}
-      {showAffiliationDetails && (
-        <ModalDialog
-          title={about.affiliations.modalTitle}
-          onClose={() => setShowAffiliationDetails(false)}
-        >
-          <p className="text-body-md text-secondary ">{about.affiliations.modalText}</p>
-        </ModalDialog>
-      )}
-    </main>
-  );
-}
 
-function InfoCard({
-  title,
-  text,
-  image,
-  imageWidth,
-  imageHeight,
-  imageAlt = '',
-}: {
-  title: string;
-  text: string;
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  imageAlt?: string;
-}) {
-  return (
-    <article className="overflow-hidden rounded border border-default bg-surface p-6 ">
-      {image && (
-        <img
-          src={image}
-          width={imageWidth}
-          height={imageHeight}
-          alt={imageAlt}
-          loading="lazy"
-          className="mb-5 h-48 w-full object-cover"
-        />
-      )}
-      <h3 className="font-title text-title-lg">{title}</h3>
-      <p className="mt-3 text-body-md text-secondary ">{text}</p>
-    </article>
+      <MissionVision mission={about.mission} vision={about.vision} />
+      <Objectives content={about.objectives} />
+      <HistoryTimeline content={about.history} />
+      <MembersSection content={about.members} />
+      <AboutWushu content={about.wushu} />
+      <Recognitions content={about.recognitions} />
+    </main>
   );
 }

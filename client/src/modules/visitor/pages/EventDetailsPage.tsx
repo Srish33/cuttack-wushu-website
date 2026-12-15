@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
@@ -11,8 +12,10 @@ export default function EventDetailsPage() {
   const state = useAsyncData(useCallback(() => getEventBySlug(slug), [slug]));
   return (
     <main>
+      <div className="mx-auto max-w-5xl px-6 pt-6">
+        <BackLink to="/events" label="Back to events" />
+      </div>
       <PageIntro
-        eyebrow="Event information"
         title="Event details"
         description="Dates, venue details, and sub-events are listed only after confirmation."
         dark
@@ -41,6 +44,29 @@ export default function EventDetailsPage() {
                 </p>
                 <h2 className="mt-2 font-headline text-headline-lg uppercase">{event.title}</h2>
                 <p className="mt-4 text-body-lg text-secondary ">{event.description}</p>
+                <dl className="mt-6 grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-2">
+                  <div>
+                    <dt className="font-label text-label-md">Date</dt>
+                    <dd className="mt-1 text-body-md text-secondary ">{event.date}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-label text-label-md">Venue</dt>
+                    <dd className="mt-1 text-body-md text-secondary ">
+                      {event.venue ?? 'Venue to be confirmed'}
+                    </dd>
+                  </div>
+                  {event.durationLabel && (
+                    <div>
+                      <dt className="font-label text-label-md">Duration</dt>
+                      <dd className="mt-1 text-body-md text-secondary ">{event.durationLabel}</dd>
+                    </div>
+                  )}
+                </dl>
+                {event.placeholder && (
+                  <p className="mt-4 text-body-md text-secondary ">
+                    Illustrative sample event — confirmed details will replace these placeholders.
+                  </p>
+                )}
                 {event.subEvents.length > 0 && (
                   <ul className="mt-6 space-y-3">
                     {event.subEvents.map((subEvent) => (

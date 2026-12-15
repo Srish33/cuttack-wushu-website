@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { YouTubeEmbed } from '../../../shared/components/YouTubeEmbed';
@@ -15,8 +16,10 @@ export default function NewsDetailsPage() {
   const videosState = useAsyncData(listVideos);
   return (
     <main>
+      <div className="mx-auto max-w-4xl px-6 pt-6">
+        <BackLink to="/news" label="Back to newsroom" />
+      </div>
       <PageIntro
-        eyebrow="Newsroom"
         title="Association update"
         description="Verified editorial content from the Cuttack District Wushu Association."
         dark
@@ -67,9 +70,6 @@ export default function NewsDetailsPage() {
                     No verified highlight video is attached to this update.
                   </p>
                 )}
-                <Link to="/news" className="mt-6 inline-block font-label text-label-md underline">
-                  ← Back to newsroom
-                </Link>
               </>
             );
           }}

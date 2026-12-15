@@ -1,15 +1,39 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
-import { PageIntro } from '../../../shared/components/PageIntro';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listDojos } from '../services/dojosService';
+import { listEvents } from '../services/eventsService';
+import { listNews } from '../services/newsService';
 import { getHomeContent } from '../services/siteContentService';
+import { FaqContactPreview } from '../sections/home/FaqContactPreview';
 import { HomeHighlights } from '../sections/home/HomeHighlights';
+import { isUpcomingEvent } from '../utils/eventDates';
+
+const HOME_SECTIONS: SectionNavItem[] = [
+  { id: 'about-association', label: 'About' },
+  { id: 'about-wushu', label: 'What is Wushu?' },
+  { id: 'dojos', label: 'Dojos' },
+  { id: 'featured-achievement', label: 'Achievement' },
+  { id: 'latest-news', label: 'News' },
+  { id: 'upcoming-events', label: 'Events' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'wushu-in-frame', label: 'Wushu in Frame' },
+  { id: 'partners', label: 'Partners' },
+  { id: 'faqs', label: 'FAQs' },
+];
+
+interface TickerItem {
+  label: string;
+  href?: string;
+}
 
 export default function HomePage() {
   const state = useAsyncData(getHomeContent);
   const dojosState = useAsyncData(listDojos);
+  const newsState = useAsyncData(listNews);
+  const eventsState = useAsyncData(listEvents);
   if (!state.data)
     return (
       <main>
@@ -17,44 +41,80 @@ export default function HomePage() {
       </main>
     );
   const home = state.data;
+
+  const linkedNotices: TickerItem[] = [
+    ...(newsState.data?.slice(0, 2).map((article) => ({
+      label: article.title,
+      href: `/news/${article.slug}`,
+    })) ?? []),
+    ...(eventsState.data
+      ?.filter((event) => isUpcomingEvent(event.date))
+      .slice(0, 2)
+      .map((event) => ({
+        label: `${event.title} · ${event.date}`,
+        href: `/events/${event.slug}`,
+      })) ?? []),
+  ];
+  const tickerItems: TickerItem[] = [
+    ...linkedNotices,
+    ...home.liveUpdateNotices.map((label) => ({ label })),
+  ];
+
   return (
     <main>
+      <SectionNav sections={HOME_SECTIONS} />
       <section
         aria-label="Latest updates"
         className="overflow-hidden bg-gradient-to-r from-red to-rust px-6 py-3 text-white"
       >
         <div className="animate-ticker font-label text-label-md">
-          {home.liveUpdateNotices.map((notice) => (
-            <span key={notice} className="pr-12">
-              {notice}
-            </span>
-          ))}
-          {home.liveUpdateNotices.map((notice) => (
-            <span key={`copy-${notice}`} aria-hidden="true" className="pr-12">
-              {notice}
-            </span>
-          ))}
+          {[...tickerItems, ...tickerItems].map((item, index) => {
+            const duplicate = index >= tickerItems.length;
+            const className = 'pr-12 hover:underline';
+            return item.href && !duplicate ? (
+              <Link key={`${item.label}-${index}`} to={item.href} className={className}>
+                {item.label}
+              </Link>
+            ) : (
+              <span
+                key={`${item.label}-${index}`}
+                aria-hidden={duplicate || undefined}
+                className="pr-12"
+              >
+                {item.label}
+              </span>
+            );
+          })}
         </div>
       </section>
-      <section className="relative min-h-[540px] overflow-hidden bg-navy">
+
+      <section className="relative overflow-hidden bg-navy">
         <img
           src={home.hero.image}
           width={home.hero.imageWidth}
           height={home.hero.imageHeight}
+          alt={home.hero.imageAlt}
           fetchPriority="high"
-          alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy/75 via-ink/60 to-navy/85" />
-        <div className="relative mx-auto flex min-h-[540px] max-w-6xl flex-col items-center justify-center gap-4 px-6 py-24 text-center md:py-32">
-          <p className="rounded border border-darkline bg-navy/60 px-3 py-1 font-label text-label-md uppercase text-amber">
-            {home.hero.eyebrow}
-          </p>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy/85 via-navy/60 to-burgundy/50"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-gold/25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full border border-gold/15"
+        />
+        <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col items-center justify-center gap-5 px-6 py-24 text-center md:py-28">
           <h1 className="max-w-3xl font-headline text-display-xl-mobile uppercase leading-tight text-white md:text-display-xl">
             {home.hero.title}
           </h1>
           <p className="max-w-lg text-body-lg text-pale">{home.hero.description}</p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
             {home.hero.buttons.map((button) => (
               <Link
                 key={button.href}
@@ -71,241 +131,122 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="max-w-lg text-label-sm text-pale">{home.hero.illustrativeNote}</p>
         </div>
       </section>
 
       <section
         id="about-association"
-        className="border-b border-default bg-gradient-to-b from-section-gradient-from via-section-gradient-via to-section-gradient-to/45 py-section-y"
+        className="scroll-mt-24 bg-gradient-to-b from-section-gradient-from via-section-gradient-via to-section-gradient-to/45 px-6 py-section-y"
       >
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
-          <figure className="flex flex-col gap-2 rounded border border-default bg-gradient-to-br from-surface to-input p-3 shadow-sm ">
+        <div className="mx-auto grid max-w-6xl overflow-hidden rounded border border-default shadow-sm md:grid-cols-2">
+          <div className="relative min-h-64 md:min-h-full">
             <img
               src={home.about.image}
               width={home.about.imageWidth}
               height={home.about.imageHeight}
               alt={home.about.imageAlt}
               loading="lazy"
-              className="h-72 w-full rounded-sm object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
-            <figcaption className="px-1 font-label text-label-sm uppercase text-secondary ">
-              {home.about.caption}
-            </figcaption>
-          </figure>
-          <div>
-            <h2 className="font-headline text-display-lg-mobile uppercase leading-none text-primary md:text-display-lg">
+            <div
+              aria-hidden="true"
+              className="absolute inset-y-0 right-0 hidden w-28 bg-gradient-to-r from-transparent to-navy md:block"
+            />
+          </div>
+          <div className="flex flex-col justify-center bg-navy p-8 text-white md:p-12">
+            <h2 className="font-headline text-display-lg-mobile uppercase leading-none md:text-display-lg">
               {home.about.heading}
             </h2>
-            <p className="mt-4 text-body-lg text-secondary ">{home.about.paragraphs[0]}</p>
-            <p className="mt-3 text-body-lg text-secondary ">{home.about.paragraphs[1]}</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {[home.about.mission, home.about.vision].map((card) => (
-                <article key={card.title} className="rounded border border-default bg-surface p-4 ">
-                  <h3 className="font-title text-title-md">{card.title}</h3>
-                  <p className="mt-1 text-body-md text-secondary ">{card.text}</p>
-                </article>
-              ))}
-            </div>
+            {home.about.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-body-lg text-pale">
+                {paragraph}
+              </p>
+            ))}
             <Link
               to={home.about.readMoreHref}
-              className="mt-5 inline-block font-label text-label-lg text-accent-label underline "
+              className="mt-6 w-fit rounded bg-gold px-5 py-2.5 font-label text-label-lg text-navy transition-colors hover:bg-amber"
             >
-              {home.about.readMoreLabel}
+              {home.about.readMoreLabel} →
             </Link>
           </div>
         </div>
       </section>
 
-      <section
-        id="about-wushu"
-        className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
-      >
-        <div className="mx-auto max-w-6xl">
-          <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-            {home.wushu.eyebrow}
-          </p>
-          <h2 className="mt-3 font-headline text-display-lg-mobile uppercase md:text-display-lg">
+      <section id="about-wushu" className="scroll-mt-24 bg-background-secondary px-6 py-12">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {home.wushu.heading}
           </h2>
-          <p className="mt-3 max-w-2xl text-body-lg text-pale">{home.wushu.description}</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {home.wushu.disciplines.map((discipline) => (
-              <DisciplineCard key={discipline.title} {...discipline} />
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link
-              to={home.wushu.exploreHref}
-              className="inline-block rounded bg-white px-5 py-2.5 font-label text-label-lg text-navy hover:bg-pale"
-            >
-              {home.wushu.exploreLabel}
-            </Link>
-          </div>
+          <p className="mt-4 text-body-lg text-secondary">{home.wushu.description}</p>
+          <Link
+            to={home.wushu.exploreHref}
+            className="mt-6 inline-block font-label text-label-lg text-accent-label underline"
+          >
+            {home.wushu.exploreLabel}
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <PageIntro
-          eyebrow={home.dojosIntro.eyebrow}
-          title={home.dojosIntro.title}
-          description={home.dojosIntro.description}
-          level={2}
-        />
+      <section id="dojos" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
+        <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
+          {home.dojosIntro.title}
+        </h2>
+        <p className="mt-3 max-w-2xl text-body-lg text-secondary">{home.dojosIntro.description}</p>
         <VisitorContentState state={dojosState}>
           {(dojos) =>
             dojos.length ? (
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                {dojos.map((dojo) => (
-                  <Link
-                    to={`/dojos/${dojo.slug}`}
+              <div className="mt-8 grid gap-5 md:grid-cols-3">
+                {dojos.slice(0, 6).map((dojo) => (
+                  <article
                     key={dojo.slug}
-                    className="group overflow-hidden rounded border border-default bg-surface "
+                    className="flex flex-col rounded border border-default bg-surface p-5 shadow-sm"
                   >
-                    <img
-                      src={dojo.image}
-                      width={dojo.imageWidth}
-                      height={dojo.imageHeight}
-                      alt={`${dojo.name} training floor`}
-                      loading="lazy"
-                      className="h-56 w-full object-cover transition-transform group-hover:scale-[1.02]"
-                    />
-                    <div className="p-5">
-                      <h3 className="font-title text-title-lg">{dojo.name}</h3>
-                      <p className="mt-2 text-body-md text-secondary ">{dojo.address}</p>
-                      <span className="mt-4 inline-block font-label text-label-md text-accent-label ">
-                        {home.dojosIntro.cardLinkLabel}
+                    <h3 className="font-title text-title-lg text-primary">{dojo.name}</h3>
+                    <p className="mt-3 flex items-start gap-2 text-body-md text-secondary">
+                      <span
+                        className="material-symbols-outlined text-lg text-gold"
+                        aria-hidden="true"
+                      >
+                        location_on
                       </span>
-                    </div>
-                  </Link>
+                      {dojo.address}
+                    </p>
+                    <p className="mt-2 text-body-md text-secondary">{dojo.description}</p>
+                    {dojo.disciplineFocus && (
+                      <p className="mt-3 text-body-md text-secondary">
+                        <span className="font-label text-label-md uppercase text-accent-label">
+                          {home.dojosIntro.disciplineLabel}:
+                        </span>{' '}
+                        {dojo.disciplineFocus}
+                      </p>
+                    )}
+                    <p className="mt-3 font-label text-label-sm text-secondary">
+                      {dojo.scheduleStatus}
+                    </p>
+                    <Link
+                      to={`/dojos/${dojo.slug}`}
+                      className="mt-5 inline-block w-fit rounded bg-button-primary px-4 py-2 font-label text-label-lg text-white transition-colors hover:bg-button-hover"
+                    >
+                      {home.dojosIntro.cardLinkLabel} →
+                    </Link>
+                  </article>
                 ))}
               </div>
             ) : (
-              <EmptyState
-                title={home.dojosIntro.emptyTitle}
-                message={home.dojosIntro.emptyMessage}
-              />
+              <div className="mt-8">
+                <EmptyState
+                  title={home.dojosIntro.emptyTitle}
+                  message={home.dojosIntro.emptyMessage}
+                />
+              </div>
             )
           }
         </VisitorContentState>
       </section>
 
-      <section className="bg-deep-surface px-6 py-section-y text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-            {home.explore.eyebrow}
-          </p>
-          <h2 className="mt-3 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            {home.explore.heading}
-          </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {home.explore.cards.map((card) => (
-              <ExploreCard key={card.title} {...card} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       <HomeHighlights highlights={home.highlights} />
 
-      <section className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
-          <div>
-            <p className="font-label text-label-sm uppercase tracking-widest text-amber">
-              {home.faqBand.eyebrow}
-            </p>
-            <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-              {home.faqBand.heading}
-            </h2>
-            <p className="mt-3 text-body-md text-pale">{home.faqBand.text}</p>
-            <Link
-              to={home.faqBand.linkHref}
-              className="mt-4 inline-block font-label text-label-md text-amber underline"
-            >
-              {home.faqBand.linkLabel}
-            </Link>
-          </div>
-          <div className="rounded border border-raised bg-medal-surface p-6">
-            <h3 className="font-title text-title-lg">{home.faqBand.cardTitle}</h3>
-            <p className="mt-2 text-body-md text-muted-on-dark ">{home.faqBand.cardText}</p>
-            <Link
-              to={home.faqBand.cardLinkHref}
-              className="mt-4 inline-block font-label text-label-md text-amber underline"
-            >
-              {home.faqBand.cardLinkLabel}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FaqContactPreview content={home.faqBand} />
     </main>
-  );
-}
-
-function DisciplineCard({
-  title,
-  image,
-  imageWidth,
-  imageHeight,
-  imageAlt,
-  text,
-}: {
-  title: string;
-  image: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  imageAlt: string;
-  text: string;
-}) {
-  return (
-    <article className="overflow-hidden rounded border border-raised bg-surface text-primary">
-      <img
-        src={image}
-        width={imageWidth}
-        height={imageHeight}
-        alt={imageAlt}
-        loading="lazy"
-        className="h-56 w-full object-cover"
-      />
-      <div className="p-5">
-        <h3 className="font-title text-title-lg">{title}</h3>
-        <p className="mt-2 text-body-md text-secondary ">{text}</p>
-        <Link
-          to="/about#about-wushu"
-          className="mt-4 inline-block font-label text-label-lg underline"
-        >
-          Learn more →
-        </Link>
-      </div>
-    </article>
-  );
-}
-
-function ExploreCard({
-  title,
-  href,
-  image,
-  imageWidth,
-  imageHeight,
-}: {
-  title: string;
-  href: string;
-  image: string;
-  imageWidth?: number;
-  imageHeight?: number;
-}) {
-  return (
-    <Link to={href} className="group relative block h-48 overflow-hidden rounded">
-      <img
-        src={image}
-        width={imageWidth}
-        height={imageHeight}
-        alt=""
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform group-hover:scale-105"
-      />
-      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-4 pt-12 font-headline text-headline-md uppercase text-white">
-        {title}
-      </span>
-    </Link>
   );
 }

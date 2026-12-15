@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { YouTubeEmbed } from '../../../shared/components/YouTubeEmbed';
@@ -12,8 +13,10 @@ export default function VideoDetailsPage() {
   const state = useAsyncData(useCallback(() => getVideoBySlug(slug), [slug]));
   return (
     <main>
+      <div className="mx-auto max-w-5xl px-6 pt-6">
+        <BackLink to="/gallery" label="Back to gallery" />
+      </div>
       <PageIntro
-        eyebrow="Video collection"
         title="Video view"
         description="Watch association videos when a verified YouTube source is available."
         dark
@@ -37,12 +40,6 @@ export default function VideoDetailsPage() {
                     />
                   )}
                 </div>
-                <Link
-                  to="/gallery"
-                  className="mt-6 inline-block font-label text-label-md underline"
-                >
-                  ← Back to gallery
-                </Link>
               </article>
             );
           }}

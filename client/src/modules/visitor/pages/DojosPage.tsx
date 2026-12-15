@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
-import { PageIntro } from '../../../shared/components/PageIntro';
+import { PageHero } from '../../../shared/components/PageHero';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listDojos } from '../services/dojosService';
@@ -13,26 +14,34 @@ export default function DojosPage() {
   const state = useAsyncData(listDojos);
   const [query, setQuery] = useState('');
   const [location, setLocation] = useState('all');
-  const [selected, setSelected] = useState<Dojo | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<Dojo | null>(null);
+
+  const locations = useMemo(
+    () => (state.data ? [...new Set(state.data.map((item) => item.location))] : []),
+    [state.data],
+  );
+
+  const sections: SectionNavItem[] = [{ id: 'dojo-directory', label: 'Dojos' }];
 
   return (
     <main>
-      <PageIntro
-        eyebrow="Find a place to train"
-        title="Dojos directory"
+      <SectionNav sections={sections} />
+      <PageHero
+        title="Our Dojos"
         description="Search public listings for Wushu training centres in Cuttack. Training details are shown only when confirmed."
-        dark
+        image="/assets/images/dojos/pumas-cuttack-training-floor.webp"
+        imageWidth={417}
+        imageHeight={238}
       />
-      <section className="mx-auto max-w-6xl px-6 py-section-y">
-        <div className="grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-[1fr_auto]">
+      <section id="dojo-directory" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
+        <div className="grid gap-4 rounded border border-default bg-surface p-5 md:grid-cols-[1fr_auto]">
           <label className="font-label text-label-md">
-            Search by name or area
+            Search by name, location or address
             <input
               aria-label="Search dojos"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="mt-2 block w-full rounded border-default bg-input text-primary "
+              className="mt-2 block w-full rounded border-default bg-input text-primary"
               placeholder="Search training centres"
             />
           </label>
@@ -42,10 +51,12 @@ export default function DojosPage() {
               aria-label="Filter by location"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              className="mt-2 block w-full rounded border-default bg-input text-primary "
+              className="mt-2 block w-full rounded border-default bg-input text-primary"
             >
               <option value="all">All locations</option>
-              <option value="Cuttack">Cuttack</option>
+              {locations.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
             </select>
           </label>
         </div>
@@ -54,11 +65,11 @@ export default function DojosPage() {
             {(dojos) => {
               const results = filterDojos(dojos, query, location);
               return results.length ? (
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {results.map((dojo) => (
                     <article
                       key={dojo.slug}
-                      className="overflow-hidden rounded border border-default bg-surface "
+                      className="flex flex-col overflow-hidden rounded border border-default bg-surface"
                     >
                       <button
                         type="button"
@@ -72,45 +83,28 @@ export default function DojosPage() {
                           height={dojo.imageHeight}
                           alt={`${dojo.name} training floor`}
                           loading="lazy"
-                          className="h-56 w-full object-cover"
+                          className="h-44 w-full object-cover"
                         />
                       </button>
-                      <iframe
-                        title={`Map for ${dojo.name}`}
-                        src={`https://maps.google.com/maps?q=${encodeURIComponent(dojo.mapQuery)}&output=embed`}
-                        loading="lazy"
-                        className="h-48 w-full border-y border-default "
-                      />
-                      <div className="p-6">
-                        <p className="font-label text-label-sm uppercase text-accent-label ">
-                          {dojo.location}
+                      <div className="flex flex-1 flex-col p-5">
+                        <h2 className="font-title text-title-lg">{dojo.name}</h2>
+                        <p className="mt-1 text-body-md text-secondary">
+                          {dojo.location} · {dojo.address}
                         </p>
-                        <h2 className="mt-2 font-title text-title-lg">{dojo.name}</h2>
-                        <p className="mt-2 text-body-md text-secondary ">{dojo.address}</p>
-                        <p className="mt-3 text-body-md text-secondary ">{dojo.scheduleStatus}</p>
-                        <div className="mt-5 flex flex-wrap gap-4">
-                          <Link
-                            to={`/dojos/${dojo.slug}`}
-                            className="font-label text-label-md underline"
-                          >
-                            Full details
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => setSelected(dojo)}
-                            className="font-label text-label-md underline"
-                          >
-                            Quick view
-                          </button>
-                          <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dojo.mapQuery)}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-label text-label-md underline"
-                          >
-                            Open map
-                          </a>
-                        </div>
+                        {dojo.disciplineFocus && (
+                          <p className="mt-1 font-label text-label-sm uppercase text-accent-label">
+                            {dojo.disciplineFocus}
+                          </p>
+                        )}
+                        <p className="mt-2 flex-1 text-body-md text-secondary">
+                          {dojo.scheduleStatus}
+                        </p>
+                        <Link
+                          to={`/dojos/${dojo.slug}`}
+                          className="mt-4 w-fit rounded bg-button-primary px-4 py-2 font-label text-label-lg text-white transition-colors hover:bg-button-hover"
+                        >
+                          View Details →
+                        </Link>
                       </div>
                     </article>
                   ))}
@@ -124,24 +118,6 @@ export default function DojosPage() {
             }}
           </VisitorContentState>
         </div>
-        {selected && (
-          <ModalDialog title={selected.name} onClose={() => setSelected(null)}>
-            <img
-              src={selected.image}
-              width={selected.imageWidth}
-              height={selected.imageHeight}
-              alt={`${selected.name} training floor`}
-              className="h-56 w-full rounded object-cover"
-            />
-            <p className="mt-4 text-body-md text-secondary ">{selected.address}</p>
-            <p className="mt-2 text-body-md text-secondary ">{selected.scheduleStatus}</p>
-            <p className="mt-4">
-              <Link to={`/dojos/${selected.slug}`} className="font-label text-label-md underline">
-                Open dojo details →
-              </Link>
-            </p>
-          </ModalDialog>
-        )}
         {selectedPhoto && (
           <ModalDialog title={`${selectedPhoto.name} photo`} onClose={() => setSelectedPhoto(null)}>
             <img
@@ -151,6 +127,8 @@ export default function DojosPage() {
               alt={`${selectedPhoto.name} training floor`}
               className="max-h-[70vh] w-full rounded object-contain"
             />
+            <p className="mt-4 text-body-md text-secondary">{selectedPhoto.address}</p>
+            <p className="mt-2 text-body-md text-secondary">{selectedPhoto.scheduleStatus}</p>
           </ModalDialog>
         )}
       </section>

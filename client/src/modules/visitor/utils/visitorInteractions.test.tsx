@@ -72,15 +72,25 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(validateEnquiry({ name: ' ', email: 'bad', message: 'short' })).toEqual({
       name: 'Enter your name.',
       email: 'Enter a valid email address.',
+      phone: 'Enter your phone number.',
       message: 'Please provide at least 10 characters.',
     });
     expect(
       validateEnquiry({
         name: 'Visitor',
         email: 'visitor@example.com',
+        phone: '8908517326',
         message: 'I would like to know more.',
       }),
     ).toEqual({});
+    expect(
+      validateEnquiry({
+        name: 'Visitor',
+        email: 'visitor@example.com',
+        phone: '12345',
+        message: 'I would like to know more.',
+      }),
+    ).toEqual({ phone: 'Enter a valid Indian mobile number.' });
     expect(
       validateQuestion({ name: 'A', email: 'visitor@example.com', question: 'Short' }),
     ).toEqual({
@@ -104,6 +114,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       validateEnquiry({
         name: 'a'.repeat(FORM_FIELD_LIMITS.name),
         email: atLimitEmail,
+        phone: '+91 89085 17326',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message),
       }),
     ).toEqual({});
@@ -120,11 +131,13 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       validateEnquiry({
         name: 'a'.repeat(FORM_FIELD_LIMITS.name + 1),
         email: overLimitEmail,
+        phone: 'invalid-phone!',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message + 1),
       }),
     ).toEqual({
       name: 'Please keep your name to 100 characters or fewer.',
       email: 'Please keep your email to 254 characters or fewer.',
+      phone: 'Enter a valid Indian mobile number.',
       message: 'Please keep your message to 2000 characters or fewer.',
     });
     expect(
@@ -148,7 +161,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
         <ContactPage />
       </MemoryRouter>,
     );
-    await user.click(await screen.findByRole('button', { name: 'Submit enquiry' }));
+    await user.click(await screen.findByRole('button', { name: 'Submit Inquiry' }));
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();
@@ -158,7 +171,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     const user = userEvent.setup();
     const { default: FaqsPage } = await import('../pages/FaqsPage');
     render(<FaqsPage />);
-    await user.click(screen.getByRole('button', { name: 'Send for review' }));
+    await user.click(screen.getByRole('button', { name: 'Submit for Review' }));
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();

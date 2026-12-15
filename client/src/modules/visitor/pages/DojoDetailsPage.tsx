@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
@@ -11,8 +12,10 @@ export default function DojoDetailsPage() {
   const state = useAsyncData(useCallback(() => getDojoBySlug(slug), [slug]));
   return (
     <main>
+      <div className="mx-auto max-w-6xl px-6 pt-6">
+        <BackLink to="/dojos" label="Back to dojos" />
+      </div>
       <PageIntro
-        eyebrow="Training centre"
         title="Dojo details"
         description="Public listing information. Instructor and coach names are not displayed."
         dark
@@ -51,6 +54,14 @@ export default function DojoDetailsPage() {
                       <dt className="font-label text-label-md">Training schedule</dt>
                       <dd className="mt-1 text-body-md text-secondary ">{dojo.scheduleStatus}</dd>
                     </div>
+                    {dojo.disciplineFocus && (
+                      <div>
+                        <dt className="font-label text-label-md">Discipline focus</dt>
+                        <dd className="mt-1 text-body-md text-secondary ">
+                          {dojo.disciplineFocus}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                   <a
                     className="mt-6 inline-block font-label text-label-md underline"

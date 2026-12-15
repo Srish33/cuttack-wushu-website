@@ -4,7 +4,7 @@ import { getDojoBySlug, listDojos } from './dojosService';
 import { getEventBySlug, getEventSubEvent, listEvents } from './eventsService';
 import { listFaqs, submitVisitorQuestion } from './faqsService';
 import { getAlbumBySlug, getVideoBySlug, listAlbums, listVideos } from './galleryService';
-import { getNewsArticleBySlug, listNews } from './newsService';
+import { getNewsArticleBySlug, listAnnouncements, listNews } from './newsService';
 import {
   getAboutContent,
   getContactContent,
@@ -37,16 +37,28 @@ describe('visitor services', () => {
     expect(await getNewsArticleBySlug('unknown-article')).toBeNull();
   });
 
-  it('returns null for unknown events and sub-events', async () => {
-    expect(await listEvents()).toEqual([]);
+  it('lists placeholder sample events and returns null for unknown events and sub-events', async () => {
+    const events = await listEvents();
+    expect(events.map((event) => event.slug)).toContain('illustrative-state-wushu-championship');
+    expect(events.every((event) => event.placeholder)).toBe(true);
     expect(await getEventBySlug('unknown-event')).toBeNull();
     expect(await getEventSubEvent('unknown-event', 'unknown-sub-event')).toBeNull();
+  });
+
+  it('lists official announcements with reference numbers', async () => {
+    const announcements = await listAnnouncements();
+    expect(announcements.map((item) => item.referenceNo)).toEqual([
+      'CDWA/2026/ADV-001',
+      'CDWA/2026/ADV-002',
+      'CDWA/2026/ADV-003',
+      'CDWA/2026/ADV-004',
+    ]);
   });
 
   it('lists albums and videos and finds each by slug', async () => {
     const albums = await listAlbums();
     expect(albums[0]?.slug).toBe('championship-moments');
-    expect(albums[0]?.photos).toHaveLength(7);
+    expect(albums[0]?.photos).toHaveLength(6);
     expect((await getAlbumBySlug('championship-moments'))?.title).toBe('Championship Moments');
     expect(await getAlbumBySlug('unknown-album')).toBeNull();
     expect((await listVideos()).map((video) => video.slug)).toContain('wushu-highlights');
@@ -62,20 +74,20 @@ describe('visitor services', () => {
         email: 'visitor@example.com',
         question: 'I would like to know more.',
       }),
-    ).rejects.toThrow('Question submission is not connected yet.');
+    ).rejects.toThrow('Unable to submit your question. Please try again later.');
   });
 
   it('returns each site-content area and rejects an unconnected enquiry', async () => {
     expect((await getHomeContent()).hero.title).toBe('Discipline in motion');
-    expect((await getAboutContent()).intro.title).toBe('About the association');
+    expect((await getAboutContent()).intro.title).toBe('About Us');
     expect((await getContactContent()).secretary.phoneLabel).toBe('+91 89085 17326');
-    expect((await getGalleryContent()).intro.title).toBe('Wushu, in every frame.');
+    expect((await getGalleryContent()).intro.title).toBe('Gallery');
     await expect(
       submitEnquiry({
         name: 'Visitor',
         email: 'visitor@example.com',
         message: 'I would like to know more.',
       }),
-    ).rejects.toThrow('Enquiry submission is not connected yet.');
+    ).rejects.toThrow('Unable to submit your enquiry. Please try again later.');
   });
 });

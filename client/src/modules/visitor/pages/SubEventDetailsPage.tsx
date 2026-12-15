@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
@@ -11,8 +12,10 @@ export default function SubEventDetailsPage() {
   const state = useAsyncData(useCallback(() => getEventSubEvent(slug, subSlug), [slug, subSlug]));
   return (
     <main>
+      <div className="mx-auto max-w-5xl px-6 pt-6">
+        <BackLink to={`/events/${slug}`} label="Event details" />
+      </div>
       <PageIntro
-        eyebrow="Event session"
         title="Sub-event details"
         description="Competition divisions and session information appear when confirmed."
         dark
@@ -39,12 +42,6 @@ export default function SubEventDetailsPage() {
                 <p className="mt-4 text-body-md text-secondary ">
                   Session schedule and divisions are pending verified publication.
                 </p>
-                <Link
-                  to={`/events/${event.slug}`}
-                  className="mt-6 inline-block font-label text-label-md underline"
-                >
-                  ← Event details
-                </Link>
               </article>
             );
           }}

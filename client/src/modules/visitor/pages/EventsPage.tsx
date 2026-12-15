@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
-import { PageIntro } from '../../../shared/components/PageIntro';
+import { PageHero } from '../../../shared/components/PageHero';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { EventsCalendar } from '../components/EventsCalendar';
 import { useAsyncData } from '../hooks/useAsyncData';
@@ -15,27 +16,33 @@ export default function EventsPage() {
   });
   const [timeFilter, setTimeFilter] = useState('all');
   const [category, setCategory] = useState('all');
+  const [directoryQuery, setDirectoryQuery] = useState('');
+  const [directoryCategory, setDirectoryCategory] = useState('all');
+  const categories = useMemo(
+    () => (state.data ? [...new Set(state.data.map((item) => item.category))] : []),
+    [state.data],
+  );
   return (
     <main>
-      <PageIntro
-        eyebrow="What’s on"
-        title="Events & calendar"
-        description="Browse confirmed association events. Calendar entries are derived from published event dates."
-        dark
+      <SectionNav
+        sections={
+          [
+            { id: 'event-calendar', label: 'Calendar' },
+            { id: 'event-directory', label: 'Directory' },
+          ] as SectionNavItem[]
+        }
       />
-      <div className="relative h-48 overflow-hidden bg-navy">
-        <img
-          src="/assets/images/wushu/taolu-aerial-flying-kick.webp"
-          width={1200}
-          height={656}
-          alt=""
-          className="h-full w-full object-cover opacity-50"
-        />
-        <p className="absolute bottom-4 right-6 max-w-sm text-right text-label-sm text-white">
-          Illustrative Stitch design artwork — not a historical event photograph.
-        </p>
-      </div>
-      <section className="mx-auto grid max-w-6xl gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]">
+      <PageHero
+        title="Events"
+        description="Browse confirmed association events. Calendar entries are derived from published event dates."
+        image="/assets/images/gallery/30th-odisha-state-championship-2024.webp"
+        imageWidth={1200}
+        imageHeight={900}
+      />
+      <section
+        id="event-calendar"
+        className="mx-auto grid max-w-6xl scroll-mt-24 gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]"
+      >
         <div>
           <EventsCalendar events={state.data ?? []} onSelect={setSelectedDate} />
         </div>
@@ -47,7 +54,7 @@ export default function EventsPage() {
                 aria-label="Filter events by time"
                 value={timeFilter}
                 onChange={(event) => setTimeFilter(event.target.value)}
-                className="ml-2 rounded border-default bg-surface "
+                className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
               >
                 <option value="all">All</option>
                 <option value="upcoming">Upcoming</option>
@@ -60,11 +67,12 @@ export default function EventsPage() {
                 aria-label="Filter events by category"
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
-                className="ml-2 rounded border-default bg-surface "
+                className="ml-2 rounded border-default bg-surface px-3 py-2 text-primary"
               >
                 <option value="all">All</option>
-                <option value="Championship">Championship</option>
-                <option value="Seminar">Seminar</option>
+                {categories.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
               </select>
             </label>
           </div>
@@ -85,8 +93,8 @@ export default function EventsPage() {
               return selected.length ? (
                 <ul className="space-y-4">
                   {selected.map((event) => (
-                    <li key={event.slug} className="rounded border border-default bg-surface p-5 ">
-                      <p className="font-label text-label-sm uppercase text-accent-label ">
+                    <li key={event.slug} className="rounded border border-default bg-surface p-5">
+                      <p className="font-label text-label-sm uppercase text-accent-label">
                         {event.category} · {event.date}
                       </p>
                       <Link
@@ -95,7 +103,10 @@ export default function EventsPage() {
                       >
                         {event.title}
                       </Link>
-                      <p className="mt-2 text-body-md text-secondary ">{event.description}</p>
+                      <p className="mt-2 text-body-md text-secondary">{event.description}</p>
+                      {event.venue && (
+                        <p className="mt-2 text-body-md text-secondary">{event.venue}</p>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -109,48 +120,96 @@ export default function EventsPage() {
           </VisitorContentState>
         </div>
       </section>
-      <section className="border-t border-default ">
+      <section id="event-directory" className="scroll-mt-24 border-t border-default">
         <div className="mx-auto max-w-6xl px-6 py-section-y">
-          <p className="font-label text-label-sm uppercase tracking-widest text-accent-label ">
-            Event directory
-          </p>
-          <h2 className="mt-2 font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            All published events
+          <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
+            Event Directory
           </h2>
+          <div className="mt-6 grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-[1fr_auto]">
+            <label className="font-label text-label-md">
+              Search events
+              <input
+                aria-label="Search events"
+                value={directoryQuery}
+                onChange={(event) => setDirectoryQuery(event.target.value)}
+                className="mt-2 block w-full rounded border-default bg-input text-primary"
+                placeholder="Search by title or description"
+              />
+            </label>
+            <label className="font-label text-label-md">
+              Category
+              <select
+                aria-label="Filter directory by category"
+                value={directoryCategory}
+                onChange={(event) => setDirectoryCategory(event.target.value)}
+                className="mt-2 block w-full rounded border-default bg-input text-primary"
+              >
+                <option value="all">All categories</option>
+                {categories.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+          </div>
           <VisitorContentState state={state}>
             {(events) => {
-              const today = new Date().toISOString().slice(0, 10);
+              const query = directoryQuery.trim().toLocaleLowerCase();
               const listed = events
                 .filter((event) => {
-                  const matchesTime =
-                    timeFilter === 'all' ||
-                    (timeFilter === 'upcoming' && event.date >= today) ||
-                    (timeFilter === 'past' && event.date < today);
-                  return (category === 'all' || event.category === category) && matchesTime;
+                  const matchesText =
+                    !query ||
+                    `${event.title} ${event.description} ${event.category}`
+                      .toLocaleLowerCase()
+                      .includes(query);
+                  const matchesCategory =
+                    directoryCategory === 'all' || event.category === directoryCategory;
+                  return matchesText && matchesCategory;
                 })
                 .sort((a, b) => a.date.localeCompare(b.date));
               return listed.length ? (
-                <ul className="mt-6 grid gap-4 md:grid-cols-2">
-                  {listed.map((event) => (
-                    <li key={event.slug} className="rounded border border-default bg-surface p-5 ">
-                      <p className="font-label text-label-sm uppercase text-accent-label ">
-                        {event.category} · {event.date}
-                      </p>
+                <ul className="mt-6 space-y-4">
+                  {listed.map((event, index) => (
+                    <li
+                      key={event.slug}
+                      className={`flex flex-col gap-4 rounded border border-default bg-surface p-5 sm:flex-row sm:items-center ${index % 2 === 1 ? 'sm:ml-10' : ''}`}
+                    >
+                      <img
+                        src={event.image}
+                        width={event.imageWidth}
+                        height={event.imageHeight}
+                        alt=""
+                        loading="lazy"
+                        className="h-28 w-full shrink-0 rounded object-cover sm:w-44"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap gap-2">
+                          <span className="rounded-full border border-gold px-2 py-0.5 font-label text-label-sm uppercase text-accent-label">
+                            {event.date}
+                          </span>
+                          <span className="rounded-full border border-default px-2 py-0.5 font-label text-label-sm uppercase text-accent-label">
+                            {event.category}
+                          </span>
+                        </p>
+                        <h3 className="mt-2 font-title text-title-lg">{event.title}</h3>
+                        <p className="mt-1 text-body-md text-secondary">{event.description}</p>
+                        {event.venue && (
+                          <p className="mt-1 text-body-md text-secondary">{event.venue}</p>
+                        )}
+                      </div>
                       <Link
                         to={`/events/${event.slug}`}
-                        className="mt-2 block font-title text-title-lg underline"
+                        className="w-fit shrink-0 rounded bg-button-primary px-4 py-2 font-label text-label-lg text-white transition-colors hover:bg-button-hover"
                       >
-                        {event.title}
+                        View Details →
                       </Link>
-                      <p className="mt-2 text-body-md text-secondary ">{event.description}</p>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <div className="mt-6">
                   <EmptyState
-                    title="No events published yet"
-                    message="Verified event dates will appear here."
+                    title="No events match this search"
+                    message="Try a different search or category. Verified event dates will appear here."
                   />
                 </div>
               );
