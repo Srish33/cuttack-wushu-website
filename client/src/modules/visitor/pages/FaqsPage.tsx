@@ -6,10 +6,12 @@ import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listFaqs, submitVisitorQuestion } from '../services/faqsService';
+import { getFaqsIntro } from '../services/siteContentService';
 import { FORM_FIELD_LIMITS, validateQuestion, type FormErrors } from '../utils/validateForms';
 
 export default function FaqsPage() {
   const state = useAsyncData(listFaqs);
+  const introState = useAsyncData(getFaqsIntro);
   const [topic, setTopic] = useState('All topics');
   const [values, setValues] = useState({ name: '', email: '', question: '' });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -34,6 +36,13 @@ export default function FaqsPage() {
     }
   }
 
+  if (!introState.data)
+    return (
+      <main>
+        <VisitorContentState state={introState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introState.data;
   return (
     <main>
       <SectionNav
@@ -44,11 +53,7 @@ export default function FaqsPage() {
           ] as SectionNavItem[]
         }
       />
-      <PageIntro
-        title="Frequently asked questions"
-        description="Browse common topics or prepare a question for the Association."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-2">
         <form
           id="ask-question"

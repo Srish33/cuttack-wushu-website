@@ -8,6 +8,7 @@ import { AchievementMedal } from '../components/AchievementMedal';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listAchievements } from '../services/achievementsService';
+import { getAchievementsContent } from '../services/siteContentService';
 import { calculateMedalStats } from '../utils/medalStats';
 import type { Achievement } from '../types/content';
 
@@ -44,21 +45,23 @@ function pickFeatured(items: Achievement[]): Achievement | undefined {
 
 export default function AchievementsPage() {
   const state = useAsyncData(listAchievements);
+  const contentState = useAsyncData(getAchievementsContent);
   const [sort, setSort] = useState<SortMode>('newest');
   const [medalFilter, setMedalFilter] = useState<MedalFilter>('all');
   const [medalMenuOpen, setMedalMenuOpen] = useState(false);
   const [selected, setSelected] = useState<Achievement | null>(null);
   const sections: SectionNavItem[] = [{ id: 'achievement-records', label: 'Achievements' }];
+  if (!contentState.data)
+    return (
+      <main>
+        <VisitorContentState state={contentState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const content = contentState.data;
   return (
     <main>
       <SectionNav sections={sections} />
-      <PageHero
-        title="Great Achievements"
-        description="Explore available championship records. Individual athletes and medal counts are listed only when verified."
-        image="/assets/images/achievements/27th-odisha-state-championship-2019.webp"
-        imageWidth={1200}
-        imageHeight={395}
-      />
+      <PageHero {...content.hero} />
       <section
         id="achievement-records"
         className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y"
@@ -81,7 +84,7 @@ export default function AchievementsPage() {
                     </div>
                     <div>
                       <p className="font-label text-label-sm uppercase text-accent-label">
-                        Featured achievement
+                        {content.featuredLabel}
                       </p>
                       <button
                         type="button"
@@ -117,10 +120,7 @@ export default function AchievementsPage() {
                     ))}
                   </div>
                 </div>
-                <p className="mt-4 text-body-md text-secondary">
-                  Totals are calculated from published individual results. No verified medal results
-                  are currently available.
-                </p>
+                <p className="mt-4 text-body-md text-secondary">{content.statsNote}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <label className="font-label text-label-md">
                     Sort achievements
@@ -183,16 +183,14 @@ export default function AchievementsPage() {
                       <AchievementCard
                         key={item.slug}
                         item={item}
+                        detailsLabel={content.cardDetailsLabel}
                         onPreview={() => setSelected(item)}
                       />
                     ))}
                   </div>
                 ) : (
                   <div className="mt-6">
-                    <EmptyState
-                      title="No records in this category"
-                      message="Verified achievements will appear here."
-                    />
+                    <EmptyState title={content.emptyTitle} message={content.emptyMessage} />
                   </div>
                 )}
               </>
@@ -224,7 +222,7 @@ export default function AchievementsPage() {
             to={`/achievements/${selected.slug}`}
             className="mt-5 inline-block rounded bg-navy px-5 py-2.5 font-label text-label-lg text-white hover:bg-button-hover"
           >
-            View Details →
+            {content.viewDetailsLabel} →
           </Link>
         </ModalDialog>
       )}
@@ -232,7 +230,15 @@ export default function AchievementsPage() {
   );
 }
 
-function AchievementCard({ item, onPreview }: { item: Achievement; onPreview: () => void }) {
+function AchievementCard({
+  item,
+  onPreview,
+  detailsLabel,
+}: {
+  item: Achievement;
+  onPreview: () => void;
+  detailsLabel: string;
+}) {
   return (
     <button
       type="button"
@@ -265,7 +271,7 @@ function AchievementCard({ item, onPreview }: { item: Achievement; onPreview: ()
         <span className="mt-2 line-clamp-1 max-w-full text-body-md text-pale">
           {item.description}
         </span>
-        <span className="mt-3 font-label text-label-md underline">View details →</span>
+        <span className="mt-3 font-label text-label-md underline">{detailsLabel} →</span>
       </span>
     </button>
   );

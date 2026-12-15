@@ -171,7 +171,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     const user = userEvent.setup();
     const { default: FaqsPage } = await import('../pages/FaqsPage');
     render(<FaqsPage />);
-    await user.click(screen.getByRole('button', { name: 'Submit for Review' }));
+    await user.click(await screen.findByRole('button', { name: 'Submit for Review' }));
     expect(screen.getByText('Enter your name.')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
     expect(screen.getByText('Please provide at least 10 characters.')).toBeInTheDocument();

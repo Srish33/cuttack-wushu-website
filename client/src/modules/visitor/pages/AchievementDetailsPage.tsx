@@ -6,20 +6,25 @@ import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getAchievementBySlug } from '../services/achievementsService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function AchievementDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getAchievementBySlug(slug), [slug]));
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.achievement;
   return (
     <main>
       <div className="mx-auto max-w-5xl px-6 pt-6">
         <BackLink to="/achievements" label="All achievements" />
       </div>
-      <PageIntro
-        title="Record details"
-        description="Only verified event information is shown."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(record) => {

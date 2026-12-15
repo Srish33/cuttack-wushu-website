@@ -7,20 +7,25 @@ import { YouTubeEmbed } from '../../../shared/components/YouTubeEmbed';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getVideoBySlug } from '../services/galleryService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function VideoDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getVideoBySlug(slug), [slug]));
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.video;
   return (
     <main>
       <div className="mx-auto max-w-5xl px-6 pt-6">
         <BackLink to="/gallery" label="Back to gallery" />
       </div>
-      <PageIntro
-        title="Video view"
-        description="Watch association videos when a verified YouTube source is available."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <section className="mx-auto max-w-5xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(video) => {

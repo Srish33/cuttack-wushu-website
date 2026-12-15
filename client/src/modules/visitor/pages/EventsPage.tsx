@@ -7,9 +7,11 @@ import { VisitorContentState } from '../components/VisitorContentState';
 import { EventsCalendar } from '../components/EventsCalendar';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listEvents } from '../services/eventsService';
+import { getEventsContent } from '../services/siteContentService';
 
 export default function EventsPage() {
   const state = useAsyncData(listEvents);
+  const contentState = useAsyncData(getEventsContent);
   const [selectedDate, setSelectedDate] = useState(() => {
     const date = new Date();
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -22,6 +24,13 @@ export default function EventsPage() {
     () => (state.data ? [...new Set(state.data.map((item) => item.category))] : []),
     [state.data],
   );
+  if (!contentState.data)
+    return (
+      <main>
+        <VisitorContentState state={contentState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const content = contentState.data;
   return (
     <main>
       <SectionNav
@@ -32,13 +41,7 @@ export default function EventsPage() {
           ] as SectionNavItem[]
         }
       />
-      <PageHero
-        title="Events"
-        description="Browse confirmed association events. Calendar entries are derived from published event dates."
-        image="/assets/images/gallery/30th-odisha-state-championship-2024.webp"
-        imageWidth={1200}
-        imageHeight={900}
-      />
+      <PageHero {...content.hero} />
       <section
         id="event-calendar"
         className="mx-auto grid max-w-6xl scroll-mt-24 gap-8 px-6 py-section-y lg:grid-cols-[1.1fr_0.9fr]"
@@ -112,8 +115,8 @@ export default function EventsPage() {
                 </ul>
               ) : (
                 <EmptyState
-                  title="No events on this date"
-                  message={`No verified events are published for ${selectedDate}.`}
+                  title={content.emptyDateTitle}
+                  message={content.emptyDateMessage.replace('{date}', selectedDate)}
                 />
               );
             }}
@@ -123,7 +126,7 @@ export default function EventsPage() {
       <section id="event-directory" className="scroll-mt-24 border-t border-default">
         <div className="mx-auto max-w-6xl px-6 py-section-y">
           <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
-            Event Directory
+            {content.directoryHeading}
           </h2>
           <div className="mt-6 grid gap-4 rounded border border-default bg-surface p-5 sm:grid-cols-[1fr_auto]">
             <label className="font-label text-label-md">
@@ -200,7 +203,7 @@ export default function EventsPage() {
                         to={`/events/${event.slug}`}
                         className="w-fit shrink-0 rounded bg-button-primary px-4 py-2 font-label text-label-lg text-white transition-colors hover:bg-button-hover"
                       >
-                        View Details →
+                        {content.viewDetailsLabel} →
                       </Link>
                     </li>
                   ))}
@@ -208,8 +211,8 @@ export default function EventsPage() {
               ) : (
                 <div className="mt-6">
                   <EmptyState
-                    title="No events match this search"
-                    message="Try a different search or category. Verified event dates will appear here."
+                    title={content.directoryEmptyTitle}
+                    message={content.directoryEmptyMessage}
                   />
                 </div>
               );

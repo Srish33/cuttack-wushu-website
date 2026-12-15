@@ -8,22 +8,27 @@ import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listAlbums, listVideos } from '../services/galleryService';
 import { getNewsArticleBySlug } from '../services/newsService';
+import { getDetailIntros } from '../services/siteContentService';
 
 export default function NewsDetailsPage() {
   const { slug = '' } = useParams();
   const state = useAsyncData(useCallback(() => getNewsArticleBySlug(slug), [slug]));
   const albumsState = useAsyncData(listAlbums);
   const videosState = useAsyncData(listVideos);
+  const introsState = useAsyncData(getDetailIntros);
+  if (!introsState.data)
+    return (
+      <main>
+        <VisitorContentState state={introsState}>{() => null}</VisitorContentState>
+      </main>
+    );
+  const intro = introsState.data.news;
   return (
     <main>
       <div className="mx-auto max-w-4xl px-6 pt-6">
         <BackLink to="/news" label="Back to newsroom" />
       </div>
-      <PageIntro
-        title="Association update"
-        description="Verified editorial content from the Cuttack District Wushu Association."
-        dark
-      />
+      <PageIntro title={intro.title} description={intro.description} dark />
       <article className="mx-auto max-w-4xl px-6 py-section-y">
         <VisitorContentState state={state}>
           {(article) => {

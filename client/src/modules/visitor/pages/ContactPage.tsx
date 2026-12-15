@@ -51,9 +51,10 @@ export default function ContactPage() {
       <PageHero
         title={contact.intro.title}
         description={contact.intro.description}
-        image="/assets/images/association/wao-archival-team-2024.webp"
-        imageWidth={1016}
-        imageHeight={532}
+        image={contact.intro.image}
+        imageWidth={contact.intro.imageWidth}
+        imageHeight={contact.intro.imageHeight}
+        imageAlt={contact.intro.imageAlt}
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-[0.8fr_1.2fr]">
         <div id="contact-info" className="scroll-mt-24 space-y-5">
