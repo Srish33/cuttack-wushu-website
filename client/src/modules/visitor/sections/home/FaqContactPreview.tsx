@@ -9,9 +9,9 @@ export function FaqContactPreview({ content }: { content: HomeFaqBandContent }) 
   return (
     <section
       id="faqs"
-      className="scroll-mt-24 bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
+      className="scroll-mt-24 bg-navy px-4 sm:px-6 lg:px-8 py-section-y text-white"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
             {content.heading}
@@ -33,7 +33,7 @@ export function FaqContactPreview({ content }: { content: HomeFaqBandContent }) 
           </VisitorContentState>
           <Link
             to={content.linkHref}
-            className="mt-5 inline-block font-label text-label-md text-amber underline"
+            className="mt-5 inline-block font-semibold font-label text-label-md text-amber underline"
           >
             {content.linkLabel}
           </Link>

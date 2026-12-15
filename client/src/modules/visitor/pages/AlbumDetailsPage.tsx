@@ -24,11 +24,11 @@ export default function AlbumDetailsPage() {
   const intro = introsState.data.album;
   return (
     <main>
-      <div className="mx-auto max-w-6xl px-6 pt-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
         <BackLink to="/gallery" label="Back to gallery" />
       </div>
       <PageIntro title={intro.title} description={intro.description} dark />
-      <section className="mx-auto max-w-6xl px-6 py-section-y">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-section-y">
         <VisitorContentState state={state}>
           {(album) => {
             if (!album)

@@ -40,10 +40,13 @@ export function PublicNavbar() {
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `whitespace-nowrap font-label text-label-lg transition-colors ${isActive ? 'border-b-2 border-amber pb-1 text-amber' : 'text-pale hover:text-white'}`;
 
+  const mobileNavClass = ({ isActive }: { isActive: boolean }) =>
+    `relative block whitespace-nowrap pb-1 text-center font-label text-label-lg transition-colors ${isActive ? "text-amber after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-8 after:-translate-x-1/2 after:bg-amber after:content-['']" : 'text-pale hover:text-white'}`;
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-raised bg-gradient-to-r from-header-gradient-from via-header-gradient-via to-header-gradient-to text-white shadow-sm">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
             aria-label="Cuttack Wushu Association home"
@@ -114,15 +117,15 @@ export function PublicNavbar() {
           aria-label="Mobile navigation"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className={`overflow-hidden border-raised bg-gradient-to-b from-nav-gradient-from to-nav-gradient-to px-6 transition-[max-height,opacity,padding] duration-surface-enter lg:hidden ${menuOpen ? 'max-h-96 border-t py-4 opacity-100' : 'pointer-events-none max-h-0 border-t-0 py-0 opacity-0'}`}
+          className={`overflow-hidden border-raised bg-gradient-to-b from-nav-gradient-from to-nav-gradient-to px-4 sm:px-6 lg:px-8 transition-[max-height,opacity,padding] duration-surface-enter lg:hidden ${menuOpen ? 'max-h-96 border-t py-4 opacity-100' : 'pointer-events-none max-h-0 border-t-0 py-0 opacity-0'}`}
         >
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3">
             {links.map(([label, to]) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
-                className={navClass}
+                className={mobileNavClass}
                 onClick={() => setMenuOpen(false)}
               >
                 {label}
@@ -131,7 +134,7 @@ export function PublicNavbar() {
             <button
               type="button"
               onClick={() => void handleShare()}
-              className="text-left font-label text-label-lg text-pale"
+              className="whitespace-nowrap text-center font-label text-label-lg text-pale"
             >
               Share ›
             </button>

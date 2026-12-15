@@ -17,7 +17,10 @@ const MEDAL_LABELS = {
 export function FeaturedAchievement({ content }: { content: FeaturedContent }) {
   const state = useAsyncData(listAchievements);
   return (
-    <section id="featured-achievement" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
+    <section
+      id="featured-achievement"
+      className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-section-y"
+    >
       <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
         {content.heading}
       </h2>
@@ -33,7 +36,7 @@ export function FeaturedAchievement({ content }: { content: FeaturedContent }) {
           return (
             <div className="mt-8 grid items-center gap-10 md:grid-cols-2">
               <div className="flex justify-center">
-                <AchievementMedal medal={featured.medal} />
+                <AchievementMedal medal={featured.medal} className="h-auto w-40 sm:w-44 md:w-52" />
               </div>
               <div>
                 <img

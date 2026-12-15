@@ -23,15 +23,12 @@ export function AboutHero({
         alt={imageAlt}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/55 to-navy/25"
-      />
-      <div className="relative mx-auto w-full max-w-6xl px-6 py-20">
-        <h1 className="font-headline text-display-xl-mobile uppercase text-white md:text-display-xl">
+      <div aria-hidden="true" className="hero-dark-overlay absolute inset-0" />
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 pt-20 text-center sm:px-6 md:pb-14 lg:px-8">
+        <h1 className="mx-auto font-headline text-display-xl-mobile uppercase text-white md:text-display-xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-body-lg text-pale">{description}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-body-lg text-pale">{description}</p>
       </div>
     </section>
   );

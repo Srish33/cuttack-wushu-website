@@ -10,8 +10,11 @@ type LatestNewsContent = HomeHighlightsContent['latestNews'];
 export function LatestNewsSection({ content }: { content: LatestNewsContent }) {
   const state = useAsyncData(listNews);
   return (
-    <section id="latest-news" className="scroll-mt-24 bg-background-secondary px-6 py-section-y">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="latest-news"
+      className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-section-y"
+    >
+      <div className="mx-auto max-w-7xl">
         <VisitorContentState state={state}>
           {(news) => {
             const featured = news[0];

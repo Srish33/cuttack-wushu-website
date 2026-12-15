@@ -21,11 +21,11 @@ export default function AchievementDetailsPage() {
   const intro = introsState.data.achievement;
   return (
     <main>
-      <div className="mx-auto max-w-5xl px-6 pt-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-6">
         <BackLink to="/achievements" label="All achievements" />
       </div>
       <PageIntro title={intro.title} description={intro.description} dark />
-      <section className="mx-auto max-w-5xl px-6 py-section-y">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-section-y">
         <VisitorContentState state={state}>
           {(record) => {
             if (!record)

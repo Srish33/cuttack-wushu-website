@@ -12,6 +12,7 @@ import { HomeHighlights } from '../sections/home/HomeHighlights';
 import { isUpcomingEvent } from '../utils/eventDates';
 
 const HOME_SECTIONS: SectionNavItem[] = [
+  { id: 'home', label: 'Home' },
   { id: 'about-association', label: 'About' },
   { id: 'about-wushu', label: 'What is Wushu?' },
   { id: 'dojos', label: 'Dojos' },
@@ -65,7 +66,7 @@ export default function HomePage() {
       <SectionNav sections={HOME_SECTIONS} />
       <section
         aria-label="Latest updates"
-        className="overflow-hidden bg-gradient-to-r from-red to-rust px-6 py-3 text-white"
+        className="overflow-hidden bg-gradient-to-r from-red to-rust px-4 sm:px-6 lg:px-8 py-3 text-white"
       >
         <div className="animate-ticker font-label text-label-md">
           {[...tickerItems, ...tickerItems].map((item, index) => {
@@ -88,7 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-navy">
+      <section id="home" className="relative scroll-mt-24 overflow-hidden bg-navy">
         <img
           src={home.hero.image}
           width={home.hero.imageWidth}
@@ -109,7 +110,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full border border-gold/15"
         />
-        <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col items-center justify-center gap-5 px-6 py-24 text-center md:py-28">
+        <div className="relative mx-auto flex min-h-[520px] max-w-7xl flex-col items-center justify-center gap-5 px-4 sm:px-6 lg:px-8 py-24 text-center md:py-28">
           <h1 className="max-w-3xl font-headline text-display-xl-mobile uppercase leading-tight text-white md:text-display-xl">
             {home.hero.title}
           </h1>
@@ -136,9 +137,9 @@ export default function HomePage() {
 
       <section
         id="about-association"
-        className="scroll-mt-24 bg-gradient-to-b from-section-gradient-from via-section-gradient-via to-section-gradient-to/45 px-6 py-section-y"
+        className="scroll-mt-24 bg-gradient-to-b from-section-gradient-from via-section-gradient-via to-section-gradient-to/45 px-4 sm:px-6 lg:px-8 py-section-y"
       >
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded border border-default shadow-sm md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl overflow-hidden rounded border border-default shadow-sm md:grid-cols-2">
           <div className="relative min-h-64 md:min-h-full">
             <img
               src={home.about.image}
@@ -172,7 +173,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="about-wushu" className="scroll-mt-24 bg-background-secondary px-6 py-12">
+      <section
+        id="about-wushu"
+        className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-12"
+      >
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {home.wushu.heading}
@@ -187,7 +191,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="dojos" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-section-y">
+      <section
+        id="dojos"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8 py-section-y"
+      >
         <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
           {home.dojosIntro.title}
         </h2>

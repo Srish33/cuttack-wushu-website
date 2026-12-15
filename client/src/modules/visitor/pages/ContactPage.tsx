@@ -6,26 +6,31 @@ import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { getContactContent, submitEnquiry } from '../services/siteContentService';
-import { FORM_FIELD_LIMITS, validateEnquiry, type FormErrors } from '../utils/validateForms';
+import { FORM_FIELD_LIMITS, validateEnquiry } from '../utils/validateForms';
 
 export default function ContactPage() {
   const state = useAsyncData(getContactContent);
   const [topic, setTopic] = useState('general');
   const [trainingCentre, setTrainingCentre] = useState('');
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState('');
   const [values, setValues] = useState({ name: '', email: '', phone: '', message: '' });
+  const enquiryValues = {
+    ...values,
+    topic,
+    ...(topic === 'dojo-information' ? { trainingCentre } : {}),
+  };
+  const displayedErrors = submitted ? validateEnquiry(enquiryValues) : {};
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitted(true);
     const enquiryValues = {
       ...values,
       topic,
       ...(topic === 'dojo-information' ? { trainingCentre } : {}),
     };
-    const nextErrors = validateEnquiry(enquiryValues);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    if (Object.keys(validateEnquiry(enquiryValues)).length) return;
     try {
       await submitEnquiry(enquiryValues);
     } catch (error) {
@@ -62,7 +67,7 @@ export default function ContactPage() {
         imageHeight={contact.intro.imageHeight}
         imageAlt={contact.intro.imageAlt}
       />
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 py-section-y lg:grid-cols-[0.8fr_1.2fr]">
         <div id="contact-info" className="scroll-mt-24 space-y-5">
           <article className="rounded border border-default bg-surface p-6 ">
             <h2 className="font-title text-title-lg">{contact.secretary.heading}</h2>
@@ -84,7 +89,7 @@ export default function ContactPage() {
             <h2 className="font-title text-title-lg">{contact.location.heading}</h2>
             <p className="mt-2 text-body-md text-secondary ">{contact.location.addressLabel}</p>
             <a
-              className="mt-3 inline-block font-label text-label-md underline"
+              className="mt-3 inline-block font-semibold font-label text-label-md underline"
               href={contact.location.mapsHref}
               target="_blank"
               rel="noreferrer"
@@ -102,7 +107,7 @@ export default function ContactPage() {
           <h2 className="font-headline text-headline-md uppercase">{contact.form.heading}</h2>
           <p className="mt-2 text-body-md text-secondary ">{contact.form.description}</p>
           <div className="mt-6 grid gap-5">
-            <Field label={contact.form.nameLabel} error={errors.name}>
+            <Field label={contact.form.nameLabel} error={displayedErrors.name}>
               <Input
                 required
                 minLength={2}
@@ -112,7 +117,7 @@ export default function ContactPage() {
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
               />
             </Field>
-            <Field label={contact.form.emailLabel} error={errors.email}>
+            <Field label={contact.form.emailLabel} error={displayedErrors.email}>
               <Input
                 required
                 type="email"
@@ -122,7 +127,7 @@ export default function ContactPage() {
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
               />
             </Field>
-            <Field label={contact.form.phoneLabel} error={errors.phone}>
+            <Field label={contact.form.phoneLabel} error={displayedErrors.phone}>
               <div className="relative">
                 <span
                   aria-hidden="true"
@@ -158,7 +163,10 @@ export default function ContactPage() {
               </select>
             </label>
             {topic === 'dojo-information' && (
-              <Field label={contact.form.trainingCentreLabel} error={errors.trainingCentre}>
+              <Field
+                label={contact.form.trainingCentreLabel}
+                error={displayedErrors.trainingCentre}
+              >
                 <Input
                   maxLength={FORM_FIELD_LIMITS.trainingCentre}
                   placeholder={contact.form.trainingCentrePlaceholder}
@@ -167,7 +175,7 @@ export default function ContactPage() {
                 />
               </Field>
             )}
-            <Field label={contact.form.messageLabel} error={errors.message}>
+            <Field label={contact.form.messageLabel} error={displayedErrors.message}>
               <Textarea
                 required
                 minLength={10}

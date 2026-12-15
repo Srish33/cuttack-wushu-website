@@ -60,12 +60,14 @@ export function MembersSection({ content }: { content: MembersContent }) {
 
   return (
     <>
-      <section id="members" className="scroll-mt-24 bg-background-secondary px-6 py-section-y">
-        <div className="mx-auto max-w-6xl">
+      <section
+        id="members"
+        className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-section-y"
+      >
+        <div className="mx-auto max-w-7xl">
           <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {content.heading}
           </h2>
-          <p className="mt-3 max-w-3xl text-body-md text-secondary">{content.demoNote}</p>
 
           <div className="mt-10" aria-label="Association hierarchy chart">
             {levels.map((levelMembers, levelIndex) => (
@@ -189,9 +191,6 @@ export function MembersSection({ content }: { content: MembersContent }) {
               </a>
             </p>
           </div>
-          <p className="mt-4 border-t border-default pt-3 font-label text-label-sm text-secondary">
-            {content.demoNote}
-          </p>
         </ModalDialog>
       )}
     </>

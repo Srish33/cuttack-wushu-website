@@ -10,7 +10,7 @@ export default function NotFoundPage() {
         description="The page you requested is not part of the public website."
         dark
       />
-      <section className="mx-auto max-w-5xl px-6 py-section-y">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-section-y">
         <EmptyState
           title="This page is unavailable"
           message="Check the address or return to the home page."

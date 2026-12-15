@@ -12,16 +12,16 @@ export function PageIntro({
   const Heading = level === 1 ? 'h1' : 'h2';
   return (
     <header
-      className={`px-6 py-14 md:py-20 ${dark ? 'bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white' : ''}`}
+      className={`flex min-h-[280px] flex-col justify-end px-4 pb-12 pt-16 sm:px-6 md:min-h-[320px] md:pb-14 lg:px-8 ${dark ? 'bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white' : ''}`}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto w-full max-w-7xl text-center">
         <Heading
-          className={`font-headline text-display-lg-mobile md:text-display-lg uppercase ${dark ? 'text-white' : 'text-primary'}`}
+          className={`mx-auto font-headline text-display-lg-mobile md:text-display-lg uppercase ${dark ? 'text-white' : 'text-primary'}`}
         >
           {title}
         </Heading>
         <p
-          className={`mt-4 max-w-2xl text-body-lg ${dark ? 'text-muted-on-dark' : 'text-secondary'}`}
+          className={`mx-auto mt-4 max-w-2xl text-body-lg ${dark ? 'text-muted-on-dark' : 'text-secondary'}`}
         >
           {description}
         </p>

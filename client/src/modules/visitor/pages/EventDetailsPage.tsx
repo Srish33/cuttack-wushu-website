@@ -21,11 +21,11 @@ export default function EventDetailsPage() {
   const intro = introsState.data.event;
   return (
     <main>
-      <div className="mx-auto max-w-5xl px-6 pt-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-6">
         <BackLink to="/events" label="Back to events" />
       </div>
       <PageIntro title={intro.title} description={intro.description} dark />
-      <section className="mx-auto max-w-5xl px-6 py-section-y">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-section-y">
         <VisitorContentState state={state}>
           {(event) => {
             if (!event)

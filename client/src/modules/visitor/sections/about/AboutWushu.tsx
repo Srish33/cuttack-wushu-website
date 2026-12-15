@@ -6,9 +6,9 @@ export function AboutWushu({ content }: { content: AboutWushuContent }) {
   return (
     <section
       id="about-wushu"
-      className="scroll-mt-24 bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-section-y text-white"
+      className="scroll-mt-24 bg-navy px-4 sm:px-6 lg:px-8 py-section-y text-white"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
           {content.heading}
         </h2>

@@ -39,7 +39,7 @@ export function MissionVision({
   vision: StatementSection;
 }) {
   return (
-    <section className="mx-auto grid max-w-6xl gap-6 px-6 py-section-y md:grid-cols-2">
+    <section className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:px-8 py-section-y md:grid-cols-2">
       <StatementCard id="mission" content={mission} />
       <StatementCard id="vision" content={vision} />
     </section>

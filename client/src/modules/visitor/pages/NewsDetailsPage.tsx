@@ -25,11 +25,11 @@ export default function NewsDetailsPage() {
   const intro = introsState.data.news;
   return (
     <main>
-      <div className="mx-auto max-w-4xl px-6 pt-6">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-6">
         <BackLink to="/news" label="Back to newsroom" />
       </div>
       <PageIntro title={intro.title} description={intro.description} dark />
-      <article className="mx-auto max-w-4xl px-6 py-section-y">
+      <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-section-y">
         <VisitorContentState state={state}>
           {(article) => {
             if (!article)
@@ -61,7 +61,7 @@ export default function NewsDetailsPage() {
                 {album && (
                   <Link
                     to={`/gallery/albums/${album.slug}`}
-                    className="mt-6 inline-block font-label text-label-md underline"
+                    className="mt-6 inline-block font-semibold font-label text-label-md underline"
                   >
                     View related photo album →
                   </Link>

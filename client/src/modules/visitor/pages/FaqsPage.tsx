@@ -7,15 +7,16 @@ import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { listFaqs, submitVisitorQuestion } from '../services/faqsService';
 import { getFaqsIntro } from '../services/siteContentService';
-import { FORM_FIELD_LIMITS, validateQuestion, type FormErrors } from '../utils/validateForms';
+import { FORM_FIELD_LIMITS, validateQuestion } from '../utils/validateForms';
 
 export default function FaqsPage() {
   const state = useAsyncData(listFaqs);
   const introState = useAsyncData(getFaqsIntro);
   const [topic, setTopic] = useState('All topics');
   const [values, setValues] = useState({ name: '', email: '', question: '' });
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState('');
+  const displayedErrors = submitted ? validateQuestion(values) : {};
   const topics = useMemo(
     () =>
       state.data
@@ -26,9 +27,8 @@ export default function FaqsPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors = validateQuestion(values);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    setSubmitted(true);
+    if (Object.keys(validateQuestion(values)).length) return;
     try {
       await submitVisitorQuestion(values);
     } catch (error) {
@@ -54,7 +54,7 @@ export default function FaqsPage() {
         }
       />
       <PageIntro title={intro.title} description={intro.description} dark />
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 py-section-y lg:grid-cols-2">
         <form
           id="ask-question"
           onSubmit={handleSubmit}
@@ -67,7 +67,7 @@ export default function FaqsPage() {
             Questions are intended for moderation before publication.
           </p>
           <div className="mt-5 space-y-4">
-            <label className="block font-label text-label-md">
+            <label className="block font-semibold font-label text-label-md">
               Name
               <Input
                 required
@@ -77,9 +77,11 @@ export default function FaqsPage() {
                 onChange={(event) => setValues({ ...values, name: event.target.value })}
                 className="mt-2"
               />
-              {errors.name && <span className="text-body-md text-error">{errors.name}</span>}
+              {displayedErrors.name && (
+                <span className="text-body-md text-error">{displayedErrors.name}</span>
+              )}
             </label>
-            <label className="block font-label text-label-md">
+            <label className="block font-semibold font-label text-label-md">
               Email
               <Input
                 required
@@ -89,9 +91,11 @@ export default function FaqsPage() {
                 onChange={(event) => setValues({ ...values, email: event.target.value })}
                 className="mt-2"
               />
-              {errors.email && <span className="text-body-md text-error">{errors.email}</span>}
+              {displayedErrors.email && (
+                <span className="text-body-md text-error">{displayedErrors.email}</span>
+              )}
             </label>
-            <label className="block font-label text-label-md">
+            <label className="block font-semibold font-label text-label-md">
               Your question
               <Textarea
                 required
@@ -102,8 +106,8 @@ export default function FaqsPage() {
                 onChange={(event) => setValues({ ...values, question: event.target.value })}
                 className="mt-2"
               />
-              {errors.question && (
-                <span className="text-body-md text-error">{errors.question}</span>
+              {displayedErrors.question && (
+                <span className="text-body-md text-error">{displayedErrors.question}</span>
               )}
               <span className="mt-1 block text-right font-label text-label-sm text-secondary">
                 {values.question.length} / {FORM_FIELD_LIMITS.question}

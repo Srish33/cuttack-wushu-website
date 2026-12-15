@@ -9,8 +9,11 @@ type PhotoJournalContent = HomeHighlightsContent['photoJournal'];
 export function WushuInFrame({ content }: { content: PhotoJournalContent }) {
   const state = useAsyncData(listAlbums);
   return (
-    <section id="wushu-in-frame" className="scroll-mt-24 bg-background-secondary px-6 py-section-y">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="wushu-in-frame"
+      className="scroll-mt-24 bg-background-secondary px-4 sm:px-6 lg:px-8 py-section-y"
+    >
+      <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {content.heading}
