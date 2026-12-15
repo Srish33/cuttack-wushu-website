@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Input } from '../../../shared/components/Input';
 import { PageIntro } from '../../../shared/components/PageIntro';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { Textarea } from '../../../shared/components/Textarea';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
@@ -35,22 +36,30 @@ export default function FaqsPage() {
 
   return (
     <main>
+      <SectionNav
+        sections={
+          [
+            { id: 'ask-question', label: 'Ask a Question' },
+            { id: 'published-questions', label: 'FAQs' },
+          ] as SectionNavItem[]
+        }
+      />
       <PageIntro
         title="Frequently asked questions"
         description="Browse common topics or prepare a question for the Association."
         dark
       />
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-[0.75fr_1.25fr]">
+      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-section-y lg:grid-cols-2">
         <form
+          id="ask-question"
           onSubmit={handleSubmit}
           noValidate
-          className="self-start rounded border border-default bg-surface p-6 "
+          className="scroll-mt-24 self-start rounded border border-default bg-surface p-6 "
         >
           <p className="font-label text-label-sm uppercase text-accent-label ">Ask a question</p>
           <h2 className="mt-2 font-title text-title-lg">Send a question</h2>
           <p className="mt-2 text-body-md text-secondary ">
-            Questions are intended for moderation before publication. Submission is not connected
-            yet.
+            Questions are intended for moderation before publication.
           </p>
           <div className="mt-5 space-y-4">
             <label className="block font-label text-label-md">
@@ -91,12 +100,15 @@ export default function FaqsPage() {
               {errors.question && (
                 <span className="text-body-md text-error">{errors.question}</span>
               )}
+              <span className="mt-1 block text-right font-label text-label-sm text-secondary">
+                {values.question.length} / {FORM_FIELD_LIMITS.question}
+              </span>
             </label>
             <button
               type="submit"
-              className="rounded bg-gradient-to-r from-button-primary to-rust px-4 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
+              className="w-full rounded bg-gradient-to-r from-button-primary to-rust px-4 py-3 font-label text-label-md text-white hover:from-rust hover:to-button-primary"
             >
-              Send for review
+              Submit for Review
             </button>
             {message && (
               <p role="alert" className="text-body-md text-form-error">
@@ -105,7 +117,7 @@ export default function FaqsPage() {
             )}
           </div>
         </form>
-        <div>
+        <div id="published-questions" className="scroll-mt-24">
           <div role="group" aria-label="Filter FAQs by topic" className="mb-6 flex flex-wrap gap-2">
             {topics.map((item) => (
               <button

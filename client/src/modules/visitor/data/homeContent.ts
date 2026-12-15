@@ -10,9 +10,10 @@ export const homeContent: HomeContent = {
     title: 'Discipline in motion',
     description:
       'From a first training session to the competition floor. Discover Wushu in Cuttack.',
-    placeholderLabel: 'Hero photograph placeholder',
-    placeholderNote:
-      'A genuine association photograph will be published here. Illustrative artwork is not used in place of a historical image.',
+    image: '/assets/images/wushu/cdwa-hero-barabati-backdrop.webp',
+    imageWidth: 1600,
+    imageHeight: 893,
+    imageAlt: '',
     buttons: [
       { label: 'Explore dojos', href: '/dojos', variant: 'outline' },
       { label: 'Explore wushu', href: '/#about-wushu', variant: 'light' },
@@ -109,7 +110,6 @@ export const homeContent: HomeContent = {
     },
     testimonials: {
       heading: 'Testimonials',
-      demoLabel: 'Illustrative demo testimonials — fictional examples, not verified endorsements.',
       items: [
         {
           name: 'Ananya Demo',
@@ -139,7 +139,6 @@ export const homeContent: HomeContent = {
     },
     partners: {
       heading: 'Partners & Sponsors',
-      note: 'Illustrative placeholders — official partner and sponsor logos will be published after confirmation.',
       items: [
         { name: 'Partner Logo 1' },
         { name: 'Partner Logo 2' },

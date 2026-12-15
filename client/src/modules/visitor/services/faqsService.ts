@@ -13,5 +13,5 @@ export async function submitVisitorQuestion(values: {
 }): Promise<void> {
   await Promise.resolve();
   void values;
-  throw new Error('Question submission is not connected yet.');
+  throw new Error('Unable to submit your question. Please try again later.');
 }

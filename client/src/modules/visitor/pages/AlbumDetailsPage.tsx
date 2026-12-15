@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
 import { PageIntro } from '../../../shared/components/PageIntro';
@@ -14,6 +15,9 @@ export default function AlbumDetailsPage() {
   const [photo, setPhoto] = useState<AlbumPhoto | null>(null);
   return (
     <main>
+      <div className="mx-auto max-w-6xl px-6 pt-6">
+        <BackLink to="/gallery" label="Back to gallery" />
+      </div>
       <PageIntro
         title="Album details"
         description="A selection of available association and championship photographs."
@@ -49,12 +53,6 @@ export default function AlbumDetailsPage() {
                     </button>
                   ))}
                 </div>
-                <Link
-                  to="/gallery"
-                  className="mt-8 inline-block font-label text-label-md underline"
-                >
-                  ← Back to gallery
-                </Link>
               </>
             );
           }}

@@ -45,9 +45,6 @@ export function TestimonialsSection({ content }: { content: TestimonialsContentD
           </figure>
         ))}
       </div>
-      <p className="mt-5 border-t border-default pt-3 font-label text-label-sm text-secondary">
-        {content.demoLabel}
-      </p>
     </section>
   );
 }

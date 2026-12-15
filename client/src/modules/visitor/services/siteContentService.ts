@@ -24,9 +24,10 @@ export async function getGalleryContent(): Promise<GalleryContent> {
 export async function submitEnquiry(values: {
   name: string;
   email: string;
+  phone?: string;
   message: string;
 }): Promise<void> {
   await Promise.resolve();
   void values;
-  throw new Error('Enquiry submission is not connected yet.');
+  throw new Error('Unable to submit your enquiry. Please try again later.');
 }

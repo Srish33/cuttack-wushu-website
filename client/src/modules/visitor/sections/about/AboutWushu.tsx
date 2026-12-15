@@ -13,7 +13,10 @@ export function AboutWushu({ content }: { content: AboutWushuContent }) {
           {content.heading}
         </h2>
         <p className="mt-4 max-w-3xl text-body-lg text-pale">{content.description}</p>
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Wushu qualities">
+        <h3 className="mt-8 font-headline text-headline-md uppercase text-white">
+          {content.topicsHeading}
+        </h3>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Wushu qualities">
           {content.topics.map((topic) => (
             <li
               key={topic}

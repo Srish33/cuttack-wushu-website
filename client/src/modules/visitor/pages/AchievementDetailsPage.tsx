@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackLink } from '../../../shared/components/BackLink';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PageIntro } from '../../../shared/components/PageIntro';
 import { VisitorContentState } from '../components/VisitorContentState';
@@ -11,6 +12,9 @@ export default function AchievementDetailsPage() {
   const state = useAsyncData(useCallback(() => getAchievementBySlug(slug), [slug]));
   return (
     <main>
+      <div className="mx-auto max-w-5xl px-6 pt-6">
+        <BackLink to="/achievements" label="All achievements" />
+      </div>
       <PageIntro
         title="Record details"
         description="Only verified event information is shown."
@@ -50,12 +54,6 @@ export default function AchievementDetailsPage() {
                   Athlete names and individual results are not published because verified records
                   are unavailable.
                 </p>
-                <Link
-                  to="/achievements"
-                  className="mt-6 inline-block font-label text-label-md underline"
-                >
-                  ← All achievements
-                </Link>
               </article>
             );
           }}

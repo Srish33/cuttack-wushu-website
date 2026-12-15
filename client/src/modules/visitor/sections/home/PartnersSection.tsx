@@ -8,9 +8,6 @@ export function PartnersSection({ content }: { content: PartnersContent }) {
       <h2 className="text-center font-headline text-headline-md uppercase text-primary">
         {content.heading}
       </h2>
-      <p className="mx-auto mt-2 max-w-xl text-center font-label text-label-sm text-secondary">
-        {content.note}
-      </p>
       <div className="mt-6 flex flex-wrap justify-center gap-4">
         {content.items.map((item, index) => (
           <div

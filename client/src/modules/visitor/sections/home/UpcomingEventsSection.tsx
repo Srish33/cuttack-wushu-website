@@ -35,12 +35,12 @@ export function UpcomingEventsSection({ content }: { content: UpcomingContent })
         <VisitorContentState state={state}>
           {(events) => {
             const realItems: EventCardData[] = events
-              .filter((event) => isUpcomingEvent(event.date))
+              .filter((event) => !event.placeholder && isUpcomingEvent(event.date))
               .slice(0, 3)
               .map((event) => ({
                 title: event.title,
                 dateLabel: event.date,
-                venueLabel: content.venuePendingLabel,
+                venueLabel: event.venue ?? content.venuePendingLabel,
                 description: event.description,
                 category: event.category,
                 href: `/events/${event.slug}`,

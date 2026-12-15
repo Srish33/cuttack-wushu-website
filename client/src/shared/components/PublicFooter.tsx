@@ -61,7 +61,7 @@ function SocialGlyph({ label }: { label: string }) {
 export function PublicFooter() {
   return (
     <footer className="bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 xl:grid-cols-[1.3fr_2fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 sm:grid-cols-2 xl:grid-cols-[1.3fr_2fr_1fr_1fr]">
         <div>
           <img
             src="/assets/images/logo/cdwa-crest-logo.webp"
@@ -77,7 +77,7 @@ export function PublicFooter() {
         </div>
         <div>
           <h3 className="font-label text-label-md uppercase tracking-widest text-gold">Explore</h3>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-4 flex flex-col gap-2">
             {explore.map(([label, href]) => (
               <li key={href}>
                 <Link className="text-body-md text-pale hover:text-white" to={href}>
@@ -137,12 +137,9 @@ export function PublicFooter() {
               ),
             )}
           </div>
-          <p className="mt-3 text-body-md text-pale">
-            Verified social links will be published here.
-          </p>
         </div>
       </div>
-      <div className="border-t border-darkline px-6 py-5 text-center text-body-md text-pale">
+      <div className="border-t border-darkline px-6 py-4 text-center text-body-md text-pale">
         © {new Date().getFullYear()} Cuttack District Wushu Association. All rights reserved.
       </div>
     </footer>

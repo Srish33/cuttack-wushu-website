@@ -52,6 +52,7 @@ const TILT_CLASSES = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]', 'rotate-[0.5d
 
 export function MembersSection({ content }: { content: MembersContent }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const levels = groupIntoLevels(content.members);
   const selected = content.members.find((member) => member.id === selectedId) ?? null;
 
@@ -101,44 +102,57 @@ export function MembersSection({ content }: { content: MembersContent }) {
           <div className="mt-10 text-center">
             <button
               type="button"
-              onClick={() => scrollToId('all-members')}
+              aria-expanded={expanded}
+              onClick={() => {
+                setExpanded((value) => {
+                  const next = !value;
+                  if (next) {
+                    requestAnimationFrame(() => scrollToId('all-members'));
+                  } else {
+                    requestAnimationFrame(() => scrollToId('members'));
+                  }
+                  return next;
+                });
+              }}
               className="rounded bg-gold px-6 py-2.5 font-label text-label-lg text-navy transition-colors hover:bg-amber"
             >
-              {content.viewAllLabel}
+              {expanded ? content.showLessLabel : content.viewAllLabel}
             </button>
           </div>
 
-          <div id="all-members" className="mt-14 scroll-mt-24">
-            <h3 className="font-headline text-headline-lg uppercase text-primary">All members</h3>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {[...content.members]
-                .sort((a, b) => a.displayOrder - b.displayOrder)
-                .map((member, index) => (
-                  <button
-                    key={member.id}
-                    type="button"
-                    onClick={() => openMember(member)}
-                    aria-label={`View details for ${member.name}, ${member.designation}`}
-                    className={`rounded border border-default bg-surface p-5 text-left shadow-sm transition-all duration-surface-enter hover:-translate-y-1 hover:rotate-0 hover:shadow-md ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <MemberAvatar member={member} sizeClass="h-14 w-14 text-title-md" />
-                      <span>
-                        <span className="block font-title font-semibold text-primary">
-                          {member.name}
-                        </span>
-                        <span className="block font-label text-label-sm uppercase tracking-widest text-accent-label">
-                          {member.designation}
+          {expanded && (
+            <div id="all-members" className="mt-14 scroll-mt-24">
+              <h3 className="font-headline text-headline-lg uppercase text-primary">All members</h3>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {[...content.members]
+                  .sort((a, b) => a.displayOrder - b.displayOrder)
+                  .map((member, index) => (
+                    <button
+                      key={member.id}
+                      type="button"
+                      onClick={() => openMember(member)}
+                      aria-label={`View details for ${member.name}, ${member.designation}`}
+                      className={`rounded border border-default bg-surface p-5 text-left shadow-sm transition-all duration-surface-enter hover:-translate-y-1 hover:rotate-0 hover:shadow-md ${TILT_CLASSES[index % TILT_CLASSES.length]}`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <MemberAvatar member={member} sizeClass="h-14 w-14 text-title-md" />
+                        <span>
+                          <span className="block font-title font-semibold text-primary">
+                            {member.name}
+                          </span>
+                          <span className="block font-label text-label-sm uppercase tracking-widest text-accent-label">
+                            {member.designation}
+                          </span>
                         </span>
                       </span>
-                    </span>
-                    <span className="mt-3 line-clamp-2 block text-body-md text-secondary">
-                      {member.bio}
-                    </span>
-                  </button>
-                ))}
+                      <span className="mt-3 line-clamp-2 block text-body-md text-secondary">
+                        {member.bio}
+                      </span>
+                    </button>
+                  ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

@@ -3,22 +3,31 @@ import { describe, expect, it } from 'vitest';
 import { AchievementMedal } from './AchievementMedal';
 
 describe('AchievementMedal', () => {
-  it('renders number 1 for gold, 2 for silver and 3 for bronze', () => {
-    const { rerender, container } = render(<AchievementMedal medal="gold" />);
-    expect(screen.getByRole('img', { name: 'gold medal' })).toBeInTheDocument();
-    expect(container.textContent).toContain('1');
+  it('renders the gold, silver and bronze medal illustrations', () => {
+    const { rerender } = render(<AchievementMedal medal="gold" />);
+    expect(screen.getByRole('img', { name: 'gold medal illustration' })).toHaveAttribute(
+      'src',
+      '/assets/images/medals/gold-medal.webp',
+    );
 
     rerender(<AchievementMedal medal="silver" />);
-    expect(screen.getByRole('img', { name: 'silver medal' })).toBeInTheDocument();
-    expect(container.textContent).toContain('2');
+    expect(screen.getByRole('img', { name: 'silver medal illustration' })).toHaveAttribute(
+      'src',
+      '/assets/images/medals/silver-medal.webp',
+    );
 
     rerender(<AchievementMedal medal="bronze" />);
-    expect(screen.getByRole('img', { name: 'bronze medal' })).toBeInTheDocument();
-    expect(container.textContent).toContain('3');
+    expect(screen.getByRole('img', { name: 'bronze medal illustration' })).toHaveAttribute(
+      'src',
+      '/assets/images/medals/bronze-medal.webp',
+    );
   });
 
-  it('renders a generic award placeholder when no medal is verified', () => {
+  it('renders the gold illustration as the temporary asset when no medal is verified', () => {
     render(<AchievementMedal medal={null} />);
-    expect(screen.getByText('emoji_events')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Achievement medal illustration' })).toHaveAttribute(
+      'src',
+      '/assets/images/medals/gold-medal.webp',
+    );
   });
 });

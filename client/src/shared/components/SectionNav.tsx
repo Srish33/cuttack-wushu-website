@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface SectionNavItem {
   id: string;
@@ -37,10 +38,12 @@ export function SectionNav({ sections }: { sections: SectionNavItem[] }) {
       ?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
-  return (
+  // Portal to <body> keeps the indicator viewport-fixed regardless of any
+  // transformed/clipped ancestor in page layout trees.
+  return createPortal(
     <nav
       aria-label="Page sections"
-      className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 text-primary md:flex lg:left-5"
+      className="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2 text-primary md:flex lg:left-5"
     >
       {sections.map((section) => (
         <button
@@ -64,6 +67,7 @@ export function SectionNav({ sections }: { sections: SectionNavItem[] }) {
           </span>
         </button>
       ))}
-    </nav>
+    </nav>,
+    document.body,
   );
 }

@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { ModalDialog } from '../../../shared/components/ModalDialog';
-import { PageIntro } from '../../../shared/components/PageIntro';
+import { PageHero } from '../../../shared/components/PageHero';
+import { SectionNav, type SectionNavItem } from '../../../shared/components/SectionNav';
 import { VisitorContentState } from '../components/VisitorContentState';
 import { useAsyncData } from '../hooks/useAsyncData';
+import { listEvents } from '../services/eventsService';
 import { listAlbums, listVideos } from '../services/galleryService';
 import { getGalleryContent } from '../services/siteContentService';
 import type { AlbumPhoto } from '../types/content';
@@ -13,6 +15,7 @@ export default function GalleryPage() {
   const state = useAsyncData(getGalleryContent);
   const albumsState = useAsyncData(listAlbums);
   const videosState = useAsyncData(listVideos);
+  const eventsState = useAsyncData(listEvents);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<AlbumPhoto | null>(null);
   if (!state.data)
@@ -26,7 +29,23 @@ export default function GalleryPage() {
   const activePhoto = photos[activeIndex] ?? photos[0];
   return (
     <main>
-      <PageIntro title={gallery.intro.title} description={gallery.intro.description} dark />
+      <SectionNav
+        sections={
+          [
+            { id: 'all-moments', label: 'Photo Journal' },
+            { id: 'championship-gallery', label: 'Championships' },
+            { id: 'events-gallery', label: 'Events Gallery' },
+            { id: 'video-gallery', label: 'Videos' },
+          ] as SectionNavItem[]
+        }
+      />
+      <PageHero
+        title={gallery.intro.title}
+        description={gallery.intro.description}
+        image="/assets/images/gallery/30th-odisha-state-championship-2024.webp"
+        imageWidth={1200}
+        imageHeight={900}
+      />
       <section className="py-section-y">
         {activePhoto && (
           <div className="relative overflow-hidden bg-ink">
@@ -76,32 +95,45 @@ export default function GalleryPage() {
           </div>
         )}
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mt-12 font-headline text-display-lg-mobile uppercase md:text-display-lg">
+          <h2
+            id="all-moments"
+            className="mt-12 scroll-mt-24 font-headline text-display-lg-mobile uppercase md:text-display-lg"
+          >
             {gallery.allMomentsHeading}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {photos.map((photo) => (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {photos.map((photo, index) => (
               <button
                 key={photo.src}
                 type="button"
+                aria-label={`View photo: ${photo.alt}`}
                 onClick={() => setSelectedPhoto(photo)}
-                className="group relative h-64 overflow-hidden rounded text-left"
+                className={`group flex flex-col overflow-hidden border border-default bg-surface text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                  index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
+                }`}
               >
-                <img
-                  src={photo.src}
-                  width={photo.width}
-                  height={photo.height}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-4 pt-12 text-label-md text-white">
-                  {photo.alt}
+                <span className="block overflow-hidden">
+                  <img
+                    src={photo.src}
+                    width={photo.width}
+                    height={photo.height}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                      index === 0 ? 'h-80' : 'h-60'
+                    }`}
+                  />
+                </span>
+                <span className="flex items-baseline justify-between gap-3 border-t border-default px-4 py-3">
+                  <span className="text-body-md text-secondary">{photo.alt}</span>
+                  <span className="shrink-0 font-headline text-title-md text-gold">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                 </span>
               </button>
             ))}
           </div>
-          <section className="mt-14">
+          <section id="championship-gallery" className="mt-14 scroll-mt-24">
             <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
               {gallery.albumsHeading}
             </h2>
@@ -141,26 +173,82 @@ export default function GalleryPage() {
               }
             </VisitorContentState>
           </section>
-          <section className="mt-14">
+          <section id="events-gallery" className="mt-14 scroll-mt-24">
+            <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
+              {gallery.eventsHeading}
+            </h2>
+            <VisitorContentState state={eventsState}>
+              {(events) =>
+                events.length ? (
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    {events.map((event) => (
+                      <Link
+                        key={event.slug}
+                        to={`/events/${event.slug}`}
+                        className="overflow-hidden rounded border border-default bg-surface"
+                      >
+                        <img
+                          src={event.image}
+                          width={event.imageWidth}
+                          height={event.imageHeight}
+                          alt=""
+                          loading="lazy"
+                          className="h-56 w-full object-cover"
+                        />
+                        <div className="p-5">
+                          <p className="font-label text-label-sm uppercase text-accent-label">
+                            {event.date} · {event.category}
+                          </p>
+                          <h3 className="mt-2 font-title text-title-lg">{event.title}</h3>
+                          <p className="mt-2 text-body-md text-secondary">{event.description}</p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-5 text-body-md text-secondary">
+                    Event photographs will appear here when available.
+                  </p>
+                )
+              }
+            </VisitorContentState>
+          </section>
+          <section id="video-gallery" className="mt-14 scroll-mt-24">
             <h2 className="font-headline text-display-lg-mobile uppercase md:text-display-lg">
               {gallery.videosHeading}
             </h2>
             <VisitorContentState state={videosState}>
               {(videos) => (
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
-                  {videos.map((video) => (
-                    <Link
-                      key={video.slug}
-                      to={`/gallery/videos/${video.slug}`}
-                      className="rounded border border-default bg-surface p-5 "
-                    >
-                      <p className="font-label text-label-sm uppercase text-accent-label ">
-                        {gallery.videoLabel}
-                      </p>
-                      <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
-                      <p className="mt-2 text-body-md text-secondary ">{video.description}</p>
-                    </Link>
-                  ))}
+                  {videos.map((video) =>
+                    video.videoId ? (
+                      <Link
+                        key={video.slug}
+                        to={`/gallery/videos/${video.slug}`}
+                        className="rounded border border-default bg-surface p-5"
+                      >
+                        <p className="font-label text-label-sm uppercase text-accent-label">
+                          {gallery.videoLabel}
+                        </p>
+                        <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
+                        <p className="mt-2 text-body-md text-secondary">{video.description}</p>
+                      </Link>
+                    ) : (
+                      <div
+                        key={video.slug}
+                        className="rounded border border-default bg-surface p-5"
+                      >
+                        <p className="font-label text-label-sm uppercase text-accent-label">
+                          {gallery.videoLabel}
+                        </p>
+                        <h3 className="mt-2 font-title text-title-lg">{video.title}</h3>
+                        <p className="mt-2 text-body-md text-secondary">{video.description}</p>
+                        <p className="mt-3 font-label text-label-md text-accent-label">
+                          Video to be updated
+                        </p>
+                      </div>
+                    ),
+                  )}
                 </div>
               )}
             </VisitorContentState>

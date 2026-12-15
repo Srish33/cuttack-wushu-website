@@ -106,6 +106,7 @@ export const aboutContent: AboutContent = {
     demoNote:
       'Illustrative demo members — fictional names and non-operational contact details are shown for layout until verified office-bearer records are published.',
     viewAllLabel: 'View All Members',
+    showLessLabel: 'Show Less',
     members: [
       {
         id: 'demo-president',
@@ -173,6 +174,7 @@ export const aboutContent: AboutContent = {
     heading: 'About Wushu',
     description:
       'Wushu is a Chinese martial art and modern sport that combines traditional martial arts techniques with athletic performance, developing coordination, strength, flexibility, balance and discipline through disciplined practice and competition.',
+    topicsHeading: 'What Wushu Develops',
     topics: [
       'Coordination',
       'Strength',
@@ -185,10 +187,10 @@ export const aboutContent: AboutContent = {
     disciplines: [
       {
         title: 'Taolu',
-        image: '/assets/images/wushu/taolu-aerial-flying-kick.webp',
-        imageWidth: 1200,
-        imageHeight: 656,
-        imageAlt: 'Illustrative Wushu aerial technique design visual',
+        image: '/assets/images/athletes/taolu-national-games-2025.webp',
+        imageWidth: 225,
+        imageHeight: 225,
+        imageAlt: 'Taolu at the 38th National Games, 2025',
         text: 'Taolu consists of choreographed martial arts routines involving stances, kicks, punches, jumps, balance and coordinated movements.',
       },
       {
@@ -231,12 +233,11 @@ export const aboutContent: AboutContent = {
 
 export const contactContent: ContactContent = {
   intro: {
-    title: 'Contact the association',
-    description:
-      'Use the verified public contact details below or prepare an enquiry. Form delivery will be enabled with the visitor API.',
+    title: 'Contact Us',
+    description: 'Use the verified public contact details below or prepare an enquiry.',
   },
   secretary: {
-    heading: 'General Secretary',
+    heading: 'Contact Information',
     phoneLabel: '+91 89085 17326',
     phoneHref: 'tel:+918908517326',
     emailLabel: 'prasadnayak2941@gmail.com',
@@ -251,42 +252,44 @@ export const contactContent: ContactContent = {
     addressLabel: 'Cuttack, Odisha, India',
     mapsLabel: 'Open Cuttack in Maps →',
     mapsHref: 'https://www.google.com/maps/search/?api=1&query=Cuttack%2C+Odisha%2C+India',
-    noteText:
-      'A specific association office address and verified social media links are not available yet. View the',
-    noteLinkLabel: 'public dojo listing',
-    noteLinkHref: '/dojos',
-    noteSuffix: 'for training-centre details.',
   },
   form: {
     heading: 'Send an enquiry',
-    description:
-      'Fields marked required are validated in your browser. The submission service is not connected yet.',
-    submitLabel: 'Submit enquiry',
+    description: 'Fields marked required are validated in your browser.',
+    submitLabel: 'Submit Inquiry',
     fallbackErrorMessage: 'Unable to submit your enquiry.',
-    nameLabel: 'Your name',
-    emailLabel: 'Email address',
+    nameLabel: 'Your name *',
+    emailLabel: 'Email address *',
+    phoneLabel: 'Phone number *',
     topicLabel: 'Enquiry topic',
     topics: [
-      { value: 'general', label: 'General' },
-      { value: 'dojo', label: 'Training centre' },
-      { value: 'media', label: 'Media and website' },
+      { value: 'dojo-information', label: 'Dojo Information' },
+      { value: 'training', label: 'Training / Learning Wushu' },
+      { value: 'association', label: 'Association Information' },
+      { value: 'championship', label: 'Championship Information' },
+      { value: 'event', label: 'Event Information' },
+      { value: 'achievements', label: 'Athlete Achievements' },
+      { value: 'media', label: 'Media / Website' },
+      { value: 'general', label: 'General Inquiry' },
+      { value: 'other', label: 'Other' },
     ],
     trainingCentreLabel: 'Training centre',
     trainingCentrePlaceholder: 'For example, Pumas Cuttack',
-    messageLabel: 'Message',
+    messageLabel: 'Message *',
   },
 };
 
 export const galleryContent: GalleryContent = {
   intro: {
-    title: 'Wushu, in every frame.',
+    title: 'Gallery',
     description:
       'Browse available association and championship imagery. Design visuals are identified as illustrative, not archival.',
   },
-  allMomentsHeading: 'All moments',
-  albumsHeading: 'Photo albums',
+  allMomentsHeading: 'All Moments',
+  albumsHeading: 'Championship Gallery',
   albumsEmptyTitle: 'No albums published',
   albumsEmptyMessage: 'Photo albums will appear here when available.',
-  videosHeading: 'Videos',
+  eventsHeading: 'Events Gallery',
+  videosHeading: 'Video Gallery',
   videoLabel: 'Video',
 };

@@ -89,9 +89,17 @@ export default function HomePage() {
       </section>
 
       <section className="relative overflow-hidden bg-navy">
+        <img
+          src={home.hero.image}
+          width={home.hero.imageWidth}
+          height={home.hero.imageHeight}
+          alt={home.hero.imageAlt}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy via-deep-gradient-via to-burgundy"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy/85 via-navy/60 to-burgundy/50"
         />
         <div
           aria-hidden="true"
@@ -102,14 +110,6 @@ export default function HomePage() {
           className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full border border-gold/15"
         />
         <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col items-center justify-center gap-5 px-6 py-24 text-center md:py-28">
-          <div className="flex flex-col items-center gap-2 rounded border border-dashed border-pale/50 bg-navy/40 px-8 py-5">
-            <span className="material-symbols-outlined text-4xl text-amber" aria-hidden="true">
-              photo_camera
-            </span>
-            <span className="font-label text-label-md uppercase tracking-widest text-pale">
-              {home.hero.placeholderLabel}
-            </span>
-          </div>
           <h1 className="max-w-3xl font-headline text-display-xl-mobile uppercase leading-tight text-white md:text-display-xl">
             {home.hero.title}
           </h1>
@@ -131,7 +131,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="max-w-lg text-label-sm text-pale/80">{home.hero.placeholderNote}</p>
         </div>
       </section>
 
@@ -197,7 +196,7 @@ export default function HomePage() {
           {(dojos) =>
             dojos.length ? (
               <div className="mt-8 grid gap-5 md:grid-cols-3">
-                {dojos.slice(0, 3).map((dojo) => (
+                {dojos.slice(0, 6).map((dojo) => (
                   <article
                     key={dojo.slug}
                     className="flex flex-col rounded border border-default bg-surface p-5 shadow-sm"

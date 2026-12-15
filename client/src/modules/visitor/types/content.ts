@@ -10,6 +10,7 @@ export interface Dojo {
   disciplineFocus?: 'Taolu' | 'Sanda' | 'Both';
   scheduleStatus: string;
   mapQuery: string;
+  placeholder?: boolean;
 }
 
 export interface Achievement {
@@ -28,6 +29,7 @@ export interface NewsArticle {
   slug: string;
   title: string;
   dateLabel: string;
+  dateISO?: string;
   image: string;
   imageWidth?: number;
   imageHeight?: number;
@@ -45,6 +47,17 @@ export interface CalendarEvent {
   imageWidth?: number;
   imageHeight?: number;
   subEvents: EventSubEvent[];
+  venue?: string;
+  durationLabel?: string;
+  placeholder?: boolean;
+}
+
+export interface OfficialAnnouncement {
+  referenceNo: string;
+  title: string;
+  dateLabel: string;
+  dateISO?: string;
+  placeholder?: boolean;
 }
 
 export interface EventSubEvent {
@@ -75,6 +88,7 @@ export interface VideoItem {
   title: string;
   description: string;
   videoId: string | null;
+  placeholder?: boolean;
 }
 
 export interface FaqItem {
@@ -97,8 +111,10 @@ export interface HomeHeroButton {
 export interface HomeHeroContent {
   title: string;
   description: string;
-  placeholderLabel: string;
-  placeholderNote: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
   buttons: HomeHeroButton[];
 }
 
@@ -182,7 +198,6 @@ export interface HomeHighlightsContent {
   };
   testimonials: {
     heading: string;
-    demoLabel: string;
     items: TestimonialItemContent[];
   };
   photoJournal: {
@@ -193,7 +208,6 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    note: string;
     items: { name: string }[];
   };
 }
@@ -289,11 +303,13 @@ export interface AboutContent {
     heading: string;
     demoNote: string;
     viewAllLabel: string;
+    showLessLabel: string;
     members: AboutMemberContent[];
   };
   wushu: {
     heading: string;
     description: string;
+    topicsHeading: string;
     topics: string[];
     disciplines: AboutInfoCardContent[];
   };
@@ -328,10 +344,6 @@ export interface ContactContent {
     addressLabel: string;
     mapsLabel: string;
     mapsHref: string;
-    noteText: string;
-    noteLinkLabel: string;
-    noteLinkHref: string;
-    noteSuffix: string;
   };
   form: {
     heading: string;
@@ -340,6 +352,7 @@ export interface ContactContent {
     fallbackErrorMessage: string;
     nameLabel: string;
     emailLabel: string;
+    phoneLabel: string;
     topicLabel: string;
     topics: ContactTopicOption[];
     trainingCentreLabel: string;
@@ -354,6 +367,7 @@ export interface GalleryContent {
   albumsHeading: string;
   albumsEmptyTitle: string;
   albumsEmptyMessage: string;
+  eventsHeading: string;
   videosHeading: string;
   videoLabel: string;
 }
@@ -362,6 +376,7 @@ export interface VisitorContent {
   dojos: Dojo[];
   achievements: Achievement[];
   news: NewsArticle[];
+  announcements: OfficialAnnouncement[];
   events: CalendarEvent[];
   albums: PhotoAlbum[];
   videos: VideoItem[];

@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import AboutPage from './AboutPage';
 
 describe('AboutPage', () => {
@@ -24,15 +24,25 @@ describe('AboutPage', () => {
     expect(screen.queryByText(/Verification details pending/i)).toBeNull();
   });
 
-  it('scrolls to the complete members section from View All Members', async () => {
-    const scrollIntoView = vi.mocked(HTMLElement.prototype.scrollIntoView);
-    scrollIntoView.mockClear();
+  it('expands and collapses the all-members list from View All Members', async () => {
     const user = userEvent.setup();
     render(<AboutPage />);
     await screen.findByRole('heading', { name: 'About Us' });
 
-    await user.click(screen.getByRole('button', { name: 'View All Members' }));
-    expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
+    const toggle = screen.getByRole('button', { name: 'View All Members' });
+    await user.click(toggle);
+    expect(screen.getByRole('heading', { name: 'All members' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show Less' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Show Less' }));
+    expect(screen.queryByRole('heading', { name: 'All members' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'View All Members' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('opens a member details dialog with demo contact information', async () => {
