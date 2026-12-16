@@ -54,6 +54,16 @@ export async function getDetailIntros(): Promise<DetailPageIntros> {
   return fetchJson<DetailPageIntros>('/content/detailIntros');
 }
 
+export async function getSiteIdentityContent(): Promise<SiteIdentityContent> {
+  await Promise.resolve();
+  return siteIdentityContent;
+}
+
+export async function getFooterContent(): Promise<FooterContent> {
+  await Promise.resolve();
+  return footerContent;
+}
+
 export async function submitEnquiry(values: {
   name: string;
   email: string;

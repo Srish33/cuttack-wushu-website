@@ -154,7 +154,7 @@ export default function DojosPage() {
           <DojoEnquiryModal
             content={enquiryContent}
             onClose={() => setFeaturedOpen(false)}
-            onSubmit={submitDojoEnquiry}
+            onSubmit={(values) => submitDojoEnquiry(values, enquiryContent.fallbackErrorMessage)}
           />
         )}
         {selectedPhoto && (

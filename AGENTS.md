@@ -9,10 +9,11 @@
 - **Project:** Official Website of the **Cuttack District Wushu Association (CDWA)**, Odisha, India.
 - **Nature:** Informational, promotional, and CMS-managed website.
 - **Out of Scope (Never Add):** Student management, attendance tracking, fee collection, online athlete registration/payments, tournament bracket/scoring software, or dojo operations software.
-- **User Roles (Strictly Two):**
-  1. `visitor` — Unauthenticated public user browsing content and submitting contact enquiries / FAQ questions.
-  2. `association_admin` — Authenticated administrator managing website content within approved permissions.
-  - **Rule:** Never introduce `super_admin`, `platform_admin`, `dojo_instructor`, or any additional user roles.
+- **User Roles & Permissions:**
+  - There is a platform admin who can do everything (holds every permission).
+  - Association admins can create custom-named roles for their team; role names are theirs to choose.
+  - A role is data: a record with a name and a list of permission names (`PermissionIdentifier` values from `shared/permissions/`, §6).
+  - Code checks permissions only, never role names — no role-name branching in application logic; authorization is `hasPermission(user, PERMISSIONS.X)` / `requirePermission(...)` (§6). Unauthenticated visitors simply have no permissions beyond the public endpoints.
 
 ---
 
@@ -69,7 +70,7 @@
 - **Always check permissions, NEVER role names:**
   - Forbidden: `if (user.role === 'admin')`
   - Required: `hasPermission(user, PERMISSIONS.NEWS_ARTICLES_CREATE)` / `requirePermission(...)`
-- Use the exact 66 permission identifiers from `shared/permissions/` (derived from the Platform Admin Permission Inventory).
+- Use the exact 126 permission identifiers from `shared/permissions/` (derived from the Platform Admin Permission Inventory).
 - **Permission source of truth:** `server/src/shared/permissions/permissions.ts` is authoritative. The client copy (`client/src/shared/permissions/permissions.ts`) must mirror it identifier-for-identifier. Always modify the server file first, synchronize the client file if necessary, then run `npm run ci` — its `check:permissions` step (`scripts/check-permissions.mjs`) fails on any missing, additional, duplicate, or mismatched identifier.
 - Enforce authorization on the backend for every protected route; frontend guards are UX-only.
 - Validate all inputs with Zod on the backend before persistence.

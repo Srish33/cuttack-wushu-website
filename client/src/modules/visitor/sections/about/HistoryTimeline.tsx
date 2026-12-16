@@ -27,6 +27,7 @@ export function HistoryTimeline({ content }: { content: HistoryContent }) {
           </li>
         ))}
       </ol>
+      <p className="mt-6 font-label text-label-sm text-secondary">{content.demoNote}</p>
     </section>
   );
 }
