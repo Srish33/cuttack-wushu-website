@@ -139,12 +139,12 @@ export const homeContent: HomeContent = {
     },
     partners: {
       heading: 'Partners & Sponsors',
-      items: [
-        { name: 'Partner Logo 1' },
-        { name: 'Partner Logo 2' },
-        { name: 'Partner Logo 3' },
-        { name: 'Partner Logo 4' },
-      ],
+      image: {
+        src: '/assets/images/sponsors/sponsors.webp',
+        width: 1120,
+        height: 158,
+        alt: 'Official sponsor logos of the Cuttack District Wushu Association',
+      },
     },
   },
 };
