@@ -68,7 +68,7 @@ describe('visitor services', () => {
     expect(await getVideoBySlug('unknown-video')).toBeNull();
   });
 
-  it('lists FAQs and rejects an unconnected question submission', async () => {
+  it('lists FAQs and submits a visitor question', async () => {
     expect(await listFaqs()).toHaveLength(5);
     await expect(
       submitVisitorQuestion({
@@ -76,10 +76,10 @@ describe('visitor services', () => {
         email: 'visitor@example.com',
         question: 'I would like to know more.',
       }),
-    ).rejects.toThrow('Unable to submit your question. Please try again later.');
+    ).resolves.toBeUndefined();
   });
 
-  it('returns each site-content area and rejects an unconnected enquiry', async () => {
+  it('returns each site-content area and submits an enquiry', async () => {
     expect((await getHomeContent()).hero.title).toBe('Discipline in motion');
     expect((await getAboutContent()).intro.title).toBe('About Us');
     expect((await getContactContent()).secretary.phoneLabel).toBe('+91 90000 00006');
@@ -107,6 +107,6 @@ describe('visitor services', () => {
         email: 'visitor@example.com',
         message: 'I would like to know more.',
       }),
-    ).rejects.toThrow('Unable to submit your enquiry. Please try again later.');
+    ).resolves.toBeUndefined();
   });
 });

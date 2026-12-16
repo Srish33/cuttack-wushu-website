@@ -1,0 +1,1062 @@
+{
+  "contents": {
+    "home": {
+      "liveUpdateNotices": [
+        "Pumas Cuttack is listed in Kalyani Nagar, Kataka, Odisha 753010.",
+        "Verified contact details are available on the Contact page.",
+        "No current announcement has been confirmed for publication."
+      ],
+      "hero": {
+        "title": "Discipline in motion",
+        "description": "From a first training session to the competition floor. Discover Wushu in Cuttack.",
+        "image": "/assets/images/wushu/cdwa-hero-barabati-backdrop.webp",
+        "imageWidth": 1600,
+        "imageHeight": 893,
+        "imageAlt": "",
+        "buttons": [
+          {
+            "label": "Explore dojos",
+            "href": "/dojos",
+            "variant": "outline"
+          },
+          {
+            "label": "Explore wushu",
+            "href": "/#about-wushu",
+            "variant": "light"
+          },
+          {
+            "label": "Explore events",
+            "href": "/events",
+            "variant": "primary"
+          }
+        ]
+      },
+      "about": {
+        "image": "/assets/images/association/wao-archival-team-2024.webp",
+        "imageWidth": 1016,
+        "imageHeight": 532,
+        "imageAlt": "Archival Wushu Association of Orissa team photograph",
+        "heading": "Who We Are",
+        "paragraphs": [
+          "The Cuttack District Wushu Association is dedicated to promoting and supporting the development of Wushu in Cuttack, Odisha."
+        ],
+        "readMoreLabel": "Know More",
+        "readMoreHref": "/about"
+      },
+      "wushu": {
+        "heading": "What is Wushu?",
+        "description": "Wushu is a Chinese martial art and modern combat sport that combines traditional martial arts techniques with athletic performance. It encompasses a range of movements involving punches, kicks, stances, jumps, balance, coordination and controlled combat techniques. Wushu is practised in different disciplines, including Taolu and Sanda.",
+        "exploreLabel": "Learn more about Wushu →",
+        "exploreHref": "/about#about-wushu"
+      },
+      "dojosIntro": {
+        "title": "Explore Dojos",
+        "description": "Listed Wushu training centres in Cuttack. Discipline focus and timings are shown only when verified.",
+        "disciplineLabel": "Discipline focus",
+        "cardLinkLabel": "View Details",
+        "emptyTitle": "No listed training centres",
+        "emptyMessage": "Verified dojo information will appear here."
+      },
+      "faqBand": {
+        "heading": "FAQs",
+        "text": "Answers about Wushu, training centres, events and achievements.",
+        "linkLabel": "View all FAQs →",
+        "linkHref": "/faqs",
+        "cardTitle": "Contact Us",
+        "cardText": "Send an enquiry or view verified association contact details on the Contact page.",
+        "cardLinkLabel": "Contact Us →",
+        "cardLinkHref": "/contact"
+      },
+      "highlights": {
+        "featuredAchievements": {
+          "heading": "Featured Achievement",
+          "viewDetailsLabel": "View Details",
+          "medalPendingText": "Verified athlete and medal details are pending publication.",
+          "emptyTitle": "No achievement records",
+          "emptyMessage": "Verified results will be published here."
+        },
+        "latestNews": {
+          "eyebrow": "NEWS",
+          "linkLabel": "Visit newsroom →",
+          "linkHref": "/news",
+          "readLabel": "Read Article",
+          "emptyTitle": "No news published",
+          "emptyMessage": "Verified association updates will appear here."
+        },
+        "upcomingEvents": {
+          "heading": "Upcoming Events",
+          "linkLabel": "Open events calendar →",
+          "linkHref": "/events",
+          "viewDetailsLabel": "View Details",
+          "venuePendingLabel": "Venue to be confirmed",
+          "emptyMessage": "No verified upcoming event dates are available yet.",
+          "demoNote": "Illustrative demo events shown below — not official announcements. Confirmed events will replace these previews.",
+          "demoItems": [
+            {
+              "title": "Illustrative State Wushu Championship",
+              "dateLabel": "Date to be announced",
+              "venueLabel": "Demonstration venue — to be confirmed",
+              "description": "Placeholder preview for upcoming championship listings once dates are verified.",
+              "category": "Championship"
+            },
+            {
+              "title": "Illustrative Training and Grading Camp",
+              "dateLabel": "Date to be announced",
+              "venueLabel": "Demonstration venue — to be confirmed",
+              "description": "Placeholder preview for association training activities.",
+              "category": "Training"
+            },
+            {
+              "title": "Illustrative Sanda Trials",
+              "dateLabel": "Date to be announced",
+              "venueLabel": "Demonstration venue — to be confirmed",
+              "description": "Placeholder preview for Sanda selection trials once scheduled.",
+              "category": "Sanda"
+            }
+          ]
+        },
+        "testimonials": {
+          "heading": "Testimonials",
+          "items": [
+            {
+              "name": "Ananya Demo",
+              "role": "Athlete (Demo)",
+              "quote": "Training locally helped me build balance, discipline and confidence step by step."
+            },
+            {
+              "name": "Rohan Demo",
+              "role": "Athlete (Demo)",
+              "quote": "Learning both Taolu routines and Sanda made my practice feel complete and exciting."
+            },
+            {
+              "name": "Priya Demo",
+              "role": "Parent (Demo)",
+              "quote": "The structured sessions and supportive coaching encouraged regular, focused practice."
+            }
+          ]
+        },
+        "photoJournal": {
+          "heading": "Wushu in Frame",
+          "linkLabel": "Explore gallery →",
+          "linkHref": "/gallery",
+          "imageAlt": "Wushu association gallery photograph"
+        },
+        "partners": {
+          "heading": "Partners & Sponsors",
+          "items": [
+            {
+              "name": "Partner Logo 1"
+            },
+            {
+              "name": "Partner Logo 2"
+            },
+            {
+              "name": "Partner Logo 3"
+            },
+            {
+              "name": "Partner Logo 4"
+            }
+          ]
+        }
+      }
+    },
+    "about": {
+      "intro": {
+        "title": "About Us",
+        "description": "Learn about the Cuttack District Wushu Association and the sport it supports."
+      },
+      "association": {
+        "heading": "About the Association",
+        "paragraphs": [
+          "The Cuttack District Wushu Association is dedicated to promoting and supporting the development of Wushu in Cuttack, Odisha.",
+          "In 1994, Cuttack hosted India’s inaugural Sub-Junior and Junior National Wushu Championships.",
+          "The association works with affiliated training centres and athletes to promote Wushu across the district, supporting participation in both Taolu and Sanda."
+        ],
+        "image": "/assets/images/association/wao-archival-team-2024.webp",
+        "imageWidth": 1016,
+        "imageHeight": 532,
+        "imageAlt": "Archival Wushu Association of Orissa team photograph",
+        "caption": "From the association archive · 2024"
+      },
+      "mission": {
+        "heading": "Our Mission",
+        "statement": "To promote Wushu across Cuttack district by supporting accessible training, encouraging participation, and helping athletes develop with discipline and sportsmanship.",
+        "points": [
+          "Promote accessible Wushu training across the district.",
+          "Encourage participation in Taolu and Sanda for all ages.",
+          "Support athlete development through structured practice and competition opportunities."
+        ],
+        "icon": "flag"
+      },
+      "vision": {
+        "heading": "Our Vision",
+        "statement": "A vibrant Cuttack Wushu community where every aspiring athlete can discover Wushu, train with dedicated centres, and compete with pride.",
+        "points": [
+          "Visible and welcoming pathways into Wushu for beginners.",
+          "Strong affiliated training centres across the district.",
+          "Athletes prepared for state and national competition."
+        ],
+        "icon": "visibility"
+      },
+      "objectives": {
+        "heading": "Our Objectives",
+        "items": [
+          {
+            "title": "Promote Wushu",
+            "text": "Raise awareness of Wushu as a martial art and modern sport in Cuttack.",
+            "icon": "sports_martial_arts"
+          },
+          {
+            "title": "Encourage Participation",
+            "text": "Invite athletes of all levels to take part in Taolu and Sanda training.",
+            "icon": "groups"
+          },
+          {
+            "title": "Support Training Centres",
+            "text": "Work with affiliated training centres to grow quality local instruction.",
+            "icon": "location_on"
+          },
+          {
+            "title": "Develop Athletes",
+            "text": "Support long-term athlete development through regular training and guidance.",
+            "icon": "trending_up"
+          },
+          {
+            "title": "Sportsmanship and Discipline",
+            "text": "Promote respect, discipline and fair play on and off the mat.",
+            "icon": "handshake"
+          },
+          {
+            "title": "Support Competition",
+            "text": "Encourage participation in district, state and national championships.",
+            "icon": "emoji_events"
+          }
+        ]
+      },
+      "history": {
+        "heading": "History",
+        "intro": "Key milestones in the association’s journey will be published here once verified records are confirmed.",
+        "milestones": [
+          {
+            "period": "Milestone 01",
+            "title": "Verified milestone to be published",
+            "text": "Placeholder entry demonstrating how confirmed association history will appear in this timeline."
+          },
+          {
+            "period": "Milestone 02",
+            "title": "Verified milestone to be published",
+            "text": "Placeholder entry demonstrating how confirmed association history will appear in this timeline."
+          },
+          {
+            "period": "Milestone 03",
+            "title": "Verified milestone to be published",
+            "text": "Placeholder entry demonstrating how confirmed association history will appear in this timeline."
+          }
+        ]
+      },
+      "members": {
+        "heading": "Association Members",
+        "viewAllLabel": "View All Members",
+        "showLessLabel": "Show Less",
+        "members": [
+          {
+            "id": "demo-president",
+            "name": "Arjun Demo",
+            "designation": "President",
+            "bio": "Demo biography placeholder for the association president profile. A verified biography will be published after approval.",
+            "email": "president@example.com",
+            "phone": "+91 90000 00000",
+            "displayOrder": 1,
+            "reportsTo": null
+          },
+          {
+            "id": "demo-secretary",
+            "name": "Priya Demo",
+            "designation": "General Secretary",
+            "bio": "Demo biography placeholder for the general secretary profile. A verified biography will be published after approval.",
+            "email": "secretary@example.com",
+            "phone": "+91 90000 00001",
+            "displayOrder": 2,
+            "reportsTo": "demo-president"
+          },
+          {
+            "id": "demo-treasurer",
+            "name": "Suman Demo",
+            "designation": "Treasurer",
+            "bio": "Demo biography placeholder for the treasurer profile. A verified biography will be published after approval.",
+            "email": "treasurer@example.com",
+            "phone": "+91 90000 00002",
+            "displayOrder": 3,
+            "reportsTo": "demo-president"
+          },
+          {
+            "id": "demo-joint-secretary",
+            "name": "Kabir Demo",
+            "designation": "Joint Secretary",
+            "bio": "Demo biography placeholder for the joint secretary profile. A verified biography will be published after approval.",
+            "email": "joint.secretary@example.com",
+            "phone": "+91 90000 00003",
+            "displayOrder": 4,
+            "reportsTo": "demo-secretary"
+          },
+          {
+            "id": "demo-member-one",
+            "name": "Ananya Demo",
+            "designation": "Executive Member",
+            "bio": "Demo biography placeholder for an executive member profile. A verified biography will be published after approval.",
+            "email": "member.one@example.com",
+            "phone": "+91 90000 00004",
+            "displayOrder": 5,
+            "reportsTo": "demo-president"
+          },
+          {
+            "id": "demo-member-two",
+            "name": "Rohan Demo",
+            "designation": "Executive Member",
+            "bio": "Demo biography placeholder for an executive member profile. A verified biography will be published after approval.",
+            "email": "member.two@example.com",
+            "phone": "+91 90000 00005",
+            "displayOrder": 6,
+            "reportsTo": "demo-secretary"
+          }
+        ]
+      },
+      "wushu": {
+        "heading": "About Wushu",
+        "description": "Wushu is a Chinese martial art and modern sport that combines traditional martial arts techniques with athletic performance, developing coordination, strength, flexibility, balance and discipline through disciplined practice and competition.",
+        "topicsHeading": "What Wushu Develops",
+        "topics": [
+          "Coordination",
+          "Strength",
+          "Flexibility",
+          "Balance",
+          "Discipline",
+          "Athletic Performance",
+          "Competitive Disciplines"
+        ],
+        "disciplines": [
+          {
+            "title": "Taolu",
+            "image": "/assets/images/athletes/taolu-national-games-2025.webp",
+            "imageWidth": 225,
+            "imageHeight": 225,
+            "imageAlt": "Taolu at the 38th National Games, 2025",
+            "text": "Taolu consists of choreographed martial arts routines involving stances, kicks, punches, jumps, balance and coordinated movements."
+          },
+          {
+            "title": "Sanda",
+            "image": "/assets/images/dojos/sanda-heavy-bag-conditioning.webp",
+            "imageWidth": 206,
+            "imageHeight": 206,
+            "imageAlt": "Sanda athletes training with a heavy bag",
+            "text": "Sanda is a competitive combat discipline involving striking techniques such as punches and kicks, along with wrestling-style throws and takedowns."
+          }
+        ]
+      },
+      "recognitions": {
+        "heading": "Affiliations & Recognitions",
+        "demoNote": "Illustrative demo records — official affiliations and certificates will be listed after verification.",
+        "viewLabel": "View Certificate",
+        "items": [
+          {
+            "title": "Affiliation Certificate (Demo)",
+            "issuer": "Issuing authority to be verified",
+            "category": "Affiliation",
+            "kind": "image"
+          },
+          {
+            "title": "Recognition Certificate (Demo)",
+            "issuer": "Issuing authority to be verified",
+            "category": "Recognition",
+            "kind": "pdf"
+          },
+          {
+            "title": "Championship Participation Record (Demo)",
+            "issuer": "Issuing authority to be verified",
+            "category": "Championship",
+            "kind": "image"
+          }
+        ]
+      }
+    },
+    "contact": {
+      "intro": {
+        "title": "Contact Us",
+        "description": "Use the verified public contact details below or prepare an enquiry.",
+        "image": "/assets/images/association/wao-archival-team-2024.webp",
+        "imageWidth": 1016,
+        "imageHeight": 532,
+        "imageAlt": ""
+      },
+      "secretary": {
+        "heading": "Contact Information",
+        "phoneLabel": "+91 89085 17326",
+        "phoneHref": "tel:+918908517326",
+        "emailLabel": "prasadnayak2941@gmail.com",
+        "emailHref": "mailto:prasadnayak2941@gmail.com"
+      },
+      "map": {
+        "title": "Map showing Cuttack, Odisha",
+        "embedSrc": "https://maps.google.com/maps?q=Cuttack%2C%20Odisha%2C%20India&output=embed"
+      },
+      "location": {
+        "heading": "Location",
+        "addressLabel": "Cuttack, Odisha, India",
+        "mapsLabel": "Open Cuttack in Maps →",
+        "mapsHref": "https://www.google.com/maps/search/?api=1&query=Cuttack%2C+Odisha%2C+India"
+      },
+      "form": {
+        "heading": "Send an enquiry",
+        "description": "Fields marked required are validated in your browser.",
+        "submitLabel": "Submit Inquiry",
+        "fallbackErrorMessage": "Unable to submit your enquiry.",
+        "nameLabel": "Your name *",
+        "emailLabel": "Email address *",
+        "phoneLabel": "Phone number *",
+        "topicLabel": "Enquiry topic",
+        "topics": [
+          {
+            "value": "dojo-information",
+            "label": "Dojo Information"
+          },
+          {
+            "value": "training",
+            "label": "Training / Learning Wushu"
+          },
+          {
+            "value": "association",
+            "label": "Association Information"
+          },
+          {
+            "value": "championship",
+            "label": "Championship Information"
+          },
+          {
+            "value": "event",
+            "label": "Event Information"
+          },
+          {
+            "value": "achievements",
+            "label": "Athlete Achievements"
+          },
+          {
+            "value": "media",
+            "label": "Media / Website"
+          },
+          {
+            "value": "general",
+            "label": "General Inquiry"
+          },
+          {
+            "value": "other",
+            "label": "Other"
+          }
+        ],
+        "trainingCentreLabel": "Training centre",
+        "trainingCentrePlaceholder": "For example, Pumas Cuttack",
+        "messageLabel": "Message *"
+      }
+    },
+    "gallery": {
+      "intro": {
+        "title": "Gallery",
+        "description": "Browse available association and championship imagery. Design visuals are identified as illustrative, not archival.",
+        "image": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+        "imageWidth": 1200,
+        "imageHeight": 900,
+        "imageAlt": ""
+      },
+      "allMomentsHeading": "All Moments",
+      "albumsHeading": "Championship Gallery",
+      "albumsEmptyTitle": "No albums published",
+      "albumsEmptyMessage": "Photo albums will appear here when available.",
+      "eventsHeading": "Events Gallery",
+      "videosHeading": "Video Gallery",
+      "videoLabel": "Video",
+      "videoUpdatingLabel": "Video to be updated"
+    },
+    "dojosPage": {
+      "hero": {
+        "title": "Our Dojos",
+        "description": "Search public listings for Wushu training centres in Cuttack. Training details are shown only when confirmed.",
+        "image": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+        "imageWidth": 417,
+        "imageHeight": 238,
+        "imageAlt": ""
+      },
+      "viewDetailsLabel": "View Details",
+      "emptyTitle": "No matching dojos",
+      "emptyMessage": "Try a different search or location."
+    },
+    "achievementsPage": {
+      "hero": {
+        "title": "Great Achievements",
+        "description": "Explore available championship records. Individual athletes and medal counts are listed only when verified.",
+        "image": "/assets/images/achievements/27th-odisha-state-championship-2019.webp",
+        "imageWidth": 1200,
+        "imageHeight": 395,
+        "imageAlt": ""
+      },
+      "featuredLabel": "Featured achievement",
+      "viewDetailsLabel": "View Details",
+      "cardDetailsLabel": "View details",
+      "statsNote": "Totals are calculated from published individual results.",
+      "emptyTitle": "No records in this category",
+      "emptyMessage": "Verified achievements will appear here."
+    },
+    "newsPage": {
+      "hero": {
+        "title": "News & Updates",
+        "description": "Official announcements and editorial updates are published here when details are verified.",
+        "image": "/assets/images/events/32nd-odisha-state-championship-2026.webp",
+        "imageWidth": 415,
+        "imageHeight": 250,
+        "imageAlt": ""
+      },
+      "announcementsHeading": "Official Announcements",
+      "announcementHeadings": [
+        "Reference No",
+        "Title",
+        "Published Date",
+        "View"
+      ],
+      "updatingLabel": "To be updated",
+      "announcementsEmptyMessage": "No current announcement has been confirmed for publication.",
+      "articlesEmptyTitle": "No articles match these filters",
+      "articlesEmptyMessage": "Try another year. Verified news will appear here.",
+      "readArticleLabel": "Read Article",
+      "videosHeading": "Highlight Videos",
+      "videoUpdatingLabel": "Video to be updated",
+      "videosEmptyMessage": "No verified highlight videos are available."
+    },
+    "eventsPage": {
+      "hero": {
+        "title": "Events",
+        "description": "Browse confirmed association events. Calendar entries are derived from published event dates.",
+        "image": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+        "imageWidth": 1200,
+        "imageHeight": 900,
+        "imageAlt": ""
+      },
+      "directoryHeading": "Event Directory",
+      "viewDetailsLabel": "View Details",
+      "emptyDateTitle": "No events on this date",
+      "emptyDateMessage": "No verified events are published for {date}.",
+      "directoryEmptyTitle": "No events match this search",
+      "directoryEmptyMessage": "Try a different search or category. Verified event dates will appear here.",
+      "statusTabs": [
+        "Upcoming",
+        "Ongoing",
+        "Past events"
+      ]
+    },
+    "faqsIntro": {
+      "title": "Frequently asked questions",
+      "description": "Browse common topics or prepare a question for the Association."
+    },
+    "detailIntros": {
+      "dojo": {
+        "title": "Dojo details",
+        "description": "Public listing information. Instructor and coach names are not displayed."
+      },
+      "achievement": {
+        "title": "Record details",
+        "description": "Only verified event information is shown."
+      },
+      "album": {
+        "title": "Album details",
+        "description": "A selection of available association and championship photographs."
+      },
+      "event": {
+        "title": "Event details",
+        "description": "Dates, venue details, and sub-events are listed only after confirmation."
+      },
+      "news": {
+        "title": "Association update",
+        "description": "Verified editorial content from the Cuttack District Wushu Association."
+      },
+      "video": {
+        "title": "Video view",
+        "description": "Watch association videos when a verified YouTube source is available."
+      },
+      "subEvent": {
+        "title": "Sub-event details",
+        "description": "Competition divisions and session information appear when confirmed."
+      }
+    },
+    "dojoEnquiry": {
+      "featuredCtaLabel": "Get your Dojo featured",
+      "viewAllLabel": "View all",
+      "showLessLabel": "Show less",
+      "eyebrow": "DOJO ENQUIRY",
+      "title": "Get your dojo featured",
+      "subtitle": "Share your training centre details with the association.",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholder": "Your full name",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Your phone number",
+      "subjectLabel": "Subject",
+      "subjectValue": "Get Your Dojo Featured",
+      "dojoInfoHeading": "DOJO INFORMATION",
+      "dojoNameLabel": "Dojo name",
+      "dojoNamePlaceholder": "Training centre name",
+      "locationLabel": "Location",
+      "locationPlaceholder": "Locality and postal address",
+      "websiteLabel": "Official website (optional)",
+      "websitePlaceholder": "https://",
+      "contactInfoLabel": "Contact information",
+      "contactInfoPlaceholder": "Public phone or email",
+      "descriptionLabel": "Short description",
+      "descriptionPlaceholder": "Tell us about the centre",
+      "messageLabel": "Message",
+      "messagePlaceholder": "How can we help?",
+      "cancelLabel": "Cancel",
+      "submitLabel": "Send message",
+      "successTitle": "Enquiry sent",
+      "successMessage": "Thank you for sharing your training centre details. The association will review your enquiry and get back to you.",
+      "closeLabel": "Close"
+    },
+    "siteIdentity": {
+      "logo": {
+        "src": "/assets/images/logo/cdwa-crest-logo.webp",
+        "width": 96,
+        "height": 96,
+        "alt": "CDWA crest"
+      },
+      "associationName": "Cuttack District Wushu Association",
+      "shortName": "CDWA",
+      "tagline": "Promoting Wushu in Cuttack, Odisha."
+    },
+    "footer": {
+      "exploreHeading": "Explore",
+      "exploreLinks": [
+        { "label": "Home", "href": "/" },
+        { "label": "About", "href": "/about" },
+        { "label": "Dojos", "href": "/dojos" },
+        { "label": "Achievements", "href": "/achievements" },
+        { "label": "News", "href": "/news" },
+        { "label": "Events", "href": "/events" },
+        { "label": "Gallery", "href": "/gallery" },
+        { "label": "FAQs", "href": "/faqs" }
+      ],
+      "contactHeading": "Get in touch",
+      "contactLinkLabel": "Contact the Association →",
+      "contactLinkHref": "/contact",
+      "socialHeading": "Social media",
+      "socialLinks": [
+        { "label": "Instagram", "url": "" },
+        { "label": "Facebook", "url": "" },
+        { "label": "X", "url": "" },
+        { "label": "YouTube", "url": "" }
+      ],
+      "rightsReservedLabel": "All rights reserved."
+    }
+  },
+  "dojos": [
+    {
+      "slug": "pumas-cuttack",
+      "name": "Pumas Cuttack",
+      "location": "Cuttack",
+      "address": "Kalyani Nagar, Kataka, Odisha 753010",
+      "image": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+      "imageWidth": 417,
+      "imageHeight": 238,
+      "description": "A Wushu training centre in Kalyani Nagar offering structured Taolu and Sanda training for youth and senior athletes, with supervised conditioning sessions through the week.",
+      "scheduleStatus": "Mon – Sat: 6:00 AM – 8:30 AM & 5:00 PM – 7:30 PM",
+      "mapQuery": "Pumas Cuttack, Kalyani Nagar, Kataka, Odisha 753010",
+      "disciplines": [
+        "Taolu (Forms)",
+        "Sanda (Free Fighting)",
+        "Self-Defense",
+        "Youth & Senior Conditioning"
+      ],
+      "photos": [
+        {
+          "src": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+          "width": 417,
+          "height": 238,
+          "alt": "Wushu training floor"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-blue.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in blue"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-red.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in red"
+        },
+        {
+          "src": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "30th Odisha State Wushu Championship, 2024"
+        },
+        {
+          "src": "/assets/images/athletes/taolu-national-games-2025.webp",
+          "width": 225,
+          "height": 225,
+          "alt": "Taolu at the 38th National Games, 2025"
+        },
+        {
+          "src": "/assets/images/dojos/sanda-heavy-bag-conditioning.webp",
+          "width": 206,
+          "height": 206,
+          "alt": "Sanda heavy bag conditioning"
+        }
+      ]
+    },
+    {
+      "slug": "sample-taolu-centre",
+      "name": "Sample Taolu Centre",
+      "location": "Cuttack",
+      "address": "Address to be confirmed",
+      "image": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+      "imageWidth": 417,
+      "imageHeight": 238,
+      "description": "Sample listing demonstrating how a Taolu-focused training centre will appear.",
+      "disciplineFocus": "Taolu",
+      "scheduleStatus": "Mon – Fri: 6:00 AM – 8:00 AM",
+      "mapQuery": "Cuttack, Odisha, India",
+      "disciplines": [
+        "Taolu (Forms)",
+        "Youth & Senior Conditioning"
+      ],
+      "phone": "+91 98765 43210",
+      "email": "sample.taolu.centre@example.com",
+      "photos": [
+        {
+          "src": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+          "width": 417,
+          "height": 238,
+          "alt": "Wushu training floor"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-blue.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in blue"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-red.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in red"
+        },
+        {
+          "src": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "30th Odisha State Wushu Championship, 2024"
+        },
+        {
+          "src": "/assets/images/athletes/taolu-national-games-2025.webp",
+          "width": 225,
+          "height": 225,
+          "alt": "Taolu at the 38th National Games, 2025"
+        },
+        {
+          "src": "/assets/images/dojos/sanda-heavy-bag-conditioning.webp",
+          "width": 206,
+          "height": 206,
+          "alt": "Sanda heavy bag conditioning"
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "slug": "sample-sanda-centre",
+      "name": "Sample Sanda Centre",
+      "location": "Cuttack",
+      "address": "Address to be confirmed",
+      "image": "/assets/images/dojos/sanda-heavy-bag-conditioning.webp",
+      "imageWidth": 206,
+      "imageHeight": 206,
+      "description": "Sample listing demonstrating how a Sanda-focused training centre will appear.",
+      "disciplineFocus": "Sanda",
+      "scheduleStatus": "Tue – Sat: 5:00 PM – 7:30 PM",
+      "mapQuery": "Cuttack, Odisha, India",
+      "disciplines": [
+        "Sanda (Free Fighting)",
+        "Self-Defense",
+        "Youth & Senior Conditioning"
+      ],
+      "phone": "+91 98765 43211",
+      "email": "sample.sanda.centre@example.com",
+      "photos": [
+        {
+          "src": "/assets/images/dojos/pumas-cuttack-training-floor.webp",
+          "width": 417,
+          "height": 238,
+          "alt": "Wushu training floor"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-blue.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in blue"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-red.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in red"
+        },
+        {
+          "src": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "30th Odisha State Wushu Championship, 2024"
+        },
+        {
+          "src": "/assets/images/athletes/taolu-national-games-2025.webp",
+          "width": 225,
+          "height": 225,
+          "alt": "Taolu at the 38th National Games, 2025"
+        },
+        {
+          "src": "/assets/images/dojos/sanda-heavy-bag-conditioning.webp",
+          "width": 206,
+          "height": 206,
+          "alt": "Sanda heavy bag conditioning"
+        }
+      ],
+      "placeholder": true
+    }
+  ],
+  "achievements": [
+    {
+      "slug": "27th-odisha-state-championship-2019",
+      "title": "27th Odisha State Wushu Championship",
+      "year": "2019",
+      "image": "/assets/images/achievements/27th-odisha-state-championship-2019.webp",
+      "imageWidth": 1200,
+      "imageHeight": 395,
+      "description": "Archival event image.",
+      "discipline": "Unspecified",
+      "medal": "gold"
+    },
+    {
+      "slug": "19th-sub-junior-national-2019",
+      "title": "19th Sub-Junior National Wushu Championship",
+      "year": "2019",
+      "image": "/assets/images/achievements/19th-sub-junior-national-2019.webp",
+      "imageWidth": 1052,
+      "imageHeight": 774,
+      "description": "Archival event image.",
+      "discipline": "Unspecified",
+      "medal": "silver"
+    },
+    {
+      "slug": "18th-junior-national-chandigarh",
+      "title": "18th Junior National Wushu Championship, Chandigarh",
+      "year": "Year not verified",
+      "image": "/assets/images/achievements/18th-junior-national-chandigarh.webp",
+      "imageWidth": 206,
+      "imageHeight": 206,
+      "description": "Archival event image.",
+      "discipline": "Unspecified",
+      "medal": "bronze"
+    },
+    {
+      "slug": "25th-sub-junior-national-2025-26",
+      "title": "25th Sub-Junior National Wushu Championship",
+      "year": "2025–26",
+      "image": "/assets/images/achievements/25th-sub-junior-national-2025-26.webp",
+      "imageWidth": 1200,
+      "imageHeight": 1599,
+      "description": "Event image.",
+      "discipline": "Unspecified",
+      "medal": "gold"
+    }
+  ],
+  "news": [
+    {
+      "slug": "32nd-odisha-state-championship",
+      "title": "32nd Odisha State Wushu Championship",
+      "dateLabel": "Publication date pending",
+      "image": "/assets/images/events/32nd-odisha-state-championship-2026.webp",
+      "imageWidth": 415,
+      "imageHeight": 250,
+      "category": "Championship",
+      "summary": "Verified event details and results will be published when confirmed."
+    }
+  ],
+  "announcements": [
+    {
+      "referenceNo": "CDWA/2026/ADV-001",
+      "title": "Official announcement to be published",
+      "dateLabel": "To be updated",
+      "placeholder": true
+    },
+    {
+      "referenceNo": "CDWA/2026/ADV-002",
+      "title": "Official announcement to be published",
+      "dateLabel": "To be updated",
+      "placeholder": true
+    },
+    {
+      "referenceNo": "CDWA/2026/ADV-003",
+      "title": "Official announcement to be published",
+      "dateLabel": "To be updated",
+      "placeholder": true
+    },
+    {
+      "referenceNo": "CDWA/2026/ADV-004",
+      "title": "Official announcement to be published",
+      "dateLabel": "To be updated",
+      "placeholder": true
+    }
+  ],
+  "events": [
+    {
+      "slug": "illustrative-state-wushu-championship",
+      "title": "Illustrative State Wushu Championship",
+      "date": "2027-03-15",
+      "category": "Championship",
+      "description": "Illustrative sample event showing how a confirmed championship will appear. Date, venue and entry details are to be confirmed.",
+      "image": "/assets/images/events/32nd-odisha-state-championship-2026.webp",
+      "imageWidth": 415,
+      "imageHeight": 250,
+      "subEvents": [],
+      "venue": "Venue to be confirmed",
+      "placeholder": true
+    },
+    {
+      "slug": "illustrative-training-camp",
+      "title": "Illustrative Training Camp",
+      "date": "2027-06-20",
+      "category": "Training",
+      "description": "Illustrative sample event showing how a confirmed training activity will appear. Date and venue are to be confirmed.",
+      "image": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+      "imageWidth": 1200,
+      "imageHeight": 900,
+      "subEvents": [],
+      "venue": "Venue to be confirmed",
+      "placeholder": true
+    },
+    {
+      "slug": "illustrative-sanda-trials",
+      "title": "Illustrative Sanda Trials",
+      "date": "2027-09-10",
+      "category": "Sanda",
+      "description": "Illustrative sample event showing how confirmed selection trials will appear. Date and venue are to be confirmed.",
+      "image": "/assets/images/gallery/sanda-bout-winner-blue.webp",
+      "imageWidth": 720,
+      "imageHeight": 960,
+      "subEvents": [],
+      "venue": "Venue to be confirmed",
+      "placeholder": true
+    }
+  ],
+  "albums": [
+    {
+      "slug": "championship-moments",
+      "title": "Championship Moments",
+      "image": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+      "imageWidth": 1200,
+      "imageHeight": 900,
+      "description": "Association and championship photographs from the local collection.",
+      "photos": [
+        {
+          "src": "/assets/images/gallery/30th-odisha-state-championship-2024.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "30th Odisha State Wushu Championship, 2024"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-blue.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in blue"
+        },
+        {
+          "src": "/assets/images/gallery/sanda-bout-winner-red.webp",
+          "width": 720,
+          "height": 960,
+          "alt": "Sanda bout competitor in red"
+        },
+        {
+          "src": "/assets/images/achievements/19th-sub-junior-national-2019.webp",
+          "width": 1052,
+          "height": 774,
+          "alt": "19th Sub-Junior National Wushu Championship, 2019"
+        },
+        {
+          "src": "/assets/images/achievements/25th-sub-junior-national-2025-26.webp",
+          "width": 1200,
+          "height": 1599,
+          "alt": "25th Sub-Junior National Wushu Championship, 2025–26"
+        },
+        {
+          "src": "/assets/images/athletes/taolu-national-games-2025.webp",
+          "width": 225,
+          "height": 225,
+          "alt": "Taolu at the 38th National Games, 2025"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "slug": "wushu-highlights",
+      "title": "Wushu Highlights",
+      "description": "A verified association video has not been supplied yet.",
+      "videoId": null,
+      "placeholder": true
+    },
+    {
+      "slug": "championship-final-bout",
+      "title": "Championship Final Bout",
+      "description": "Demo video entry — a verified recording will be embedded here when supplied.",
+      "videoId": null,
+      "placeholder": true
+    },
+    {
+      "slug": "taolu-performance-highlights",
+      "title": "Taolu Performance Highlights",
+      "description": "Demo video entry — a verified recording will be embedded here when supplied.",
+      "videoId": null,
+      "placeholder": true
+    },
+    {
+      "slug": "training-camp-sessions",
+      "title": "Training Camp Sessions",
+      "description": "Demo video entry — a verified recording will be embedded here when supplied.",
+      "videoId": null,
+      "placeholder": true
+    }
+  ],
+  "faqs": [
+    {
+      "topic": "About Wushu",
+      "question": "What is Wushu?",
+      "answer": "Wushu is a Chinese martial art and sport with two broad competition disciplines: Taolu routines and Sanda combat."
+    },
+    {
+      "topic": "Taolu and Sanda",
+      "question": "What is the difference between Taolu and Sanda?",
+      "answer": "Taolu is the performance of choreographed martial arts routines. Sanda is a full-contact combat sport."
+    },
+    {
+      "topic": "Training Centres",
+      "question": "Where can I find a listed training centre?",
+      "answer": "Pumas Cuttack is listed in Kalyani Nagar, Kataka, Odisha 753010. Please use the Contact page to confirm current availability and timings."
+    },
+    {
+      "topic": "Championships and Events",
+      "question": "Where can I find event dates?",
+      "answer": "Confirmed public dates will be added to the Events calendar when available."
+    },
+    {
+      "topic": "Association Information",
+      "question": "How can I contact the Association?",
+      "answer": "Use the Contact page to view verified contact information and send an enquiry."
+    }
+  ]
+}

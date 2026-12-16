@@ -20,6 +20,17 @@ export async function connectDB(uri: string, dnsServersCsv = ''): Promise<void> 
     dns.setServers(servers);
   }
 
-  await mongoose.connect(uri);
+  // Avoid duplicate connections when called more than once (e.g. tests, watch reloads).
+  if (mongoose.connection.readyState === 1 || mongoose.connection.readyState === 2) {
+    return;
+  }
+
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
   console.log(`Database connected: ${mongoose.connection.name}`);
+}
+
+export async function disconnectDB(): Promise<void> {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
 }

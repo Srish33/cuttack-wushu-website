@@ -1,22 +1,18 @@
-import { visitorContent } from '../data/visitorData';
 import type { PhotoAlbum, VideoItem } from '../types/content';
+import { fetchJson, fetchJsonOrNull } from './apiClient';
 
 export async function listAlbums(): Promise<PhotoAlbum[]> {
-  await Promise.resolve();
-  return visitorContent.albums;
+  return fetchJson<PhotoAlbum[]>('/gallery/albums');
 }
 
 export async function getAlbumBySlug(slug: string): Promise<PhotoAlbum | null> {
-  await Promise.resolve();
-  return visitorContent.albums.find((item) => item.slug === slug) ?? null;
+  return fetchJsonOrNull<PhotoAlbum>(`/gallery/albums/${encodeURIComponent(slug)}`);
 }
 
 export async function listVideos(): Promise<VideoItem[]> {
-  await Promise.resolve();
-  return visitorContent.videos;
+  return fetchJson<VideoItem[]>('/gallery/videos');
 }
 
 export async function getVideoBySlug(slug: string): Promise<VideoItem | null> {
-  await Promise.resolve();
-  return visitorContent.videos.find((item) => item.slug === slug) ?? null;
+  return fetchJsonOrNull<VideoItem>(`/gallery/videos/${encodeURIComponent(slug)}`);
 }

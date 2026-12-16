@@ -1,12 +1,10 @@
-import { visitorContent } from '../data/visitorData';
 import type { Achievement } from '../types/content';
+import { fetchJson, fetchJsonOrNull } from './apiClient';
 
 export async function listAchievements(): Promise<Achievement[]> {
-  await Promise.resolve();
-  return visitorContent.achievements;
+  return fetchJson<Achievement[]>('/achievements');
 }
 
 export async function getAchievementBySlug(slug: string): Promise<Achievement | null> {
-  await Promise.resolve();
-  return visitorContent.achievements.find((item) => item.slug === slug) ?? null;
+  return fetchJsonOrNull<Achievement>(`/achievements/${encodeURIComponent(slug)}`);
 }
