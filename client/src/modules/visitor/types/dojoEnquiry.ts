@@ -31,6 +31,7 @@ export interface DojoEnquiryContent {
   successTitle: string;
   successMessage: string;
   closeLabel: string;
+  fallbackErrorMessage: string;
 }
 
 export interface DojoEnquiryValues {

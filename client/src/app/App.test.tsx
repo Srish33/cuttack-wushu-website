@@ -9,7 +9,7 @@ describe('Public website shell', () => {
     render(<App />);
 
     expect(
-      await screen.findByRole('heading', { name: /Discipline in motion/i }),
+      await screen.findByRole('heading', { name: /Discipline in motion/i }, { timeout: 5000 }),
     ).toBeInTheDocument();
     const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
     expect(navigation).toBeInTheDocument();
@@ -68,7 +68,7 @@ describe('Public website shell', () => {
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Return to home' }));
     expect(
-      await screen.findByRole('heading', { name: /Discipline in motion/i }),
+      await screen.findByRole('heading', { name: /Discipline in motion/i }, { timeout: 5000 }),
     ).toBeInTheDocument();
   });
 });

@@ -18,7 +18,11 @@ export async function getDojoEnquiryContent(): Promise<DojoEnquiryContent> {
   return dojoEnquiryContent;
 }
 
-export async function submitDojoEnquiry(values: DojoEnquiryValues): Promise<void> {
+export async function submitDojoEnquiry(
+  values: DojoEnquiryValues,
+  fallbackMessage: string,
+): Promise<void> {
   await Promise.resolve();
   void values;
+  void fallbackMessage;
 }

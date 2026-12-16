@@ -48,6 +48,7 @@ export default function DojoDetailsPage() {
                 associationPhoneHref={contactState.data?.secretary.phoneHref}
                 associationEmail={contactState.data?.secretary.emailLabel}
                 associationEmailHref={contactState.data?.secretary.emailHref}
+                associationContactLabel={contactState.data?.associationContactLabel}
               />
             );
           }}
@@ -65,6 +66,7 @@ function DojoDetails({
   associationPhoneHref,
   associationEmail,
   associationEmailHref,
+  associationContactLabel,
 }: {
   dojo: Dojo;
   selectedIndex: number | null;
@@ -73,53 +75,51 @@ function DojoDetails({
   associationPhoneHref?: string;
   associationEmail?: string;
   associationEmailHref?: string;
+  associationContactLabel?: string;
 }) {
-  const photos: AlbumPhoto[] = dojo.photos?.length
-    ? dojo.photos
-    : [
-        {
-          src: dojo.image,
-          width: dojo.imageWidth ?? 1200,
-          height: dojo.imageHeight ?? 800,
-          alt: `${dojo.name} training floor`,
-        },
-      ];
+  const photos: AlbumPhoto[] = dojo.photos ?? [];
   const visiblePhotos = photos.slice(0, 3);
   const extraCount = photos.length - visiblePhotos.length;
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
-  const phone = dojo.phone ?? associationPhone;
-  const phoneHref = dojo.phone ? `tel:${dojo.phone.replace(/[\s-]/g, '')}` : associationPhoneHref;
-  const email = dojo.email ?? associationEmail;
-  const emailHref = dojo.email ? `mailto:${dojo.email}` : associationEmailHref;
+  const ownPhone = dojo.phone;
+  const ownPhoneHref = ownPhone ? `tel:${ownPhone.replace(/[\s-]/g, '')}` : undefined;
+  const ownEmail = dojo.email;
+  const ownEmailHref = ownEmail ? `mailto:${ownEmail}` : undefined;
+  const showAssociationPhone = !ownPhone && Boolean(associationPhone && associationPhoneHref);
+  const showAssociationEmail = !ownEmail && Boolean(associationEmail && associationEmailHref);
   return (
     <article>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="grid h-[360px] grid-cols-2 grid-rows-2 gap-2 lg:h-full lg:min-h-[360px]">
-          {visiblePhotos.map((photo, index) => (
-            <button
-              key={photo.src}
-              type="button"
-              onClick={() => onSelectPhoto(index)}
-              aria-label={`View photo: ${photo.alt}`}
-              className={`relative block w-full overflow-hidden rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${index === 0 ? 'row-span-2 h-full' : 'h-full'}`}
-            >
-              <img
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-              {index === visiblePhotos.length - 1 && extraCount > 0 && (
-                <span className="absolute inset-0 flex items-center justify-center bg-ink/60 font-label text-label-lg text-white">
-                  +{extraCount} View More
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-        <div className="relative h-[360px] min-h-[360px] overflow-hidden rounded border border-default lg:h-full">
+        {photos.length > 0 && (
+          <div className="grid h-[360px] grid-cols-2 grid-rows-2 gap-2 lg:h-full lg:min-h-[360px]">
+            {visiblePhotos.map((photo, index) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => onSelectPhoto(index)}
+                aria-label={`View photo: ${photo.alt}`}
+                className={`relative block w-full overflow-hidden rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${index === 0 ? 'row-span-2 h-full' : 'h-full'}`}
+              >
+                <img
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                {index === visiblePhotos.length - 1 && extraCount > 0 && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-ink/60 font-label text-label-lg text-white">
+                    +{extraCount} View More
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+        <div
+          className={`relative h-[360px] min-h-[360px] overflow-hidden rounded border border-default lg:h-full ${photos.length ? '' : 'lg:col-span-2'}`}
+        >
           <iframe
             title={`Map for ${dojo.name}`}
             src={`https://maps.google.com/maps?q=${encodeURIComponent(dojo.mapQuery)}&output=embed`}
@@ -145,7 +145,7 @@ function DojoDetails({
         </div>
         <p className="mt-4 max-w-3xl text-body-lg text-secondary">{dojo.description}</p>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-          {dojo.disciplines?.length && (
+          {dojo.disciplines?.length ? (
             <div>
               <dt className="font-label text-label-md font-semibold">Training Disciplines</dt>
               <dd className="mt-2 flex flex-wrap gap-2">
@@ -159,23 +159,43 @@ function DojoDetails({
                 ))}
               </dd>
             </div>
-          )}
+          ) : null}
           <div>
             <dt className="font-label text-label-md font-semibold">Training Schedule</dt>
             <dd className="mt-1 text-body-md text-secondary">{dojo.scheduleStatus}</dd>
           </div>
-          {(phone || email) && (
+          {(ownPhone || ownEmail) && (
             <div>
               <dt className="font-label text-label-md font-semibold">Contact Details</dt>
               <dd className="mt-1 space-y-1 text-body-md">
-                {phone && phoneHref && (
-                  <a href={phoneHref} className="block text-secondary underline">
-                    {phone}
+                {ownPhone && ownPhoneHref && (
+                  <a href={ownPhoneHref} className="block text-secondary underline">
+                    {ownPhone}
                   </a>
                 )}
-                {email && emailHref && (
-                  <a href={emailHref} className="block break-all text-secondary underline">
-                    {email}
+                {ownEmail && ownEmailHref && (
+                  <a href={ownEmailHref} className="block break-all text-secondary underline">
+                    {ownEmail}
+                  </a>
+                )}
+              </dd>
+            </div>
+          )}
+          {(showAssociationPhone || showAssociationEmail) && associationContactLabel && (
+            <div>
+              <dt className="font-label text-label-md font-semibold">{associationContactLabel}</dt>
+              <dd className="mt-1 space-y-1 text-body-md">
+                {showAssociationPhone && associationPhone && associationPhoneHref && (
+                  <a href={associationPhoneHref} className="block text-secondary underline">
+                    {associationPhone}
+                  </a>
+                )}
+                {showAssociationEmail && associationEmail && associationEmailHref && (
+                  <a
+                    href={associationEmailHref}
+                    className="block break-all text-secondary underline"
+                  >
+                    {associationEmail}
                   </a>
                 )}
               </dd>
