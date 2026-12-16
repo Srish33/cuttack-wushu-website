@@ -12,6 +12,7 @@ import type {
   EventsPageContent,
   NewsPageContent,
 } from '../types/pageContent';
+import type { FooterContent, SiteIdentityContent } from '../types/siteIdentity';
 import { fetchJson, postJson } from './apiClient';
 
 export async function getHomeContent(): Promise<HomeContent> {
@@ -55,13 +56,11 @@ export async function getDetailIntros(): Promise<DetailPageIntros> {
 }
 
 export async function getSiteIdentityContent(): Promise<SiteIdentityContent> {
-  await Promise.resolve();
-  return siteIdentityContent;
+  return fetchJson<SiteIdentityContent>('/content/siteIdentity');
 }
 
 export async function getFooterContent(): Promise<FooterContent> {
-  await Promise.resolve();
-  return footerContent;
+  return fetchJson<FooterContent>('/content/footer');
 }
 
 export async function submitEnquiry(values: {

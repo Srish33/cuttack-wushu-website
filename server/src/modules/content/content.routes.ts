@@ -14,6 +14,8 @@ export const CONTENT_KEYS = [
   'faqsIntro',
   'detailIntros',
   'dojoEnquiry',
+  'siteIdentity',
+  'footer',
 ] as const;
 
 export type ContentKey = (typeof CONTENT_KEYS)[number];

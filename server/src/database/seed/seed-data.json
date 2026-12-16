@@ -617,6 +617,41 @@
       "successTitle": "Enquiry sent",
       "successMessage": "Thank you for sharing your training centre details. The association will review your enquiry and get back to you.",
       "closeLabel": "Close"
+    },
+    "siteIdentity": {
+      "logo": {
+        "src": "/assets/images/logo/cdwa-crest-logo.webp",
+        "width": 96,
+        "height": 96,
+        "alt": "CDWA crest"
+      },
+      "associationName": "Cuttack District Wushu Association",
+      "shortName": "CDWA",
+      "tagline": "Promoting Wushu in Cuttack, Odisha."
+    },
+    "footer": {
+      "exploreHeading": "Explore",
+      "exploreLinks": [
+        { "label": "Home", "href": "/" },
+        { "label": "About", "href": "/about" },
+        { "label": "Dojos", "href": "/dojos" },
+        { "label": "Achievements", "href": "/achievements" },
+        { "label": "News", "href": "/news" },
+        { "label": "Events", "href": "/events" },
+        { "label": "Gallery", "href": "/gallery" },
+        { "label": "FAQs", "href": "/faqs" }
+      ],
+      "contactHeading": "Get in touch",
+      "contactLinkLabel": "Contact the Association →",
+      "contactLinkHref": "/contact",
+      "socialHeading": "Social media",
+      "socialLinks": [
+        { "label": "Instagram", "url": "" },
+        { "label": "Facebook", "url": "" },
+        { "label": "X", "url": "" },
+        { "label": "YouTube", "url": "" }
+      ],
+      "rightsReservedLabel": "All rights reserved."
     }
   },
   "dojos": [
