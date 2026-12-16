@@ -104,7 +104,7 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    items: { name: string }[];
+    image: { src: string; width: number; height: number; alt: string };
   };
 }
 
