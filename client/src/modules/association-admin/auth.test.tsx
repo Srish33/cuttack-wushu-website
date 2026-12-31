@@ -79,7 +79,7 @@ describe('Admin authentication UI', () => {
     );
 
     renderAuthRoutes(ROUTES.ADMIN_HOME);
-    expect(await screen.findByRole('heading', { name: 'Admin Sign In' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Admin Login' })).toBeInTheDocument();
   });
 
   it('validates login inputs, toggles password visibility, and signs in', async () => {
@@ -96,7 +96,7 @@ describe('Admin authentication UI', () => {
     });
 
     renderAuthRoutes(ROUTES.ADMIN_LOGIN);
-    await screen.findByRole('heading', { name: 'Admin Sign In' });
+    await screen.findByRole('heading', { name: 'Admin Login' });
 
     const passwordInput = screen.getByLabelText('Password') as HTMLInputElement;
     expect(passwordInput.type).toBe('password');
@@ -119,10 +119,8 @@ describe('Admin authentication UI', () => {
     await user.type(screen.getByLabelText('Email address'), mockUser.email);
     await user.click(screen.getByRole('button', { name: 'Sign In' }));
 
-    expect(
-      await screen.findByRole('heading', { name: 'Admin Account Active' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(mockUser.fullName)).toBeInTheDocument();
+    expect(await screen.findByText('Signed-in Administrator')).toBeInTheDocument();
+    expect(screen.getByText(mockUser.email)).toBeInTheDocument();
   });
 
   it('shows server error on invalid credentials', async () => {
@@ -137,7 +135,7 @@ describe('Admin authentication UI', () => {
     });
 
     renderAuthRoutes(ROUTES.ADMIN_LOGIN);
-    await screen.findByRole('heading', { name: 'Admin Sign In' });
+    await screen.findByRole('heading', { name: 'Admin Login' });
     await user.type(screen.getByLabelText('Email address'), 'admin@cdwa-test.org');
     await user.type(screen.getByLabelText('Password'), 'WrongPassword123!');
     await user.click(screen.getByRole('button', { name: 'Sign In' }));

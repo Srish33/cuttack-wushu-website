@@ -42,6 +42,12 @@ export const loginSchema = z.object({
     ),
 });
 
+export const registerSchema = z.object({
+  fullName: z.string().trim().min(1, 'Enter your full name.').max(100, 'Name is too long.'),
+  email: emailSchema,
+  password: newPasswordSchema,
+});
+
 export const forgotPasswordSchema = z.object({
   email: emailSchema,
 });

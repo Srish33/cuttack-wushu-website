@@ -113,6 +113,24 @@ export async function upsertAdminByEmail(input: {
   return toAdminUserRecord(doc);
 }
 
+export async function createAdmin(input: {
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  permissions: string[];
+  isActive?: boolean;
+}): Promise<AdminUserRecord> {
+  const doc = await AdminUserModel.create({
+    fullName: input.fullName.trim(),
+    email: input.email.toLowerCase().trim(),
+    passwordHash: input.passwordHash,
+    role: 'association_admin',
+    permissions: input.permissions,
+    isActive: input.isActive ?? true,
+  });
+  return toAdminUserRecord(doc);
+}
+
 export async function recordLoginFailure(
   adminId: string,
   maxAttempts: number,

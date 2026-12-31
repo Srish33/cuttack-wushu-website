@@ -10,6 +10,7 @@ export const AUTH_AUDIT_EVENTS = [
   'PASSWORD_RESET_EMAIL_FAILED',
   'PASSWORD_RESET_COMPLETED',
   'PASSWORD_CHANGED',
+  'ADMIN_REGISTERED',
 ] as const;
 
 export type AuthAuditEvent = (typeof AUTH_AUDIT_EVENTS)[number];

@@ -14,6 +14,10 @@ const envSchema = z.object({
       message: 'FRONTEND_URL must be a valid http(s) URL',
     }),
   DNS_SERVERS: z.string().optional().default(''),
+  REGISTER_ALLOWED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   RESEND_API_KEY: z.string().optional().default(''),
   RESEND_FROM_EMAIL: z.string().optional().default(''),
   SESSION_COOKIE_NAME: z.string().min(1).default('cdwa_admin_session'),

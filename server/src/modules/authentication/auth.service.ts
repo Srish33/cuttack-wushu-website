@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { env } from '../../config/env.js';
 import {
   consumeResetTokenAtomically,
+  createAdmin,
   createPasswordResetToken,
   createSession,
   deleteAllSessionsForAdmin,
@@ -25,6 +26,7 @@ import {
 } from '../../shared/email/emailService.js';
 import { AppError, UnauthorizedError } from '../../shared/errors/AppError.js';
 import { generateSecureToken, hashToken } from '../../shared/utils/tokens.js';
+import { PERMISSIONS } from '../../shared/permissions/permissions.js';
 
 export const BCRYPT_SALT_ROUNDS = 12;
 const MAX_FAILED_LOGIN_ATTEMPTS = 5;
@@ -276,6 +278,52 @@ export async function resetAdminPassword(
   return {
     message: 'Your password has been reset successfully. You can now sign in.',
   };
+}
+
+function isDuplicateKeyError(error: unknown): boolean {
+  return (
+    typeof error === 'object' && error !== null && (error as { code?: unknown }).code === 11000
+  );
+}
+
+export async function registerAdmin(input: {
+  fullName: string;
+  email: string;
+  password: string;
+}): Promise<{ admin: AdminUserRecord; message: string }> {
+  const normalizedEmail = input.email.toLowerCase().trim();
+  const existing = await findAdminByEmail(normalizedEmail);
+  if (existing) {
+    throw new AppError('An administrator with this email already exists.', 409, 'EMAIL_TAKEN');
+  }
+
+  const passwordHash = await bcrypt.hash(input.password, BCRYPT_SALT_ROUNDS);
+
+  let admin: AdminUserRecord;
+  try {
+    admin = await createAdmin({
+      fullName: input.fullName,
+      email: normalizedEmail,
+      passwordHash,
+      permissions: Object.values(PERMISSIONS),
+      isActive: true,
+    });
+  } catch (error) {
+    if (isDuplicateKeyError(error)) {
+      throw new AppError('An administrator with this email already exists.', 409, 'EMAIL_TAKEN');
+    }
+    throw error;
+  }
+
+  await writeAuthAuditLog({
+    event: 'ADMIN_REGISTERED',
+    adminId: admin.id,
+    email: admin.email,
+    ipAddress: '0.0.0.0',
+    userAgent: 'register',
+  });
+
+  return { admin, message: 'Administrator registered successfully.' };
 }
 
 export async function changeAdminPassword(
