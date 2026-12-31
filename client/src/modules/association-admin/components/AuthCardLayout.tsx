@@ -73,18 +73,18 @@ export function AuthCardLayout({
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 sm:py-14">
-        <div className="w-full max-w-md overflow-hidden rounded-lg border border-default bg-surface shadow-md">
-          <div className="border-b-2 border-gold bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-7 text-center text-white sm:px-8">
+        <div className="flex w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-default bg-surface shadow-xl md:flex-row">
+          <div className="flex flex-col justify-center gap-3 bg-gradient-to-br from-deep-gradient-from via-deep-gradient-via to-deep-gradient-to px-6 py-8 text-white md:w-[38%] md:px-8 md:py-10">
             <p className="font-label text-label-sm uppercase tracking-widest text-amber">
               {eyebrow}
             </p>
-            <h1 className="mt-2 font-display text-headline-lg-mobile uppercase tracking-tight text-white sm:text-headline-lg">
+            <h1 className="font-display text-headline-lg-mobile uppercase tracking-tight text-white sm:text-headline-lg">
               {title}
             </h1>
-            <p className="mt-2 font-body text-body-md text-muted-on-dark">{subtitle}</p>
+            <p className="font-body text-body-md text-muted-on-dark">{subtitle}</p>
           </div>
 
-          <div className="px-6 py-7 sm:px-8">
+          <div className="px-6 py-7 sm:px-8 md:w-[62%] md:py-10">
             {children}
             {footer ? (
               <div className="mt-6 border-t border-default pt-5 text-center">{footer}</div>

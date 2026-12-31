@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
               setEmail(event.target.value);
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
             }}
-            className={errors.email ? 'border-form-error focus:border-form-error' : ''}
+            className={`bg-background-secondary ${errors.email ? 'border-form-error focus:border-form-error' : ''}`}
             required
           />
           {errors.email ? (

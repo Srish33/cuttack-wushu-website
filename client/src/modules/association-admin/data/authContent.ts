@@ -14,11 +14,11 @@ export const AUTH_CONTENT = {
   },
   login: {
     eyebrow: 'Official Admin Portal',
-    title: 'Admin Sign In',
+    title: 'Admin Login',
     subtitle:
-      'Sign in with your authorized Cuttack District Wushu Association credentials to access your account.',
+      'Sign in with your authorized credentials to access your account.',
     emailLabel: 'Email address',
-    emailPlaceholder: 'admin@example.org',
+    emailPlaceholder: 'admin@example.com',
     passwordLabel: 'Password',
     passwordPlaceholder: 'Enter your password',
     submitLabel: 'Sign In',
@@ -33,7 +33,7 @@ export const AUTH_CONTENT = {
     eyebrow: 'Account Recovery',
     title: 'Forgot Password',
     subtitle:
-      'Enter your registered administrator email address. If an active account matches, we will send a secure password reset link.',
+      'Enter your registered email address to get a password reset link.',
     emailLabel: 'Email address',
     emailPlaceholder: 'admin@example.org',
     submitLabel: 'Send Reset Link',

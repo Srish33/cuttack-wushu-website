@@ -35,7 +35,7 @@ export function PasswordField({
           type={visible ? 'text' : 'password'}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
-          className={`pr-12 ${error ? 'border-form-error focus:border-form-error' : ''} ${className}`}
+           className={`bg-background-secondary pr-12 ${error ? 'border-form-error focus:border-form-error' : ''} ${className}`}
         />
         <button
           type="button"
