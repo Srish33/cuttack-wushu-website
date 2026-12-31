@@ -35,6 +35,8 @@ const ResetPasswordPage = lazy(
 const AdminAuthenticatedPage = lazy(
   () => import('../../modules/association-admin/pages/AdminAuthenticatedPage'),
 );
+const RegisterPage = lazy(() => import('../../modules/association-admin/pages/RegisterPage'));
+const HomeCmsPage = lazy(() => import('../../modules/association-admin/pages/HomeCmsPage'));
 
 export function AppRouter() {
   return (
@@ -43,10 +45,12 @@ export function AppRouter() {
         <Suspense fallback={<LoadingState label="Loading page" />}>
           <Routes>
             <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLoginPage />} />
+            <Route path="/admin/register" element={<RegisterPage />} />
             <Route path={ROUTES.ADMIN_FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
             <Route path={ROUTES.ADMIN_RESET_PASSWORD} element={<ResetPasswordPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.ADMIN_HOME} element={<AdminAuthenticatedPage />} />
+            <Route path="/admin/home" element={<HomeCmsPage />} />
             </Route>
             <Route element={<PublicLayout />}>
               <Route path={ROUTES.HOME} element={<HomePage />} />
