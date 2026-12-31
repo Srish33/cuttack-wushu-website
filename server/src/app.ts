@@ -11,6 +11,7 @@ import eventsRouter from './modules/events/events.routes.js';
 import faqsRouter from './modules/faqs/faqs.routes.js';
 import galleryRouter from './modules/gallery/gallery.routes.js';
 import healthRouter from './modules/health/health.routes.js';
+import mediaRouter from './modules/media/media.routes.js';
 import newsRouter, { announcementsRouter } from './modules/news/news.routes.js';
 import { errorHandler, notFoundHandler } from './shared/errors/errorHandler.js';
 
@@ -41,6 +42,7 @@ export function createApp({ clientOrigin }: AppConfig): Express {
   app.use('/api/v1/announcements', announcementsRouter);
   app.use('/api/v1/events', eventsRouter);
   app.use('/api/v1/gallery', galleryRouter);
+  app.use('/api/v1/media', mediaRouter);
   app.use('/api/v1/faqs', faqsRouter);
   app.use('/api/v1/enquiries', contactRouter);
 
