@@ -1,0 +1,32 @@
+import { Schema, model, type InferSchemaType } from 'mongoose';
+
+/**
+ * Association Admin account model.
+ * Strictly uses the approved 'association_admin' role; authorization always
+ * evaluates individual PermissionIdentifier values, never role names.
+ */
+const adminUserSchema = new Schema(
+  {
+    fullName: { type: String, required: true, trim: true, maxlength: 100 },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+      maxlength: 254,
+    },
+    passwordHash: { type: String, required: true, select: false },
+    role: { type: String, enum: ['association_admin'], default: 'association_admin' },
+    permissions: { type: [String], default: [] },
+    isActive: { type: Boolean, default: true, index: true },
+    failedLoginAttempts: { type: Number, default: 0 },
+    lockedUntil: { type: Date, default: null },
+    lastLoginAt: { type: Date, default: null },
+  },
+  { timestamps: true },
+);
+
+export type AdminUserDocument = InferSchemaType<typeof adminUserSchema>;
+
+export const AdminUserModel = model('AdminUser', adminUserSchema);

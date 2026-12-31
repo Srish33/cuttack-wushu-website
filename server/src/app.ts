@@ -3,6 +3,7 @@ import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
 import achievementsRouter from './modules/achievements/achievements.routes.js';
+import authRouter from './modules/authentication/auth.routes.js';
 import contactRouter from './modules/contact/contact.routes.js';
 import contentRouter from './modules/content/content.routes.js';
 import dojosRouter, { dojoEnquiryRouter } from './modules/dojos/dojos.routes.js';
@@ -31,6 +32,7 @@ export function createApp({ clientOrigin }: AppConfig): Express {
   app.use(express.json({ limit: '1mb' }));
 
   app.use('/api/health', healthRouter);
+  app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/content', contentRouter);
   app.use('/api/v1/dojos', dojosRouter);
   app.use('/api/v1/dojo-enquiries', dojoEnquiryRouter);
