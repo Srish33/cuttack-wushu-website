@@ -38,3 +38,11 @@ export async function upsertVideo(
   const { slug, ...rest } = record;
   await VideoModel.updateOne({ slug }, { $set: rest }, { upsert: true });
 }
+
+export async function deleteAlbum(slug: string): Promise<void> {
+  await AlbumModel.deleteOne({ slug });
+}
+
+export async function deleteVideo(slug: string): Promise<void> {
+  await VideoModel.deleteOne({ slug });
+}

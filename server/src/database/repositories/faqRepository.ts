@@ -18,6 +18,27 @@ export async function listFaqs(pagination: Pagination): Promise<PublicRecord[]> 
   return documents.map((document) => toPublicRecord(document));
 }
 
+export async function listFaqsAdmin(pagination: Pagination): Promise<PublicRecord[]> {
+  const documents = await FaqModel.find().skip(pagination.skip).limit(pagination.limit).lean();
+  return documents.map((document) => toPublicRecord(document));
+}
+
+export async function listVisitorQuestions(pagination: Pagination): Promise<PublicRecord[]> {
+  const documents = await VisitorQuestionModel.find()
+    .skip(pagination.skip)
+    .limit(pagination.limit)
+    .lean();
+  return documents.map((document) => toPublicRecord(document));
+}
+
+export async function deleteVisitorQuestion(id: string): Promise<void> {
+  await VisitorQuestionModel.deleteOne({ _id: id });
+}
+
+export async function deleteFaq(topic: string, question: string): Promise<void> {
+  await FaqModel.deleteOne({ topic, question });
+}
+
 export async function createVisitorQuestion(input: VisitorQuestionInput): Promise<PublicRecord> {
   const created = await VisitorQuestionModel.create({ ...input, status: 'pending' });
   return toPublicRecord(created.toObject());

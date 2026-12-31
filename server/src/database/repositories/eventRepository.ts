@@ -36,3 +36,7 @@ export async function upsertEvent(
   const { slug, ...rest } = record;
   await EventModel.updateOne({ slug }, { $set: rest }, { upsert: true });
 }
+
+export async function deleteEvent(slug: string): Promise<void> {
+  await EventModel.deleteOne({ slug });
+}

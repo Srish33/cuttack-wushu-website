@@ -39,3 +39,11 @@ export async function upsertAnnouncement(
   const { referenceNo, ...rest } = record;
   await AnnouncementModel.updateOne({ referenceNo }, { $set: rest }, { upsert: true });
 }
+
+export async function deleteNewsArticle(slug: string): Promise<void> {
+  await NewsArticleModel.deleteOne({ slug });
+}
+
+export async function deleteAnnouncement(referenceNo: string): Promise<void> {
+  await AnnouncementModel.deleteOne({ referenceNo });
+}

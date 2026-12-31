@@ -53,3 +53,7 @@ export async function upsertAchievement(
     { upsert: true },
   );
 }
+
+export async function deleteAchievement(slug: string): Promise<void> {
+  await AchievementModel.deleteOne({ slug });
+}

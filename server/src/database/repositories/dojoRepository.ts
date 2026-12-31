@@ -30,3 +30,7 @@ export async function upsertDojo(
     { upsert: true },
   );
 }
+
+export async function deleteDojo(slug: string): Promise<void> {
+  await DojoModel.deleteOne({ slug });
+}
