@@ -215,7 +215,7 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    items: { name: string }[];
+    items: { name: string; image: string }[];
   };
 }
 

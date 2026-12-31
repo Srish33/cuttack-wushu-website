@@ -139,12 +139,14 @@ export const homeContent: HomeContent = {
     },
     partners: {
       heading: 'Partners & Sponsors',
-      items: [
-        { name: 'Partner Logo 1' },
-        { name: 'Partner Logo 2' },
-        { name: 'Partner Logo 3' },
-        { name: 'Partner Logo 4' },
-      ],
+       items: [
+         { name: 'India', image: '/assets/images/sponsers/india.webp' },
+         { name: 'IOC', image: '/assets/images/sponsers/ioc.webp' },
+         { name: 'SAI', image: '/assets/images/sponsers/sai.webp' },
+         { name: 'Sports and Yoga Department', image: '/assets/images/sponsers/Sports and Yoga dept.webp' },
+         { name: 'Wushu India', image: '/assets/images/sponsers/wushu india.webp' },
+         { name: 'Wushu International', image: '/assets/images/sponsers/wushu international.webp' },
+       ],
     },
   },
 };

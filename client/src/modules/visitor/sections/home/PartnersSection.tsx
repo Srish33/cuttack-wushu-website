@@ -9,18 +9,19 @@ export function PartnersSection({ content }: { content: PartnersContent }) {
         {content.heading}
       </h2>
       <div className="mt-6 flex flex-wrap justify-center gap-4">
-        {content.items.map((item, index) => (
+        {content.items.map((item) => (
           <div
             key={item.name}
-            className="flex h-20 w-44 flex-col items-center justify-center gap-1 rounded border border-dashed border-default bg-surface px-3"
+            className="flex h-20 w-44 items-center justify-center bg-transparent px-3"
           >
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-gold font-headline text-title-md text-gold"
-            >
-              {index + 1}
-            </span>
-            <span className="text-center font-label text-label-sm text-secondary">{item.name}</span>
+            <img
+              src={item.image}
+              alt={item.name}
+              width={140}
+              height={60}
+              loading="lazy"
+              className="max-h-54 w-54 object-contain"
+            />
           </div>
         ))}
       </div>
