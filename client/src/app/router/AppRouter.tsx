@@ -35,8 +35,22 @@ const ResetPasswordPage = lazy(
 const AdminAuthenticatedPage = lazy(
   () => import('../../modules/association-admin/pages/AdminAuthenticatedPage'),
 );
+const FaqModerationPage = lazy(
+  () => import('../../modules/association-admin/pages/FaqModerationPage'),
+);
+const ContactEnquiriesPage = lazy(
+  () => import('../../modules/association-admin/pages/ContactEnquiriesPage'),
+);
 const RegisterPage = lazy(() => import('../../modules/association-admin/pages/RegisterPage'));
 const HomeCmsPage = lazy(() => import('../../modules/association-admin/pages/HomeCmsPage'));
+const AboutCmsPage = lazy(() => import('../../modules/association-admin/pages/AboutCmsPage'));
+const DojosCmsPage = lazy(() => import('../../modules/association-admin/pages/DojosCmsPage'));
+const AchievementsCmsPage = lazy(
+  () => import('../../modules/association-admin/pages/AchievementsCmsPage'),
+);
+const NewsCmsPage = lazy(() => import('../../modules/association-admin/pages/NewsCmsPage'));
+const EventsCmsPage = lazy(() => import('../../modules/association-admin/pages/EventsCmsPage'));
+const GalleryCmsPage = lazy(() => import('../../modules/association-admin/pages/GalleryCmsPage'));
 
 export function AppRouter() {
   return (
@@ -50,7 +64,15 @@ export function AppRouter() {
             <Route path={ROUTES.ADMIN_RESET_PASSWORD} element={<ResetPasswordPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.ADMIN_HOME} element={<AdminAuthenticatedPage />} />
-            <Route path="/admin/home" element={<HomeCmsPage />} />
+              <Route path="/admin/home" element={<HomeCmsPage />} />
+              <Route path="/admin/about" element={<AboutCmsPage />} />
+              <Route path="/admin/dojos" element={<DojosCmsPage />} />
+              <Route path="/admin/achievements" element={<AchievementsCmsPage />} />
+              <Route path="/admin/news" element={<NewsCmsPage />} />
+              <Route path="/admin/events" element={<EventsCmsPage />} />
+              <Route path="/admin/gallery" element={<GalleryCmsPage />} />
+              <Route path="/admin/contact" element={<ContactEnquiriesPage />} />
+              <Route path="/admin/faqs" element={<FaqModerationPage />} />
             </Route>
             <Route element={<PublicLayout />}>
               <Route path={ROUTES.HOME} element={<HomePage />} />

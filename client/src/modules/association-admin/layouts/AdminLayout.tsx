@@ -7,7 +7,11 @@ const sections = [
   { label: 'Home', to: '/admin/home', permission: 'home_hero.view' as const },
   { label: 'About', to: '/admin/about', permission: 'about_association.view' as const },
   { label: 'Dojos', to: '/admin/dojos', permission: 'dojos_directory.view' as const },
-  { label: 'Achievements', to: '/admin/achievements', permission: 'achievements_records.view' as const },
+  {
+    label: 'Achievements',
+    to: '/admin/achievements',
+    permission: 'achievements_records.view' as const,
+  },
   { label: 'News', to: '/admin/news', permission: 'news_articles.view' as const },
   { label: 'Events', to: '/admin/events', permission: 'events_records.view' as const },
   { label: 'Gallery', to: '/admin/gallery', permission: 'gallery_albums.view' as const },
