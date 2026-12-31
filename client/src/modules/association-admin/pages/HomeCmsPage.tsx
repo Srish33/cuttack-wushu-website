@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useToast } from '../../../shared/components/useToast';
 import { useAuth } from '../../association-admin/hooks/useAuth';
 
 interface HeroContent {
@@ -13,25 +14,28 @@ interface HomeContent {
 
 export default function HomeCmsPage() {
   const { hasPermission } = useAuth();
+  const { showToast } = useToast();
   const [hero, setHero] = useState<HeroContent>({ title: '', description: '', image: '' });
-  const [status, setStatus] = useState('');
 
   useEffect(() => {
     fetch('/api/v1/content/home', { credentials: 'include' })
       .then((r) => r.json())
       .then((data: HomeContent) => setHero(data.hero))
-      .catch(() => setStatus('Failed to load'));
-  }, []);
+      .catch(() => showToast('Failed to load home content.', 'error'));
+  }, [showToast]);
 
   async function save() {
-    setStatus('Saving...');
     const res = await fetch('/api/v1/content/home', {
       method: 'PUT',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: { hero } }),
     });
-    setStatus(res.ok ? 'Saved' : 'Save failed');
+    if (res.ok) {
+      showToast('Home content saved.');
+    } else {
+      showToast('Save failed. Please try again.', 'error');
+    }
   }
 
   if (!hasPermission('home_hero.edit')) return <p>Access denied</p>;
@@ -70,7 +74,6 @@ export default function HomeCmsPage() {
       >
         Save
       </button>
-      {status ? <p>{status}</p> : null}
     </div>
   );
 }
