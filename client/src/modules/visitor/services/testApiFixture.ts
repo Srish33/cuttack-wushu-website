@@ -1,12 +1,11 @@
 import { dojoEnquiryContent } from '../data/dojoEnquiryContent';
-import {
-  achievementsContent,
-  detailIntros,
-  dojosContent,
-  eventsContent,
-  faqsIntro,
-  newsContent,
-} from '../data/pageContent';
+import { footerContent } from '../data/footerContent';
+import { siteIdentityContent } from '../data/siteIdentityContent';
+import { achievementsContent } from '../data/achievementsPageContent';
+import { detailIntros, faqsIntro } from '../data/detailContent';
+import { dojosContent } from '../data/dojosPageContent';
+import { eventsContent } from '../data/eventsPageContent';
+import { newsContent } from '../data/newsPageContent';
 import { visitorContent } from '../data/visitorData';
 import { calculateMedalStats } from '../utils/medalStats';
 
@@ -22,6 +21,8 @@ const CONTENT_BY_KEY: Record<string, unknown> = {
   faqsIntro,
   detailIntros,
   dojoEnquiry: dojoEnquiryContent,
+  siteIdentity: siteIdentityContent,
+  footer: footerContent,
 };
 
 function jsonResponse(payload: unknown, status = 200): Response {

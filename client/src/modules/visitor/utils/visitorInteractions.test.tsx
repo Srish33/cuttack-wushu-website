@@ -63,10 +63,10 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     ];
     expect(calculateMedalStats(records)).toEqual({ gold: 1, silver: 1, bronze: 1, total: 3 });
     expect(calculateMedalStats(await listAchievements())).toEqual({
-      gold: 2,
-      silver: 1,
-      bronze: 1,
-      total: 4,
+      gold: 0,
+      silver: 0,
+      bronze: 0,
+      total: 0,
     });
   });
 
@@ -97,7 +97,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       validateEnquiry({
         name: 'Visitor',
         email: 'visitor@example.com',
-        phone: '8908517326',
+        phone: '9000000006',
         message: 'I would like to know more.',
       }),
     ).toEqual({});
@@ -138,7 +138,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
       validateEnquiry({
         name: 'ab'.repeat(FORM_FIELD_LIMITS.name / 2),
         email: atLimitEmail,
-        phone: '+91 89085 17326',
+        phone: '+91 90000 00006',
         message: 'a'.repeat(FORM_FIELD_LIMITS.message),
         trainingCentre: 'a'.repeat(FORM_FIELD_LIMITS.trainingCentre),
       }),
@@ -319,8 +319,7 @@ describe('Visitor search, record calculations, calendar, and form validation', (
     expect(screen.queryByText('Illustrative State Wushu Championship')).not.toBeInTheDocument();
   });
 
-  it('shows the dojo photo collage, map and structured details on the details page', async () => {
-    const user = userEvent.setup();
+  it('shows restored dojo content, pending schedule and labelled association contact', async () => {
     const { default: DojoDetailsPage } = await import('../pages/DojoDetailsPage');
     render(
       <MemoryRouter initialEntries={['/dojos/pumas-cuttack']}>
@@ -329,19 +328,23 @@ describe('Visitor search, record calculations, calendar, and form validation', (
         </Routes>
       </MemoryRouter>,
     );
-    expect(await screen.findByText('Training Disciplines')).toBeInTheDocument();
-    expect(screen.getByText('Taolu (Forms)')).toBeInTheDocument();
+    expect(
+      await screen.findByText('A listed Wushu training centre in Cuttack.'),
+    ).toBeInTheDocument();
     expect(screen.getByText('Training Schedule')).toBeInTheDocument();
+    expect(
+      screen.getByText('Training days and timings are pending confirmation.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Training Disciplines')).not.toBeInTheDocument();
+    expect(screen.queryByText(/View More/)).not.toBeInTheDocument();
+    expect(screen.getByText('Contact the association')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '+91 90000 00006' })).toBeInTheDocument();
+    expect(screen.queryByText('Contact Details')).not.toBeInTheDocument();
     expect(screen.getByTitle('Map for Pumas Cuttack')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open in Google Maps ↗' })).toHaveAttribute(
       'href',
       expect.stringContaining('google.com/maps/search'),
     );
-    expect(screen.getByText('+3 View More')).toBeInTheDocument();
-    await user.click(
-      screen.getByRole('button', { name: 'View photo: Sanda bout competitor in red' }),
-    );
-    expect(await screen.findByText('3 / 6')).toBeInTheDocument();
   });
 
   it('filters FAQ content by topic', async () => {

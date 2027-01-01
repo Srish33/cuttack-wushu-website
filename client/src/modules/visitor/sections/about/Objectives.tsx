@@ -28,6 +28,7 @@ export function Objectives({ content }: { content: ObjectivesContent }) {
             </article>
           ))}
         </div>
+        <p className="mt-5 font-label text-label-sm text-secondary">{content.demoNote}</p>
       </div>
     </section>
   );

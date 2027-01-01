@@ -29,6 +29,7 @@ export function DojoEnquiryModal({
   const [validationActive, setValidationActive] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const displayedErrors = validationActive ? validateDojoEnquiry(values) : {};
 
   function update(field: keyof DojoEnquiryValues, value: string) {
@@ -40,11 +41,12 @@ export function DojoEnquiryModal({
     setValidationActive(true);
     if (Object.keys(validateDojoEnquiry(values)).length) return;
     setIsSubmitting(true);
+    setSubmitError('');
     try {
       await onSubmit(values);
       setSubmitted(true);
-    } catch {
-      setSubmitted(false);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : content.fallbackErrorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -182,6 +184,14 @@ export function DojoEnquiryModal({
               </Field>
             </div>
           </div>
+          {submitError && (
+            <p
+              role="alert"
+              className="mt-8 rounded border border-default bg-background-secondary px-4 py-3 text-body-md text-form-error"
+            >
+              {submitError}
+            </p>
+          )}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
