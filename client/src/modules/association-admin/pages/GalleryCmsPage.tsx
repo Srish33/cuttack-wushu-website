@@ -13,13 +13,21 @@ export default function GalleryCmsPage() {
   const [items, setItems] = useState<Album[]>([]);
   const [slug, setSlug] = useState('');
   const [title, setTitle] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetch('/api/v1/gallery/albums')
-      .then((r) => r.json())
-      .then((data) => setItems(data ?? []))
-      .catch(() => showToast('Failed to load gallery albums.', 'error'));
-  }, [showToast]);
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('load'))))
+      .then((data) => {
+        setItems(data ?? []);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError('Failed to load gallery albums.');
+        setLoading(false);
+      });
+  }, []);
 
   async function save() {
     const res = await fetch(`/api/v1/gallery/albums/${slug}`, {
@@ -36,6 +44,7 @@ export default function GalleryCmsPage() {
   }
 
   async function remove(s: string) {
+    if (!window.confirm('Delete this album permanently?')) return;
     try {
       const res = await fetch(`/api/v1/gallery/albums/${s}`, {
         method: 'DELETE',
@@ -50,10 +59,13 @@ export default function GalleryCmsPage() {
   }
 
   if (!hasPermission('gallery_albums.view')) return <p>Access denied</p>;
+  if (loading) return <p className="text-secondary">Loading…</p>;
+  if (error) return <p className="text-form-error">{error}</p>;
 
   return (
     <div className="space-y-4">
       <h1 className="text-title-lg font-bold">Gallery Albums</h1>
+      {items.length === 0 ? <p className="text-secondary">No albums yet.</p> : null}
       <div className="flex gap-2">
         <input
           placeholder="Slug"
