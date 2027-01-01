@@ -14,7 +14,6 @@ import type { Pagination } from './pagination.js';
 export const ALL_PERMISSION_IDS = Object.values(PERMISSIONS) as PermissionIdentifier[];
 
 export interface AdminListFilters extends Pagination {
-  search?: string | undefined;
   status?: 'all' | 'active' | 'inactive' | undefined;
 }
 
@@ -32,6 +31,7 @@ export async function listRoles(): Promise<Array<Record<string, unknown> & { use
   return Promise.all(
     roles.map(async (role) => ({
       ...role,
+      id: String(role._id),
       userCount: await AdminUserModel.countDocuments({ roleId: role._id }),
     })),
   );
@@ -40,7 +40,11 @@ export async function listRoles(): Promise<Array<Record<string, unknown> & { use
 export async function findRoleById(id: string): Promise<Record<string, unknown> | null> {
   const role = await RoleModel.findById(id).lean();
   if (!role) return null;
-  return { ...role, userCount: await AdminUserModel.countDocuments({ roleId: role._id }) };
+  return {
+    ...role,
+    id: String(role._id),
+    userCount: await AdminUserModel.countDocuments({ roleId: role._id }),
+  };
 }
 
 export async function createRole(input: {

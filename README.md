@@ -32,7 +32,7 @@ cuttack-wushu-website/
 │       ├── config/                # Zod-validated env config & DB connection
 │       ├── database/              # Connection, Mongoose models & repositories
 │       ├── modules/               # Feature modules (health, association, dojos, etc.)
-│       ├── shared/                # Errors, middleware, canonical 66 permissions
+│       ├── shared/                # Errors, middleware, canonical 129 permissions
 │       ├── app.ts                 # Express app factory (testable via Supertest)
 │       └── index.ts               # Server startup bootstrap
 ├── docs/
@@ -105,6 +105,6 @@ This single command executes:
 
 - [AGENTS.md](AGENTS.md) — Engineering rules & session checklist
 - [DESIGN.md](DESIGN.md) — Google Stitch design tokens, typography & layouts
-- [docs/requirements/requirements-and-ambiguities.md](docs/requirements/requirements-and-ambiguities.md) — Scope, ambiguities & 66 permission identifiers
+- [docs/requirements/requirements-and-ambiguities.md](docs/requirements/requirements-and-ambiguities.md) — Scope, ambiguities & 129 permission identifiers
 - [docs/assets/asset-inventory.md](docs/assets/asset-inventory.md) — Organised Stitch media inventory
 - [docs/milestones/README.md](docs/milestones/README.md) — Milestone plan & progress tracker

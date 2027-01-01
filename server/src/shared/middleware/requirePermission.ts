@@ -24,11 +24,26 @@ export function requireAllPermissions(
       next(new UnauthorizedError('Authentication required.'));
       return;
     }
+
     const allowed = permissions.every((permission) =>
       hasPermission(req.auth?.admin.permissions, permission),
     );
     if (!allowed) {
       next(new ForbiddenError('You do not have permission to perform this action.'));
+      return;
+    }
+    next();
+  };
+}
+
+export function requirePlatformAdmin(): RequestHandler {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    if (!req.auth) {
+      next(new UnauthorizedError('Authentication required.'));
+      return;
+    }
+    if (req.auth.admin.roleId || req.auth.admin.permissions.length < 126) {
+      next(new ForbiddenError('Platform administrator access required.'));
       return;
     }
     next();

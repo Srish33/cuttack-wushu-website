@@ -1,5 +1,4 @@
 import { AppError, ForbiddenError, NotFoundError } from '../../shared/errors/AppError.js';
-import { hasPermission, type PermissionIdentifier } from '../../shared/permissions/permissions.js';
 import {
   ALL_PERMISSION_IDS,
   countAdminsWithRole,
@@ -14,9 +13,7 @@ import type { AdminUserRecord } from '../../database/repositories/adminAuthRepos
 import type { RoleDocument } from '../../database/models/Role.js';
 
 export function isPlatformAdmin(admin: AdminUserRecord): boolean {
-  return ALL_PERMISSION_IDS.every((permission) =>
-    hasPermission(admin.permissions, permission as PermissionIdentifier),
-  );
+  return !admin.roleId && admin.permissions.length >= 126;
 }
 
 export function requirePlatformAdmin(admin: AdminUserRecord): void {

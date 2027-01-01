@@ -3,6 +3,7 @@ import { ChangePasswordPanel } from '../components/ChangePasswordPanel';
 
 export default function AccountPage() {
   const { user, logout } = useAuth();
+  const grantedPermissionCount = user?.permissions.length ?? 0;
   return (
     <div className="space-y-6">
       <h1 className="font-display text-title-md text-primary">My Account</h1>
@@ -28,6 +29,12 @@ export default function AccountPage() {
             <dt className="text-secondary">Last Sign-In</dt>
             <dd className="font-medium text-primary">
               {user?.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'First login'}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-2">
+            <dt className="text-secondary">Effective Permissions</dt>
+            <dd className="font-medium text-primary">
+              {user?.roleId ? grantedPermissionCount : 'Full platform access'}
             </dd>
           </div>
         </dl>

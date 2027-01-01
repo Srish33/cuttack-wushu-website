@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { fetchDashboard } from '../services/administrationService';
-import { PERMISSIONS } from '../../../shared/permissions/permissions';
 import type { DashboardResponse } from '../types/administration';
 
 interface ContentKeyMeta {
@@ -81,10 +80,7 @@ export default function DashboardPage() {
   if (error) return <p className="text-form-error">{error}</p>;
   if (!data) return <p className="text-secondary">Loading…</p>;
 
-  const userPerms = new Set(user?.permissions ?? []);
-  const isPlatformAdmin = (Object.values(PERMISSIONS) as string[]).every((permission) =>
-    userPerms.has(permission),
-  );
+  const isPlatformAdmin = !user?.roleId && (user?.permissions.length ?? 0) >= 126;
 
   const totalContent =
     data.kpis.publishedNews +

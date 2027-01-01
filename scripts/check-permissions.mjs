@@ -95,6 +95,13 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
+if (serverEntries.length !== 129) {
+  console.error(
+    `Permissions consistency check failed: expected 129 identifiers, found ${serverEntries.length}.`,
+  );
+  process.exit(1);
+}
+
 console.log(
   `Permissions consistency check passed: ${serverEntries.length} identifiers match between server and client.`,
 );

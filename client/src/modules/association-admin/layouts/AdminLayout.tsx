@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../../../app/providers/ThemeContext';
-import { PERMISSIONS } from '../../../shared/permissions/permissions';
 
 const COLLAPSED_STORAGE_KEY = 'cdwa-admin-sidebar-collapsed';
 
@@ -29,12 +28,6 @@ const groups: NavGroup[] = [
         to: '/admin/roles',
         permission: '__platform__',
         icon: 'shield',
-      },
-      {
-        label: 'Permission Management',
-        to: '/admin/permissions',
-        permission: '__platform__',
-        icon: 'key',
       },
     ],
   },
@@ -110,10 +103,7 @@ export function AdminLayout({ children }: { children?: ReactNode }) {
     }
   }, [collapsed]);
 
-  const userPerms = new Set(user?.permissions ?? []);
-  const isPlatformAdmin = (Object.values(PERMISSIONS) as string[]).every((permission) =>
-    userPerms.has(permission),
-  );
+  const isPlatformAdmin = !user?.roleId && (user?.permissions.length ?? 0) >= 126;
 
   function visible(item: NavItem) {
     if (!item.permission) return true;

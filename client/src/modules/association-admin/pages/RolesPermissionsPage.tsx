@@ -8,9 +8,10 @@ import {
 } from '../services/administrationService';
 import type { AdminRoleSummary, PermissionInventoryItem } from '../types/administration';
 import { useToast } from '../../../shared/components/useToast';
-import { buildCategories } from '../data/rolePermissionLabels';
+import { buildSections } from '../data/rolePermissionLabels';
 import { RolePermissionEditor } from '../components/RolePermissionEditor';
 import { RolesDirectory } from '../components/RolesDirectory';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 
 type View = 'directory' | 'drawer';
 
@@ -27,9 +28,10 @@ export default function RolesPermissionsPage() {
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState<'active' | 'hidden'>('active');
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [openCats, setOpenCats] = useState<Record<string, boolean>>({});
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const [deleteTarget, setDeleteTarget] = useState<AdminRoleSummary | null>(null);
 
-  const categories = useMemo(() => buildCategories(perms), [perms]);
+  const sections = useMemo(() => buildSections(perms), [perms]);
 
   async function load() {
     setLoading(true);
@@ -79,7 +81,7 @@ export default function RolesPermissionsPage() {
     setDescription('');
     setStatus('active');
     setSelected(new Set());
-    setOpenCats({});
+    setOpenSections({ home: true });
     setView('drawer');
   }
 
@@ -89,7 +91,11 @@ export default function RolesPermissionsPage() {
     setDescription(role.description);
     setStatus(role.status);
     setSelected(new Set(role.permissions));
-    setOpenCats({});
+    const selectedSections = role.permissions.map((permission) => {
+      const scope = permission.slice(0, permission.lastIndexOf('.'));
+      return scope.split('_', 1)[0] ?? scope;
+    });
+    setOpenSections(Object.fromEntries(selectedSections.map((section) => [section, true])));
     setView('drawer');
   }
 
@@ -106,8 +112,8 @@ export default function RolesPermissionsPage() {
     setSelected(new Set());
   }
 
-  function toggleCat(key: string) {
-    setOpenCats((prev) => ({ ...prev, [key]: !prev[key] }));
+  function toggleSection(key: string) {
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
   function togglePerm(id: string) {
@@ -155,9 +161,14 @@ export default function RolesPermissionsPage() {
 
   async function handleDelete(role: AdminRoleSummary) {
     if (role.isSystem) return;
-    if (!window.confirm(`Delete role "${role.name}"? This cannot be undone.`)) return;
+    setDeleteTarget(role);
+  }
+
+  async function submitDelete() {
+    if (!deleteTarget) return;
     try {
-      await deleteRole(role.id);
+      await deleteRole(deleteTarget.id);
+      setDeleteTarget(null);
       showToast('Role deleted.');
       await load();
     } catch (err) {
@@ -293,10 +304,10 @@ export default function RolesPermissionsPage() {
 
               <div className="mt-5">
                 <RolePermissionEditor
-                  categories={categories}
+                  sections={sections}
                   selected={selected}
-                  openCats={openCats}
-                  onToggleCat={toggleCat}
+                  openSections={openSections}
+                  onToggleSection={toggleSection}
                   onTogglePerm={togglePerm}
                   onSelectAll={selectAll}
                   onDeselectAll={deselectAll}
@@ -334,6 +345,15 @@ export default function RolesPermissionsPage() {
           </form>
         </div>
       ) : null}
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        title="Delete role"
+        message={deleteTarget ? `Delete role "${deleteTarget.name}"? This cannot be undone.` : ''}
+        confirmLabel="Delete role"
+        destructive
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void submitDelete()}
+      />
     </div>
   );
 }

@@ -70,7 +70,7 @@
 - **Always check permissions, NEVER role names:**
   - Forbidden: `if (user.role === 'admin')`
   - Required: `hasPermission(user, PERMISSIONS.NEWS_ARTICLES_CREATE)` / `requirePermission(...)`
-- Use the exact 126 permission identifiers from `shared/permissions/` (derived from the Platform Admin Permission Inventory).
+- Use the exact 129 permission identifiers from `shared/permissions/` (derived from the latest Platform Admin Permission Inventory).
 - **Permission source of truth:** `server/src/shared/permissions/permissions.ts` is authoritative. The client copy (`client/src/shared/permissions/permissions.ts`) must mirror it identifier-for-identifier. Always modify the server file first, synchronize the client file if necessary, then run `npm run ci` — its `check:permissions` step (`scripts/check-permissions.mjs`) fails on any missing, additional, duplicate, or mismatched identifier.
 - Enforce authorization on the backend for every protected route; frontend guards are UX-only.
 - Validate all inputs with Zod on the backend before persistence.

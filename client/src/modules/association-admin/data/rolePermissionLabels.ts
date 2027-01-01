@@ -1,10 +1,15 @@
 import type { PermissionInventoryItem } from '../types/administration';
 
-export interface PermissionCategory {
+export interface PermissionResourceGroup {
   key: string;
-  sectionLabel: string;
   title: string;
   items: PermissionInventoryItem[];
+}
+
+export interface PermissionSection {
+  key: string;
+  title: string;
+  groups: PermissionResourceGroup[];
 }
 
 const SECTION_LABELS: Record<string, string> = {
@@ -22,113 +27,120 @@ const SECTION_LABELS: Record<string, string> = {
 
 const RESOURCE_LABELS: Record<string, string> = {
   hero: 'Hero Section',
-  quicknav: 'Quick Navigation Cards',
   updates: 'Live Updates',
-  partners: 'Partners & Sponsors',
-  association: 'About the Association',
-  wushu: 'About Wushu',
-  members: 'Association Members',
   testimonials: 'Testimonials',
-  directory: 'Dojo Directory',
-  photos: 'Dojo Photos',
-  map: 'Dojo Maps',
-  records: 'Achievement Records',
+  partners: 'Partners & Sponsors',
+  association: 'Association',
+  objectives: 'Objectives',
+  history: 'History Timeline',
+  wushu: 'Wushu',
+  members: 'Members',
+  recognitions: 'Recognitions',
+  directory: 'Directory',
+  photos: 'Photos',
+  map: 'Map',
+  records: 'Records',
   medal_stats: 'Medal Statistics',
-  recognitions: 'Association Recognitions',
-  articles: 'News Articles',
-  announcements: 'News Announcements',
-  media: 'News Media',
+  articles: 'Articles',
+  announcements: 'Announcements',
+  media: 'Media',
   sub_events: 'Sub-Events',
-  calendar: 'Events Calendar',
-  albums: 'Photo Albums',
+  calendar: 'Calendar',
+  albums: 'Albums',
   album_media: 'Album Media',
   videos: 'Videos',
-  information: 'Contact Information',
-  address_map: 'Contact Address & Map',
+  information: 'Information',
+  address_map: 'Address & Map',
   social_links: 'Social Links',
-  form_config: 'Contact Form Configuration',
-  enquiries: 'Visitor Enquiries',
-  questions: 'FAQs',
-  visitor_questions: 'Visitor-Submitted Questions',
+  form_config: 'Form Configuration',
+  enquiries: 'Enquiries',
+  questions: 'Questions',
+  visitor_questions: 'Visitor Questions',
   navbar: 'Navbar',
   association_identity: 'Association Identity',
   footer: 'Footer',
-  dropdowns: 'Global Dropdowns',
+  page_intros: 'Page Intros',
+  dropdowns: 'Dropdowns',
 };
 
-const SECTION_ORDER: Record<string, number> = {
-  home: 0,
-  about: 1,
-  dojos: 2,
-  achievements: 3,
-  news: 4,
-  events: 5,
-  gallery: 6,
-  contact: 7,
-  faqs: 8,
-  global: 9,
-};
+const SECTION_ORDER = Object.keys(SECTION_LABELS);
+const ACTION_ORDER = ['view', 'create', 'edit', 'hide', 'delete'];
 
 function humanize(value: string): string {
   return value.replace(/[_]+/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
-function sectionOf(id: string): string {
-  return id.split('.')[0] ?? '';
+function scopeOf(id: string): string {
+  return id.slice(0, id.lastIndexOf('.'));
 }
 
-function resourceOf(id: string): string {
-  const parts = id.split('.');
-  return parts.length > 1 ? (parts[1] ?? '') : '';
+function sectionOf(scope: string): string {
+  return scope.split('_', 1)[0] ?? scope;
 }
 
-function actionOf(id: string): string {
-  return id.split('.').pop() ?? '';
-}
-
-export function resourceLabelFor(id: string): string {
-  const resource = resourceOf(id);
+function resourceTitle(scope: string): string {
+  const resource = scope.split('_').slice(1).join('_') || scope;
   return RESOURCE_LABELS[resource] ?? humanize(resource);
 }
 
-export function formatPermissionTitle(item: PermissionInventoryItem): string {
-  const action = actionOf(item.id);
-  const cleaned = item.title
-    .replace(new RegExp(`\\b${action}\\b$`, 'i'), '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return humanize(cleaned.replace(/^./, (char: string) => char.toLowerCase())) || item.title;
+function actionOf(item: PermissionInventoryItem): string {
+  return item.id.slice(item.id.lastIndexOf('.') + 1);
 }
 
-export function describePermission(item: PermissionInventoryItem): string {
-  const action = actionOf(item.id);
-  return `Permission to ${action} ${resourceLabelFor(item.id).toLowerCase()}.`;
-}
+export function buildSections(items: PermissionInventoryItem[]): PermissionSection[] {
+  const sections = new Map<string, PermissionSection>();
 
-export function buildCategories(items: PermissionInventoryItem[]): PermissionCategory[] {
-  const grouped = new Map<string, PermissionCategory>();
   for (const item of items) {
-    const section = sectionOf(item.id);
-    const resource = resourceOf(item.id);
-    const key = `${section}::${resource}`;
-    const existing = grouped.get(key);
-    if (existing) {
-      existing.items.push(item);
-      continue;
+    const scope = scopeOf(item.id);
+    const sectionKey = sectionOf(scope);
+    const groupKey = scope;
+    let section = sections.get(sectionKey);
+
+    if (!section) {
+      section = {
+        key: sectionKey,
+        title: SECTION_LABELS[sectionKey] ?? humanize(sectionKey),
+        groups: [],
+      };
+      sections.set(sectionKey, section);
     }
-    grouped.set(key, {
-      key,
-      sectionLabel: SECTION_LABELS[section] ?? humanize(section),
-      title: RESOURCE_LABELS[resource] ?? humanize(resource),
-      items: [item],
-    });
+
+    let group = section.groups.find((candidate) => candidate.key === groupKey);
+    if (!group) {
+      group = { key: groupKey, title: resourceTitle(scope), items: [] };
+      section.groups.push(group);
+    }
+    group.items.push(item);
   }
 
-  return [...grouped.values()].sort((a, b) => {
-    const sectionDiff =
-      (SECTION_ORDER[sectionOf(a.items[0]?.id ?? '')] ?? 99) -
-      (SECTION_ORDER[sectionOf(b.items[0]?.id ?? '')] ?? 99);
-    if (sectionDiff !== 0) return sectionDiff;
-    return a.title.localeCompare(b.title);
-  });
+  return [...sections.values()]
+    .sort(
+      (a, b) =>
+        (SECTION_ORDER.indexOf(a.key) === -1
+          ? SECTION_ORDER.length
+          : SECTION_ORDER.indexOf(a.key)) -
+        (SECTION_ORDER.indexOf(b.key) === -1 ? SECTION_ORDER.length : SECTION_ORDER.indexOf(b.key)),
+    )
+    .map((section) => ({
+      ...section,
+      groups: section.groups
+        .sort((a, b) => a.key.localeCompare(b.key))
+        .map((group) => ({
+          ...group,
+          items: group.items.sort((a, b) => {
+            const actionA = actionOf(a);
+            const actionB = actionOf(b);
+            const orderA = ACTION_ORDER.indexOf(actionA);
+            const orderB = ACTION_ORDER.indexOf(actionB);
+            return (
+              (orderA === -1 ? ACTION_ORDER.length : orderA) -
+              (orderB === -1 ? ACTION_ORDER.length : orderB)
+            );
+          }),
+        })),
+    }));
+}
+
+export function formatPermissionAction(item: PermissionInventoryItem): string {
+  return humanize(actionOf(item));
 }

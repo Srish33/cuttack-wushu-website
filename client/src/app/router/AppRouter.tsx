@@ -55,9 +55,6 @@ const UsersPage = lazy(() => import('../../modules/association-admin/pages/Users
 const RolesPermissionsPage = lazy(
   () => import('../../modules/association-admin/pages/RolesPermissionsPage'),
 );
-const PermissionManagementPage = lazy(
-  () => import('../../modules/association-admin/pages/PermissionManagementPage'),
-);
 const ActivityLogPage = lazy(() => import('../../modules/association-admin/pages/ActivityLogPage'));
 const AccountPage = lazy(() => import('../../modules/association-admin/pages/AccountPage'));
 
@@ -81,7 +78,7 @@ export function AppRouter() {
                 <Route path="/admin/account" element={<AccountPage />} />
                 <Route path="/admin/users" element={<UsersPage />} />
                 <Route path="/admin/roles" element={<RolesPermissionsPage />} />
-                <Route path="/admin/permissions" element={<PermissionManagementPage />} />
+                <Route path="/admin/permissions" element={<Navigate to="/admin/roles" replace />} />
                 <Route path="/admin/audit" element={<ActivityLogPage />} />
                 <Route path="/admin/home" element={<HomeCmsPage />} />
                 <Route path="/admin/about" element={<AboutCmsPage />} />
