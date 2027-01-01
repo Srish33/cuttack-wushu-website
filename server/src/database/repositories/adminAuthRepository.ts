@@ -9,6 +9,8 @@ export interface AdminUserRecord {
   fullName: string;
   email: string;
   role: AdminUserRole;
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   isActive: boolean;
   registrationStatus: 'pending' | 'approved' | 'rejected';

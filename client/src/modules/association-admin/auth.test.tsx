@@ -176,7 +176,7 @@ describe('Admin authentication UI', () => {
     });
 
     renderAuthRoutes(ROUTES.ADMIN_LOGIN);
-    await screen.findByRole('heading', { name: 'Admin Login' });
+    await screen.findByRole('heading', { name: 'Admin Sign In' });
     expect(
       await screen.findByRole('link', { name: 'Create a platform administrator account' }),
     ).toHaveAttribute('href', ROUTES.ADMIN_REGISTER);
@@ -188,7 +188,7 @@ describe('Admin authentication UI', () => {
     );
 
     renderAuthRoutes(ROUTES.ADMIN_HOME);
-    expect(await screen.findByRole('heading', { name: 'Admin Login' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Admin Sign In' })).toBeInTheDocument();
   });
 
   it('validates login inputs, toggles password visibility, and signs in', async () => {
@@ -205,7 +205,7 @@ describe('Admin authentication UI', () => {
     });
 
     renderAuthRoutes(ROUTES.ADMIN_LOGIN);
-    await screen.findByRole('heading', { name: 'Admin Login' });
+    await screen.findByRole('heading', { name: 'Admin Sign In' });
 
     const passwordInput = screen.getByLabelText('Password') as HTMLInputElement;
     expect(passwordInput.type).toBe('password');
@@ -244,7 +244,7 @@ describe('Admin authentication UI', () => {
     });
 
     renderAuthRoutes(ROUTES.ADMIN_LOGIN);
-    await screen.findByRole('heading', { name: 'Admin Login' });
+    await screen.findByRole('heading', { name: 'Admin Sign In' });
     await user.type(screen.getByLabelText('Email address'), 'admin@cdwa-test.org');
     await user.type(screen.getByLabelText('Password'), 'WrongPassword123!');
     await user.click(screen.getByRole('button', { name: 'Sign In' }));
