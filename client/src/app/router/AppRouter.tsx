@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { LoadingState } from '../../shared/components/LoadingState';
 import { ROUTES } from '../../shared/constants/routes';
 import { ProtectedRoute } from '../../modules/association-admin/components/ProtectedRoute';
+import { AdminLayout } from '../../modules/association-admin/layouts/AdminLayout';
 import { AuthProvider } from '../../modules/association-admin/providers/AuthProvider';
 
 const HomePage = lazy(() => import('../../modules/visitor/pages/HomePage'));
@@ -32,9 +33,6 @@ const ForgotPasswordPage = lazy(
 const ResetPasswordPage = lazy(
   () => import('../../modules/association-admin/pages/ResetPasswordPage'),
 );
-const AdminAuthenticatedPage = lazy(
-  () => import('../../modules/association-admin/pages/AdminAuthenticatedPage'),
-);
 const FaqModerationPage = lazy(
   () => import('../../modules/association-admin/pages/FaqModerationPage'),
 );
@@ -52,6 +50,16 @@ const AchievementsCmsPage = lazy(
 const NewsCmsPage = lazy(() => import('../../modules/association-admin/pages/NewsCmsPage'));
 const EventsCmsPage = lazy(() => import('../../modules/association-admin/pages/EventsCmsPage'));
 const GalleryCmsPage = lazy(() => import('../../modules/association-admin/pages/GalleryCmsPage'));
+const DashboardPage = lazy(() => import('../../modules/association-admin/pages/DashboardPage'));
+const UsersPage = lazy(() => import('../../modules/association-admin/pages/UsersPage'));
+const RolesPermissionsPage = lazy(
+  () => import('../../modules/association-admin/pages/RolesPermissionsPage'),
+);
+const PermissionManagementPage = lazy(
+  () => import('../../modules/association-admin/pages/PermissionManagementPage'),
+);
+const ActivityLogPage = lazy(() => import('../../modules/association-admin/pages/ActivityLogPage'));
+const AccountPage = lazy(() => import('../../modules/association-admin/pages/AccountPage'));
 
 export function AppRouter() {
   return (
@@ -61,20 +69,31 @@ export function AppRouter() {
           <Routes>
             <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLoginPage />} />
             <Route path="/admin/register" element={<RegisterPage />} />
-            <Route path="/admin/settings" element={<SettingsPage />} />
             <Route path={ROUTES.ADMIN_FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
             <Route path={ROUTES.ADMIN_RESET_PASSWORD} element={<ResetPasswordPage />} />
             <Route element={<ProtectedRoute />}>
-              <Route path={ROUTES.ADMIN_HOME} element={<AdminAuthenticatedPage />} />
-              <Route path="/admin/home" element={<HomeCmsPage />} />
-              <Route path="/admin/about" element={<AboutCmsPage />} />
-              <Route path="/admin/dojos" element={<DojosCmsPage />} />
-              <Route path="/admin/achievements" element={<AchievementsCmsPage />} />
-              <Route path="/admin/news" element={<NewsCmsPage />} />
-              <Route path="/admin/events" element={<EventsCmsPage />} />
-              <Route path="/admin/gallery" element={<GalleryCmsPage />} />
-              <Route path="/admin/contact" element={<ContactEnquiriesPage />} />
-              <Route path="/admin/faqs" element={<FaqModerationPage />} />
+              <Route
+                path={ROUTES.ADMIN_HOME}
+                element={<Navigate to="/admin/dashboard" replace />}
+              />
+              <Route element={<AdminLayout />}>
+                <Route path="/admin/dashboard" element={<DashboardPage />} />
+                <Route path="/admin/account" element={<AccountPage />} />
+                <Route path="/admin/users" element={<UsersPage />} />
+                <Route path="/admin/roles" element={<RolesPermissionsPage />} />
+                <Route path="/admin/permissions" element={<PermissionManagementPage />} />
+                <Route path="/admin/audit" element={<ActivityLogPage />} />
+                <Route path="/admin/home" element={<HomeCmsPage />} />
+                <Route path="/admin/about" element={<AboutCmsPage />} />
+                <Route path="/admin/dojos" element={<DojosCmsPage />} />
+                <Route path="/admin/achievements" element={<AchievementsCmsPage />} />
+                <Route path="/admin/news" element={<NewsCmsPage />} />
+                <Route path="/admin/events" element={<EventsCmsPage />} />
+                <Route path="/admin/gallery" element={<GalleryCmsPage />} />
+                <Route path="/admin/contact" element={<ContactEnquiriesPage />} />
+                <Route path="/admin/faqs" element={<FaqModerationPage />} />
+                <Route path="/admin/settings" element={<SettingsPage />} />
+              </Route>
             </Route>
             <Route element={<PublicLayout />}>
               <Route path={ROUTES.HOME} element={<HomePage />} />

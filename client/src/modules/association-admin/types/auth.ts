@@ -5,6 +5,8 @@ export interface AdminUser {
   fullName: string;
   email: string;
   role: AdminRole;
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   lastLoginAt: string | null;
 }
