@@ -15,8 +15,7 @@ export const AUTH_CONTENT = {
   login: {
     eyebrow: 'Official Admin Portal',
     title: 'Admin Login',
-    subtitle:
-      'Sign in with your authorized credentials to access your account.',
+    subtitle: 'Sign in with your authorized credentials to access your account.',
     emailLabel: 'Email address',
     emailPlaceholder: 'admin@example.com',
     passwordLabel: 'Password',
@@ -32,8 +31,7 @@ export const AUTH_CONTENT = {
   forgotPassword: {
     eyebrow: 'Account Recovery',
     title: 'Forgot Password',
-    subtitle:
-      'Enter your registered email address to get a password reset link.',
+    subtitle: 'Enter your registered email address to get a password reset link.',
     emailLabel: 'Email address',
     emailPlaceholder: 'admin@example.org',
     submitLabel: 'Send Reset Link',
