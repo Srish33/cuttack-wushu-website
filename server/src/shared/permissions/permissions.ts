@@ -135,6 +135,7 @@ export const PERMISSIONS = {
 } as const;
 
 export type PermissionIdentifier = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+export type UserRole = 'association_admin';
 
 export function hasPermission(
   grantedPermissions: readonly string[] | undefined,

@@ -32,6 +32,7 @@ export type {
   HomeHeroContent,
   HomeHighlightsContent,
   HomeWushuContent,
+  PartnerItemContent,
   TestimonialItemContent,
 } from './home';
 export type { NewsArticle, OfficialAnnouncement } from './news';
