@@ -1,4 +1,4 @@
-import type { PageHeroContent, PageIntroContent } from './content';
+import type { PageHeroContent, PageIntroContent } from './shared';
 
 export interface DojosPageContent {
   hero: PageHeroContent;

@@ -27,7 +27,13 @@ export function errorHandler(
     return;
   }
 
-  const message = err instanceof Error ? err.message : 'Unexpected server error';
+  // Unexpected errors may leak internals, so log the real error server-side
+  // and only expose its message outside production.
+  console.error(err);
+  const message =
+    process.env.NODE_ENV !== 'production' && err instanceof Error
+      ? err.message
+      : 'Something went wrong';
   res.status(500).json({
     error: {
       code: 'INTERNAL_ERROR',

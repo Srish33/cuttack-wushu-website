@@ -68,6 +68,7 @@ export function MembersSection({ content }: { content: MembersContent }) {
           <h2 className="font-headline text-display-lg-mobile uppercase text-primary md:text-display-lg">
             {content.heading}
           </h2>
+          <p className="mt-3 max-w-3xl text-body-md text-secondary">{content.demoNote}</p>
 
           <div className="mt-10" aria-label="Association hierarchy chart">
             {levels.map((levelMembers, levelIndex) => (
@@ -191,6 +192,9 @@ export function MembersSection({ content }: { content: MembersContent }) {
               </a>
             </p>
           </div>
+          <p className="mt-4 border-t border-default pt-3 font-label text-label-sm text-secondary">
+            {content.demoNote}
+          </p>
         </ModalDialog>
       )}
     </>

@@ -5,6 +5,8 @@ import { Schema, model, type InferSchemaType } from 'mongoose';
  * Strictly uses the approved 'association_admin' role; authorization always
  * evaluates individual PermissionIdentifier values, never role names.
  */
+export type AdminUserRole = 'association_admin';
+
 const adminUserSchema = new Schema(
   {
     fullName: { type: String, required: true, trim: true, maxlength: 100 },

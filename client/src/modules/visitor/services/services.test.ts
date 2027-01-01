@@ -8,8 +8,10 @@ import { getNewsArticleBySlug, listAnnouncements, listNews } from './newsService
 import {
   getAboutContent,
   getContactContent,
+  getFooterContent,
   getGalleryContent,
   getHomeContent,
+  getSiteIdentityContent,
   submitEnquiry,
 } from './siteContentService';
 
@@ -80,8 +82,25 @@ describe('visitor services', () => {
   it('returns each site-content area and submits an enquiry', async () => {
     expect((await getHomeContent()).hero.title).toBe('Discipline in motion');
     expect((await getAboutContent()).intro.title).toBe('About Us');
-    expect((await getContactContent()).secretary.phoneLabel).toBe('+91 89085 17326');
+    expect((await getContactContent()).secretary.phoneLabel).toBe('+91 90000 00006');
     expect((await getGalleryContent()).intro.title).toBe('Gallery');
+    const identity = await getSiteIdentityContent();
+    expect(identity.logo.src).toBe('/assets/images/logo/cdwa-crest-logo.webp');
+    expect(identity.logo.width).toBe(96);
+    expect(identity.associationName).toBe('Cuttack District Wushu Association');
+    expect(identity.shortName).toBe('CDWA');
+    const footer = await getFooterContent();
+    expect(footer.exploreHeading).toBe('Explore');
+    expect(footer.exploreLinks.map((link) => link.href)).toContain('/about');
+    expect(footer.contactHeading).toBe('Get in touch');
+    expect(footer.contactLinkHref).toBe('/contact');
+    expect(footer.socialHeading).toBe('Social media');
+    expect(footer.socialLinks.map((link) => link.label)).toEqual([
+      'Instagram',
+      'Facebook',
+      'X',
+      'YouTube',
+    ]);
     await expect(
       submitEnquiry({
         name: 'Visitor',

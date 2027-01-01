@@ -1,8 +1,9 @@
 /**
- * Strictly two user roles are approved for the CDWA website.
- * Feature code must evaluate PermissionIdentifier values rather than role names.
+ * A platform admin can do everything (holds every permission below).
+ * Association admins can create custom-named roles; a role is data — a
+ * name plus a list of these permission names. Code checks permissions
+ * only, never role names.
  */
-export type UserRole = 'visitor' | 'association_admin';
 
 export const PERMISSIONS = {
   HOME_HERO_VIEW: 'home_hero.view',

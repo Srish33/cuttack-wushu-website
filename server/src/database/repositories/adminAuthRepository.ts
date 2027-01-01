@@ -1,17 +1,14 @@
 import type { Types } from 'mongoose';
 import { AdminSessionModel } from '../models/AdminSession.js';
-import { AdminUserModel } from '../models/AdminUser.js';
+import { AdminUserModel, type AdminUserRole } from '../models/AdminUser.js';
 import { AuthAuditLogModel, type AuthAuditEvent } from '../models/AuthAuditLog.js';
 import { PasswordResetTokenModel } from '../models/PasswordResetToken.js';
-import type { UserRole } from '../../shared/permissions/permissions.js';
 
 export interface AdminUserRecord {
   id: string;
   fullName: string;
   email: string;
-  role: UserRole;
-  roleId: string | null;
-  roleName: string;
+  role: AdminUserRole;
   permissions: string[];
   isActive: boolean;
   registrationStatus: 'pending' | 'approved' | 'rejected';

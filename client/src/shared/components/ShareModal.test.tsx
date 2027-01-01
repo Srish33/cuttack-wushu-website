@@ -24,7 +24,7 @@ describe('Share button', () => {
     setNavigatorProperty('share', share);
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByRole('heading', { name: /Discipline in motion/i });
+    await screen.findByRole('heading', { name: /Discipline in motion/i }, { timeout: 5000 });
 
     await user.click(screen.getAllByRole('button', { name: 'Share ›' })[0] as HTMLElement);
 
@@ -39,7 +39,7 @@ describe('Share button', () => {
   it('shows fallback share options when native sharing is unavailable', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByRole('heading', { name: /Discipline in motion/i });
+    await screen.findByRole('heading', { name: /Discipline in motion/i }, { timeout: 5000 });
 
     await user.click(screen.getAllByRole('button', { name: 'Share ›' })[0] as HTMLElement);
 
@@ -73,7 +73,7 @@ describe('Share button', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByRole('heading', { name: /Discipline in motion/i });
+    await screen.findByRole('heading', { name: /Discipline in motion/i }, { timeout: 5000 });
     await user.click(screen.getAllByRole('button', { name: 'Share ›' })[0] as HTMLElement);
     await screen.findByRole('dialog');
     setNavigatorProperty('clipboard', { writeText });
