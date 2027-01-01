@@ -32,6 +32,11 @@ export interface HomeWushuContent {
   exploreHref: string;
 }
 
+export interface PartnerItemContent {
+  name: string;
+  image: string;
+}
+
 export interface HomeDojosIntroContent {
   title: string;
   description: string;
@@ -104,7 +109,7 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    image: { src: string; width: number; height: number; alt: string };
+    items: PartnerItemContent[];
   };
 }
 
