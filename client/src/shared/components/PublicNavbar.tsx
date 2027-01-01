@@ -4,6 +4,7 @@ import { useTheme } from '../../app/providers/ThemeContext';
 import { getSiteIdentityContent } from '../../modules/visitor/services/siteContentService';
 import type { SiteIdentityContent } from '../../modules/visitor/types/siteIdentity';
 import { ShareModal } from './ShareModal';
+import { ADMIN_NAV_LABEL, ROUTES } from '../constants/routes';
 import { sharePageNative } from '../utils/sharePage';
 
 const links: [string, string][] = [
@@ -127,7 +128,7 @@ export function PublicNavbar() {
               </div>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
@@ -147,6 +148,17 @@ export function PublicNavbar() {
             >
               Share ›
             </button>
+            <Link
+              to={ROUTES.ADMIN_LOGIN}
+              aria-label={ADMIN_NAV_LABEL}
+              title={ADMIN_NAV_LABEL}
+              className="hidden h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded border border-amber/50 bg-raised-surface px-3 font-label text-label-lg text-amber transition-colors duration-state-change hover:border-amber hover:bg-raised-hover hover:text-white sm:inline-flex"
+            >
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                login
+              </span>
+              <span className="lg:hidden xl:inline">{ADMIN_NAV_LABEL}</span>
+            </Link>
             <button
               type="button"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -187,6 +199,16 @@ export function PublicNavbar() {
             >
               Share ›
             </button>
+            <Link
+              to={ROUTES.ADMIN_LOGIN}
+              onClick={() => setMenuOpen(false)}
+              className="col-span-2 mt-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded border border-amber/50 bg-raised-surface px-4 py-2 font-label text-label-lg text-amber transition-colors duration-state-change hover:border-amber hover:bg-raised-hover hover:text-white sm:col-span-3"
+            >
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                login
+              </span>
+              {ADMIN_NAV_LABEL}
+            </Link>
           </div>
         </nav>
       </header>

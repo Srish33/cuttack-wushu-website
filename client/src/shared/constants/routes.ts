@@ -15,4 +15,10 @@ export const ROUTES = {
   GALLERY_VIDEO_VIEW: '/gallery/videos/:slug',
   CONTACT: '/contact',
   FAQS: '/faqs',
+  ADMIN_LOGIN: '/admin/login',
+  ADMIN_FORGOT_PASSWORD: '/admin/forgot-password',
+  ADMIN_RESET_PASSWORD: '/admin/reset-password',
+  ADMIN_HOME: '/admin',
 } as const;
+
+export const ADMIN_NAV_LABEL = 'Admin Login';

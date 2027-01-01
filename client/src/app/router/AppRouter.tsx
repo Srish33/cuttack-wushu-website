@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { LoadingState } from '../../shared/components/LoadingState';
 import { ROUTES } from '../../shared/constants/routes';
+import { ProtectedRoute } from '../../modules/association-admin/components/ProtectedRoute';
+import { AuthProvider } from '../../modules/association-admin/providers/AuthProvider';
 
 const HomePage = lazy(() => import('../../modules/visitor/pages/HomePage'));
 const AboutPage = lazy(() => import('../../modules/visitor/pages/AboutPage'));
@@ -23,33 +25,51 @@ const VideoDetailsPage = lazy(() => import('../../modules/visitor/pages/VideoDet
 const ContactPage = lazy(() => import('../../modules/visitor/pages/ContactPage'));
 const FaqsPage = lazy(() => import('../../modules/visitor/pages/FaqsPage'));
 const NotFoundPage = lazy(() => import('../../modules/visitor/pages/NotFoundPage'));
+const AdminLoginPage = lazy(() => import('../../modules/association-admin/pages/AdminLoginPage'));
+const ForgotPasswordPage = lazy(
+  () => import('../../modules/association-admin/pages/ForgotPasswordPage'),
+);
+const ResetPasswordPage = lazy(
+  () => import('../../modules/association-admin/pages/ResetPasswordPage'),
+);
+const AdminAuthenticatedPage = lazy(
+  () => import('../../modules/association-admin/pages/AdminAuthenticatedPage'),
+);
 
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<LoadingState label="Loading page" />}>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route path={ROUTES.HOME} element={<HomePage />} />
-            <Route path={ROUTES.ABOUT} element={<AboutPage />} />
-            <Route path={ROUTES.DOJOS} element={<DojosPage />} />
-            <Route path={ROUTES.DOJO_DETAILS} element={<DojoDetailsPage />} />
-            <Route path={ROUTES.ACHIEVEMENTS} element={<AchievementsPage />} />
-            <Route path={ROUTES.ACHIEVEMENT_DETAILS} element={<AchievementDetailsPage />} />
-            <Route path={ROUTES.NEWS} element={<NewsPage />} />
-            <Route path={ROUTES.NEWS_DETAILS} element={<NewsDetailsPage />} />
-            <Route path={ROUTES.EVENTS} element={<EventsPage />} />
-            <Route path={ROUTES.EVENT_DETAILS} element={<EventDetailsPage />} />
-            <Route path={ROUTES.SUB_EVENT_DETAILS} element={<SubEventDetailsPage />} />
-            <Route path={ROUTES.GALLERY} element={<GalleryPage />} />
-            <Route path={ROUTES.GALLERY_ALBUM_DETAILS} element={<AlbumDetailsPage />} />
-            <Route path={ROUTES.GALLERY_VIDEO_VIEW} element={<VideoDetailsPage />} />
-            <Route path={ROUTES.CONTACT} element={<ContactPage />} />
-            <Route path={ROUTES.FAQS} element={<FaqsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <AuthProvider>
+        <Suspense fallback={<LoadingState label="Loading page" />}>
+          <Routes>
+            <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLoginPage />} />
+            <Route path={ROUTES.ADMIN_FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+            <Route path={ROUTES.ADMIN_RESET_PASSWORD} element={<ResetPasswordPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path={ROUTES.ADMIN_HOME} element={<AdminAuthenticatedPage />} />
+            </Route>
+            <Route element={<PublicLayout />}>
+              <Route path={ROUTES.HOME} element={<HomePage />} />
+              <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+              <Route path={ROUTES.DOJOS} element={<DojosPage />} />
+              <Route path={ROUTES.DOJO_DETAILS} element={<DojoDetailsPage />} />
+              <Route path={ROUTES.ACHIEVEMENTS} element={<AchievementsPage />} />
+              <Route path={ROUTES.ACHIEVEMENT_DETAILS} element={<AchievementDetailsPage />} />
+              <Route path={ROUTES.NEWS} element={<NewsPage />} />
+              <Route path={ROUTES.NEWS_DETAILS} element={<NewsDetailsPage />} />
+              <Route path={ROUTES.EVENTS} element={<EventsPage />} />
+              <Route path={ROUTES.EVENT_DETAILS} element={<EventDetailsPage />} />
+              <Route path={ROUTES.SUB_EVENT_DETAILS} element={<SubEventDetailsPage />} />
+              <Route path={ROUTES.GALLERY} element={<GalleryPage />} />
+              <Route path={ROUTES.GALLERY_ALBUM_DETAILS} element={<AlbumDetailsPage />} />
+              <Route path={ROUTES.GALLERY_VIDEO_VIEW} element={<VideoDetailsPage />} />
+              <Route path={ROUTES.CONTACT} element={<ContactPage />} />
+              <Route path={ROUTES.FAQS} element={<FaqsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
