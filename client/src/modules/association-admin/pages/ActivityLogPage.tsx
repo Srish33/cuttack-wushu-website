@@ -9,6 +9,9 @@ export default function ActivityLogPage() {
   const [action, setAction] = useState('');
   const [targetType, setTargetType] = useState('');
   const [q, setQ] = useState('');
+  const [adminId, setAdminId] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [selected, setSelected] = useState<AuditLogItem | null>(null);
 
   async function load() {
@@ -17,6 +20,9 @@ export default function ActivityLogPage() {
       limit: 20,
       action: action || undefined,
       targetType: targetType || undefined,
+      adminId: adminId || undefined,
+      from: from || undefined,
+      to: to || undefined,
       q: q || undefined,
     });
     setItems(res.items);
@@ -30,6 +36,9 @@ export default function ActivityLogPage() {
       limit: 20,
       action: action || undefined,
       targetType: targetType || undefined,
+      adminId: adminId || undefined,
+      from: from || undefined,
+      to: to || undefined,
       q: q || undefined,
     })
       .then((res) => {
@@ -41,7 +50,9 @@ export default function ActivityLogPage() {
     return () => {
       cancelled = true;
     };
-  }, [page, action, targetType, q]);
+  }, [page, action, targetType, adminId, from, to, q]);
+
+  const pageCount = Math.max(1, Math.ceil(total / 20));
 
   return (
     <div className="space-y-6">
@@ -65,6 +76,31 @@ export default function ActivityLogPage() {
           onChange={(e) => setQ(e.target.value)}
           className="rounded border border-default bg-input p-2"
         />
+        <input
+          type="text"
+          placeholder="Administrator ID"
+          value={adminId}
+          onChange={(e) => setAdminId(e.target.value)}
+          className="rounded border border-default bg-input p-2"
+        />
+        <label className="flex items-center gap-2 text-body-sm text-secondary">
+          From
+          <input
+            type="date"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+            className="rounded border border-default bg-input p-2"
+          />
+        </label>
+        <label className="flex items-center gap-2 text-body-sm text-secondary">
+          To
+          <input
+            type="date"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+            className="rounded border border-default bg-input p-2"
+          />
+        </label>
         <button
           type="button"
           onClick={() => {
@@ -99,7 +135,30 @@ export default function ActivityLogPage() {
           </li>
         ))}
       </ul>
-      <p className="text-body-sm text-secondary">Total: {total}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-body-sm text-secondary">Total: {total}</p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            className="rounded border border-default px-3 py-1 text-sm disabled:opacity-50"
+          >
+            Previous
+          </button>
+          <span className="text-body-sm text-secondary">
+            Page {page} of {pageCount}
+          </span>
+          <button
+            type="button"
+            disabled={page >= pageCount}
+            onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+            className="rounded border border-default px-3 py-1 text-sm disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      </div>
       {selected ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
@@ -110,9 +169,29 @@ export default function ActivityLogPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-title text-title-sm text-primary">Audit Detail</h2>
-            <pre className="mt-2 max-h-80 overflow-auto text-xs">
-              {JSON.stringify(selected, null, 2)}
-            </pre>
+            <dl className="mt-3 grid gap-2 text-sm">
+              <div className="grid grid-cols-[120px_1fr] gap-2">
+                <dt className="text-secondary">Action</dt>
+                <dd className="font-medium text-primary">{selected.action}</dd>
+              </div>
+              <div className="grid grid-cols-[120px_1fr] gap-2">
+                <dt className="text-secondary">Administrator</dt>
+                <dd className="break-all text-primary">{selected.actorName}</dd>
+              </div>
+              <div className="grid grid-cols-[120px_1fr] gap-2">
+                <dt className="text-secondary">Affected item</dt>
+                <dd className="break-all text-primary">
+                  {selected.targetType}
+                  {selected.targetId ? ` · ${selected.targetId}` : ''}
+                </dd>
+              </div>
+              <div className="grid grid-cols-[120px_1fr] gap-2">
+                <dt className="text-secondary">Timestamp</dt>
+                <dd className="text-primary">
+                  {selected.createdAt ? new Date(selected.createdAt).toLocaleString() : 'Unknown'}
+                </dd>
+              </div>
+            </dl>
             <button
               type="button"
               onClick={() => setSelected(null)}

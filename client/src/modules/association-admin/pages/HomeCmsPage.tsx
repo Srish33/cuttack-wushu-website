@@ -16,12 +16,18 @@ export default function HomeCmsPage() {
   const { hasPermission } = useAuth();
   const { showToast } = useToast();
   const [hero, setHero] = useState<HeroContent>({ title: '', description: '', image: '' });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetch('/api/v1/content/home', { credentials: 'include' })
       .then((r) => r.json())
       .then((data: HomeContent) => setHero(data.hero))
-      .catch(() => showToast('Failed to load home content.', 'error'));
+      .catch(() => {
+        setError('Failed to load home content.');
+        showToast('Failed to load home content.', 'error');
+      })
+      .finally(() => setLoading(false));
   }, [showToast]);
 
   async function save() {
@@ -39,6 +45,8 @@ export default function HomeCmsPage() {
   }
 
   if (!hasPermission('home_hero.edit')) return <p>Access denied</p>;
+  if (loading) return <p className="text-secondary">Loading home content…</p>;
+  if (error) return <p className="text-form-error">{error}</p>;
 
   return (
     <div className="space-y-4">
@@ -49,6 +57,7 @@ export default function HomeCmsPage() {
           className="block w-full rounded border border-default bg-input p-2"
           value={hero.title}
           onChange={(e) => setHero({ ...hero, title: e.target.value })}
+          maxLength={120}
         />
       </label>
       <label className="block">
@@ -57,6 +66,7 @@ export default function HomeCmsPage() {
           className="block w-full rounded border border-default bg-input p-2"
           value={hero.description}
           onChange={(e) => setHero({ ...hero, description: e.target.value })}
+          maxLength={500}
         />
       </label>
       <label className="block">
@@ -65,8 +75,16 @@ export default function HomeCmsPage() {
           className="block w-full rounded border border-default bg-input p-2"
           value={hero.image}
           onChange={(e) => setHero({ ...hero, image: e.target.value })}
+          maxLength={500}
         />
       </label>
+      {hero.image ? (
+        <img
+          src={hero.image}
+          alt="Home hero preview"
+          className="h-48 w-full rounded border border-default object-cover"
+        />
+      ) : null}
       <button
         type="button"
         onClick={() => void save()}

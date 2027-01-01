@@ -7,7 +7,16 @@ type PublicRecord = Record<string, unknown>;
 const ACTIVE_FILTER = { isActive: { $ne: false } };
 
 export async function listEvents(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await EventModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { title: { $regex: escaped, $options: 'i' } },
+      { category: { $regex: escaped, $options: 'i' } },
+      { venue: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await EventModel.find(filter)
     .sort({ date: 1 })
     .skip(pagination.skip)
     .limit(pagination.limit)

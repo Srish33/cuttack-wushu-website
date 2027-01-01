@@ -14,6 +14,7 @@ import {
 import { parsePagination } from '../../database/repositories/pagination.js';
 import { NotFoundError, AppError } from '../../shared/errors/AppError.js';
 import { z } from 'zod';
+import { cmsRecordSchema } from '../content/cms.schemas.js';
 
 const router = Router();
 
@@ -23,7 +24,7 @@ function setCacheHeader(res: Response): void {
 
 function parseContentBody(body: unknown): { slug: string; content: Record<string, unknown> } {
   const parsed = z
-    .object({ slug: z.string().optional(), content: z.any() })
+    .object({ slug: z.string().optional(), content: cmsRecordSchema })
     .passthrough()
     .parse(body);
   const content = parsed.content && typeof parsed.content === 'object' ? parsed.content : {};

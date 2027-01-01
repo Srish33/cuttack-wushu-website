@@ -7,7 +7,15 @@ type PublicRecord = Record<string, unknown>;
 const ACTIVE_FILTER = { isActive: { $ne: false } };
 
 export async function listAlbums(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await AlbumModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { title: { $regex: escaped, $options: 'i' } },
+      { description: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await AlbumModel.find(filter)
     .skip(pagination.skip)
     .limit(pagination.limit)
     .lean();
@@ -20,7 +28,15 @@ export async function getAlbumBySlug(slug: string): Promise<PublicRecord | null>
 }
 
 export async function listVideos(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await VideoModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { title: { $regex: escaped, $options: 'i' } },
+      { description: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await VideoModel.find(filter)
     .skip(pagination.skip)
     .limit(pagination.limit)
     .lean();

@@ -7,7 +7,16 @@ type PublicRecord = Record<string, unknown>;
 const ACTIVE_FILTER = { isActive: { $ne: false } };
 
 export async function listDojos(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await DojoModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { name: { $regex: escaped, $options: 'i' } },
+      { location: { $regex: escaped, $options: 'i' } },
+      { address: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await DojoModel.find(filter)
     .skip(pagination.skip)
     .limit(pagination.limit)
     .lean();

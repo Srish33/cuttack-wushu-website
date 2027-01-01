@@ -12,12 +12,18 @@ export default function AboutCmsPage() {
   const [content, setContent] = useState<AboutContent>({
     association: { heading: '', history: '', mission: '', vision: '' },
   });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetch('/api/v1/content/about', { credentials: 'include' })
       .then((r) => r.json())
       .then((data: AboutContent) => setContent(data))
-      .catch(() => showToast('Failed to load about content.', 'error'));
+      .catch(() => {
+        setError('Failed to load about content.');
+        showToast('Failed to load about content.', 'error');
+      })
+      .finally(() => setLoading(false));
   }, [showToast]);
 
   async function save() {
@@ -35,6 +41,8 @@ export default function AboutCmsPage() {
   }
 
   if (!hasPermission('about_association.edit')) return <p>Access denied</p>;
+  if (loading) return <p className="text-secondary">Loading about content…</p>;
+  if (error) return <p className="text-form-error">{error}</p>;
 
   return (
     <div className="space-y-4">
@@ -47,6 +55,7 @@ export default function AboutCmsPage() {
           onChange={(e) =>
             setContent({ association: { ...content.association, heading: e.target.value } })
           }
+          maxLength={120}
         />
       </label>
       <label className="block">
@@ -57,6 +66,7 @@ export default function AboutCmsPage() {
           onChange={(e) =>
             setContent({ association: { ...content.association, history: e.target.value } })
           }
+          maxLength={5000}
         />
       </label>
       <label className="block">
@@ -67,6 +77,7 @@ export default function AboutCmsPage() {
           onChange={(e) =>
             setContent({ association: { ...content.association, mission: e.target.value } })
           }
+          maxLength={2000}
         />
       </label>
       <label className="block">
@@ -77,6 +88,7 @@ export default function AboutCmsPage() {
           onChange={(e) =>
             setContent({ association: { ...content.association, vision: e.target.value } })
           }
+          maxLength={2000}
         />
       </label>
       <button

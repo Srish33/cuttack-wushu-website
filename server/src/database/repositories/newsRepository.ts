@@ -7,7 +7,16 @@ type PublicRecord = Record<string, unknown>;
 const ACTIVE_FILTER = { isActive: { $ne: false } };
 
 export async function listNewsArticles(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await NewsArticleModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { title: { $regex: escaped, $options: 'i' } },
+      { category: { $regex: escaped, $options: 'i' } },
+      { summary: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await NewsArticleModel.find(filter)
     .skip(pagination.skip)
     .limit(pagination.limit)
     .lean();

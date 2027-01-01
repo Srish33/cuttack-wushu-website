@@ -14,7 +14,16 @@ export interface MedalStats {
 }
 
 export async function listAchievements(pagination: Pagination): Promise<PublicRecord[]> {
-  const documents = await AchievementModel.find(ACTIVE_FILTER)
+  const filter: Record<string, unknown> = { ...ACTIVE_FILTER };
+  if (pagination.search) {
+    const escaped = pagination.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.$or = [
+      { title: { $regex: escaped, $options: 'i' } },
+      { year: { $regex: escaped, $options: 'i' } },
+      { discipline: { $regex: escaped, $options: 'i' } },
+    ];
+  }
+  const documents = await AchievementModel.find(filter)
     .skip(pagination.skip)
     .limit(pagination.limit)
     .lean();

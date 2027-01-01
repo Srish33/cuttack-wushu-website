@@ -1,0 +1,10 @@
+batch_id: cms-admin-remaining-work
+status: completed
+completed_tasks:
+  - Accessible confirmation dialogs
+  - CMS field-rich forms for Dojos, Achievements, News, Events and Gallery
+  - Server-side collection q filtering
+  - Gallery media preview and consent workflow
+  - Structured audit detail
+  - CMS Zod field-limit validation
+  - ConfirmDialog and CMS schema tests

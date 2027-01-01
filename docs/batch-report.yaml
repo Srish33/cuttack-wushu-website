@@ -1,0 +1,19 @@
+batch_id: cms-admin-remaining-work
+status: completed
+test_results:
+  targeted_server_tests: 3 passed
+  targeted_client_tests: 1 passed
+  typecheck: passed
+  browser_smoke:
+    desktop_1440x900: passed
+    mobile_390x844: passed
+  role_account_smoke:
+    create_role: passed
+    delete_role: passed
+    create_user: passed
+    delete_user: passed
+    protected_platform_role_hidden: passed
+    old_permission_route_redirect: passed
+required_endpoints: []
+warnings:
+  []
