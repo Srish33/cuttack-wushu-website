@@ -1,6 +1,7 @@
 import { Router, type Request } from 'express';
 import { env } from '../../config/env.js';
 import { findSessionByTokenHash } from '../../database/repositories/adminAuthRepository.js';
+import { isRegistrationAllowed } from '../../services/settings/settingsService.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import { createRateLimiter } from '../../shared/middleware/rateLimit.js';
 import { requireAuth } from '../../shared/middleware/requireAuth.js';
@@ -85,7 +86,7 @@ router.post('/logout', async (req, res) => {
 });
 
 router.post('/register', registerRateLimiter.middleware, async (req, res) => {
-  if (!env.REGISTER_ALLOWED) {
+  if (!(await isRegistrationAllowed())) {
     throw new AppError('Registration is disabled.', 403, 'REGISTRATION_DISABLED');
   }
   const credentials = parseBody(registerSchema, req.body);

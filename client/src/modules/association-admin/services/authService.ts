@@ -5,6 +5,8 @@ import type {
   ForgotPasswordPayload,
   LoginPayload,
   MessageResponse,
+  RegisterPayload,
+  RegisterResponse,
   ResetPasswordPayload,
 } from '../types/auth';
 
@@ -97,6 +99,14 @@ export function loginWithPassword(payload: LoginPayload): Promise<AuthMeResponse
     '/login',
     { method: 'POST', body: JSON.stringify(payload) },
     AUTH_CONTENT.login.genericError,
+  );
+}
+
+export function registerWithPassword(payload: RegisterPayload): Promise<RegisterResponse> {
+  return requestAuth<RegisterResponse>(
+    '/register',
+    { method: 'POST', body: JSON.stringify(payload) },
+    AUTH_CONTENT.register.genericError,
   );
 }
 

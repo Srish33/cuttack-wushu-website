@@ -42,6 +42,7 @@ const ContactEnquiriesPage = lazy(
   () => import('../../modules/association-admin/pages/ContactEnquiriesPage'),
 );
 const RegisterPage = lazy(() => import('../../modules/association-admin/pages/RegisterPage'));
+const SettingsPage = lazy(() => import('../../modules/association-admin/pages/SettingsPage'));
 const HomeCmsPage = lazy(() => import('../../modules/association-admin/pages/HomeCmsPage'));
 const AboutCmsPage = lazy(() => import('../../modules/association-admin/pages/AboutCmsPage'));
 const DojosCmsPage = lazy(() => import('../../modules/association-admin/pages/DojosCmsPage'));
@@ -60,6 +61,7 @@ export function AppRouter() {
           <Routes>
             <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLoginPage />} />
             <Route path="/admin/register" element={<RegisterPage />} />
+            <Route path="/admin/settings" element={<SettingsPage />} />
             <Route path={ROUTES.ADMIN_FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
             <Route path={ROUTES.ADMIN_RESET_PASSWORD} element={<ResetPasswordPage />} />
             <Route element={<ProtectedRoute />}>

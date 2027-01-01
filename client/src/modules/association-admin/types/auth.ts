@@ -25,6 +25,16 @@ export interface LoginPayload {
   password: string;
 }
 
+export interface RegisterPayload {
+  fullName: string;
+  email: string;
+  password: string;
+}
+
+export interface RegisterResponse {
+  admin: AdminUser;
+}
+
 export interface ForgotPasswordPayload {
   email: string;
 }

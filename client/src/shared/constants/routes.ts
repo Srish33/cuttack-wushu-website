@@ -16,6 +16,7 @@ export const ROUTES = {
   CONTACT: '/contact',
   FAQS: '/faqs',
   ADMIN_LOGIN: '/admin/login',
+  ADMIN_REGISTER: '/admin/register',
   ADMIN_FORGOT_PASSWORD: '/admin/forgot-password',
   ADMIN_RESET_PASSWORD: '/admin/reset-password',
   ADMIN_HOME: '/admin',
