@@ -83,7 +83,7 @@ describe('Admin registration (integration)', () => {
     expect(newLogin.status).toBe(401);
   });
 
-  it('registers a new admin with every permission when enabled', async () => {
+  it('registers a new admin as pending without permissions when enabled', async () => {
     env.REGISTER_ALLOWED = true;
     const email = 'new.admin@cdwa-test.org';
     const password = 'NewAdminPassword!2027';
@@ -93,11 +93,17 @@ describe('Admin registration (integration)', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.admin.email).toBe(email);
-    expect(res.body.admin.permissions).toHaveLength(Object.values(PERMISSIONS).length);
-    expect(res.body.admin.permissions).toEqual(expect.arrayContaining(Object.values(PERMISSIONS)));
+    expect(res.body.admin.permissions).toEqual([]);
+    expect(res.body.admin.roleId).toBeNull();
+    expect(res.body.admin.roleName).toBe('');
+    expect(res.body.admin.registrationStatus).toBe('pending');
 
     const login = await request(app).post('/api/v1/auth/login').send({ email, password });
-    expect(login.status).toBe(200);
-    expect(await AuthAuditLogModel.exists({ event: 'ADMIN_REGISTERED' })).not.toBeNull();
+    expect(login.status).toBe(403);
+    expect(login.body.error.code).toBe('ACCOUNT_PENDING_APPROVAL');
+
+    expect(
+      await AuthAuditLogModel.exists({ event: 'ADMIN_REGISTRATION_SUBMITTED' }),
+    ).not.toBeNull();
   });
 });

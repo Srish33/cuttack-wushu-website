@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { requireAuth } from '../../shared/middleware/requireAuth.js';
-import { requirePermission } from '../../shared/middleware/requirePermission.js';
-import { PERMISSIONS } from '../../shared/permissions/permissions.js';
+import { requireAllPermissions } from '../../shared/middleware/requirePermission.js';
 import { parseBody } from '../../shared/validation/parseBody.js';
 import { writeActivityLog } from '../../database/repositories/administrationRepository.js';
+import { ALL_PERMISSION_IDS } from '../../database/repositories/administrationRepository.js';
 import {
   isRegistrationAllowed,
   setRegistrationAllowed,
@@ -20,7 +20,7 @@ router.get('/registration', async (_req, res) => {
 router.put(
   '/registration',
   requireAuth,
-  requirePermission(PERMISSIONS.GLOBAL_ASSOCIATION_IDENTITY_EDIT),
+  requireAllPermissions(ALL_PERMISSION_IDS),
   async (req, res) => {
     const { allowed } = parseBody(registrationSettingSchema, req.body);
     await setRegistrationAllowed(allowed, req.auth?.admin.id);

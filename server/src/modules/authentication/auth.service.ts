@@ -2,7 +2,6 @@ import bcrypt from 'bcryptjs';
 import { env } from '../../config/env.js';
 import {
   consumeResetTokenAtomically,
-  createAdmin,
   createPasswordResetToken,
   createSession,
   deleteAllSessionsForAdmin,
@@ -20,13 +19,15 @@ import {
   writeAuthAuditLog,
   type AdminUserRecord,
 } from '../../database/repositories/adminAuthRepository.js';
+import { createPendingRegistration } from '../../database/repositories/registrationRepository.js';
 import {
   assertEmailServiceConfigured,
   sendPasswordResetEmail,
 } from '../../shared/email/emailService.js';
 import { AppError, UnauthorizedError } from '../../shared/errors/AppError.js';
 import { generateSecureToken, hashToken } from '../../shared/utils/tokens.js';
-import { PERMISSIONS } from '../../shared/permissions/permissions.js';
+
+import { assertLoginCanProceed } from './accountStatus.js';
 
 export const BCRYPT_SALT_ROUNDS = 12;
 const MAX_FAILED_LOGIN_ATTEMPTS = 5;
@@ -53,6 +54,7 @@ export interface SanitizedAdminUser {
   roleId: string | null;
   roleName: string;
   permissions: string[];
+  registrationStatus: 'pending' | 'approved' | 'rejected';
   lastLoginAt: string | null;
 }
 
@@ -71,6 +73,7 @@ export function sanitizeAdminUser(admin: AdminUserRecord): SanitizedAdminUser {
     roleId: admin.roleId,
     roleName: admin.roleName,
     permissions: admin.permissions,
+    registrationStatus: admin.registrationStatus,
     lastLoginAt: admin.lastLoginAt ? admin.lastLoginAt.toISOString() : null,
   };
 }
@@ -85,14 +88,26 @@ export async function loginAdmin(
   cookieMaxAgeMs: number;
 }> {
   const admin = await findAdminByEmailWithPassword(input.email);
-  if (!admin || !admin.isActive) {
+  if (!admin) {
     await bcrypt.compare(input.password, DUMMY_PASSWORD_HASH);
     await writeAuthAuditLog({
       event: 'LOGIN_FAILURE',
       email: input.email,
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
-      metadata: { reason: admin ? 'account_disabled' : 'account_not_found' },
+      metadata: { reason: 'account_not_found' },
+    });
+    throw new UnauthorizedError(INVALID_CREDENTIALS_MESSAGE);
+  }
+  assertLoginCanProceed(admin, meta);
+  if (!admin.isActive) {
+    await bcrypt.compare(input.password, DUMMY_PASSWORD_HASH);
+    await writeAuthAuditLog({
+      event: 'LOGIN_FAILURE',
+      email: input.email,
+      ipAddress: meta.ipAddress,
+      userAgent: meta.userAgent,
+      metadata: { reason: 'account_disabled' },
     });
     throw new UnauthorizedError(INVALID_CREDENTIALS_MESSAGE);
   }
@@ -303,14 +318,12 @@ export async function registerAdmin(input: {
 
   const passwordHash = await bcrypt.hash(input.password, BCRYPT_SALT_ROUNDS);
 
-  let admin: AdminUserRecord;
+  let admin;
   try {
-    admin = await createAdmin({
+    admin = await createPendingRegistration({
       fullName: input.fullName,
       email: normalizedEmail,
       passwordHash,
-      permissions: Object.values(PERMISSIONS),
-      isActive: true,
     });
   } catch (error) {
     if (isDuplicateKeyError(error)) {
@@ -320,14 +333,17 @@ export async function registerAdmin(input: {
   }
 
   await writeAuthAuditLog({
-    event: 'ADMIN_REGISTERED',
+    event: 'ADMIN_REGISTRATION_SUBMITTED',
     adminId: admin.id,
     email: admin.email,
     ipAddress: '0.0.0.0',
     userAgent: 'register',
   });
 
-  return { admin, message: 'Administrator registered successfully.' };
+  return {
+    admin,
+    message: 'Registration submitted. Your account is pending administrator approval.',
+  };
 }
 
 export async function changeAdminPassword(

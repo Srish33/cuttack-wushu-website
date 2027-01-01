@@ -7,10 +7,17 @@ import { ALL_PERMISSION_IDS } from '../../database/repositories/administrationRe
 import {
   adminCreateSchema,
   adminUpdateSchema,
+  approveRegistrationSchema,
+  rejectRegistrationSchema,
   resetPasswordBodySchema,
   roleCreateSchema,
   roleUpdateSchema,
 } from './administration.schemas.js';
+import {
+  approveRegistrationForAdmin,
+  listPendingRegistrationsForAdmin,
+  rejectRegistrationForAdmin,
+} from './administration.registrations.service.js';
 import {
   createAdminForAdmin,
   createRoleForAdmin,
@@ -202,6 +209,46 @@ router.post(
     const result = await resetAdminPasswordForAdmin(
       req.params.id ?? '',
       input.newPassword,
+      getActor(req),
+    );
+    res.json(result);
+  },
+);
+
+router.post(
+  '/registrations',
+  requireAuth,
+  requireAllPermissions(platformAdminPermissions),
+  async (req, res) => {
+    const registrations = await listPendingRegistrationsForAdmin(getActor(req));
+    res.json({ registrations });
+  },
+);
+
+router.post(
+  '/registrations/:id/approve',
+  requireAuth,
+  requireAllPermissions(platformAdminPermissions),
+  async (req, res) => {
+    const input = parseBody(approveRegistrationSchema, req.body);
+    const result = await approveRegistrationForAdmin(
+      req.params.id ?? '',
+      input.roleId,
+      getActor(req),
+    );
+    res.json(result);
+  },
+);
+
+router.post(
+  '/registrations/:id/reject',
+  requireAuth,
+  requireAllPermissions(platformAdminPermissions),
+  async (req, res) => {
+    const input = parseBody(rejectRegistrationSchema, req.body);
+    const result = await rejectRegistrationForAdmin(
+      req.params.id ?? '',
+      input.reason,
       getActor(req),
     );
     res.json(result);

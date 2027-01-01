@@ -56,6 +56,9 @@ export async function createAdminForAdmin(
   actor: AdminUserRecord,
 ) {
   requirePlatformAdmin(actor);
+  if (!input.roleId) {
+    throw new AppError('A role is required to create an administrator.', 400, 'ROLE_REQUIRED');
+  }
   let roleId: string | null = null;
   let roleName = 'Platform Administrator';
   let permissions: string[] = [...ALL_PERMISSION_IDS];
@@ -117,17 +120,16 @@ export async function updateAdminForAdmin(
   if (input.isActive !== undefined) patch.isActive = input.isActive;
   if (input.roleId !== undefined) {
     if (input.roleId === null) {
-      patch.roleId = null;
-      patch.roleName = 'Platform Administrator';
-      patch.permissions = [...ALL_PERMISSION_IDS];
-    } else {
-      const role = await getRoleOrThrow(input.roleId);
-      patch.roleId = new Types.ObjectId(input.roleId);
-      patch.roleName = String(role.name);
-      patch.permissions = Array.isArray(role.permissions)
-        ? [...(role.permissions as string[])]
-        : [];
+      throw new AppError(
+        'Assigning the platform administrator role is not permitted.',
+        403,
+        'PLATFORM_ROLE_CHANGE_NOT_ALLOWED',
+      );
     }
+    const role = await getRoleOrThrow(input.roleId);
+    patch.roleId = new Types.ObjectId(input.roleId);
+    patch.roleName = String(role.name);
+    patch.permissions = Array.isArray(role.permissions) ? [...(role.permissions as string[])] : [];
   }
   try {
     const updated = await repoUpdateAdmin(id, patch as never);
@@ -186,6 +188,15 @@ export async function resetAdminPasswordForAdmin(
       'Use Change Password to update your own password.',
       400,
       'SELF_PASSWORD_RESET_NOT_ALLOWED',
+    );
+  }
+  const target = await findAdminById(id);
+  if (!target) throw new NotFoundError('Administrator not found.');
+  if (isPlatformAdmin(target) || target.permissions.length >= actor.permissions.length) {
+    throw new AppError(
+      'You can only reset passwords for accounts with strictly lower privileges.',
+      403,
+      'EQUAL_OR_HIGHER_PRIVILEGE_PASSWORD_RESET_NOT_ALLOWED',
     );
   }
   const passwordHash = await bcrypt.hash(newPassword, BCRYPT_SALT_ROUNDS);

@@ -51,3 +51,11 @@ export const resetPasswordBodySchema = z.object({
     .min(12, 'Password must be at least 12 characters long.')
     .max(128, 'Password is too long.'),
 });
+
+export const approveRegistrationSchema = z.object({
+  roleId: z.string().trim().min(1, 'A role is required to approve a registration.'),
+});
+
+export const rejectRegistrationSchema = z.object({
+  reason: z.string().trim().max(500, 'Reason is too long.').optional().default(''),
+});

@@ -14,6 +14,11 @@ export interface AdminUserRecord {
   roleName: string;
   permissions: string[];
   isActive: boolean;
+  registrationStatus: 'pending' | 'approved' | 'rejected';
+  submittedAt: Date | null;
+  reviewedBy: string | null;
+  reviewedAt: Date | null;
+  rejectionReason: string | null;
   failedLoginAttempts: number;
   lockedUntil: Date | null;
   lastLoginAt: Date | null;
@@ -48,6 +53,11 @@ function toAdminUserRecord(doc: {
   roleName?: string | null;
   permissions: string[];
   isActive: boolean;
+  registrationStatus?: 'pending' | 'approved' | 'rejected';
+  submittedAt?: Date | null;
+  reviewedBy?: Types.ObjectId | string | null;
+  reviewedAt?: Date | null;
+  rejectionReason?: string | null;
   failedLoginAttempts: number;
   lockedUntil?: Date | null | undefined;
   lastLoginAt?: Date | null | undefined;
@@ -61,6 +71,11 @@ function toAdminUserRecord(doc: {
     roleName: doc.roleName ?? '',
     permissions: [...doc.permissions],
     isActive: doc.isActive,
+    registrationStatus: doc.registrationStatus ?? 'approved',
+    submittedAt: doc.submittedAt ?? null,
+    reviewedBy: doc.reviewedBy ? String(doc.reviewedBy) : null,
+    reviewedAt: doc.reviewedAt ?? null,
+    rejectionReason: doc.rejectionReason ?? null,
     failedLoginAttempts: doc.failedLoginAttempts,
     lockedUntil: doc.lockedUntil ?? null,
     lastLoginAt: doc.lastLoginAt ?? null,
@@ -110,6 +125,7 @@ export async function upsertAdminByEmail(input: {
         role: 'association_admin',
         permissions: input.permissions,
         isActive: input.isActive ?? true,
+        registrationStatus: 'approved',
         failedLoginAttempts: 0,
         lockedUntil: null,
       },

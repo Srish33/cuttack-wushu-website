@@ -13,6 +13,7 @@ const app = createApp({ clientOrigin: 'http://localhost:5173' });
 
 const ADMIN_EMAIL = 'settings.admin@cdwa-test.org';
 const LIMITED_EMAIL = 'settings.limited@cdwa-test.org';
+const CONTENT_ONLY_EMAIL = 'settings.content-only@cdwa-test.org';
 const ADMIN_PASSWORD = 'StrongTestPassword!2026';
 
 async function login(email: string): Promise<string> {
@@ -47,7 +48,23 @@ describe('Registration setting (integration)', () => {
       fullName: 'Settings Admin',
       email: ADMIN_EMAIL,
       passwordHash,
-      permissions: [PERMISSIONS.GLOBAL_ASSOCIATION_IDENTITY_EDIT],
+      permissions: Object.values(PERMISSIONS),
+      isActive: true,
+    });
+    await upsertAdminByEmail({
+      fullName: 'Limited Admin',
+      email: LIMITED_EMAIL,
+      passwordHash,
+      permissions: [PERMISSIONS.NEWS_ARTICLES_VIEW],
+      isActive: true,
+    });
+    await upsertAdminByEmail({
+      fullName: 'Content Only Admin',
+      email: CONTENT_ONLY_EMAIL,
+      passwordHash,
+      permissions: Object.values(PERMISSIONS).filter(
+        (permission) => permission !== PERMISSIONS.GLOBAL_DROPDOWNS_DELETE,
+      ),
       isActive: true,
     });
     await upsertAdminByEmail({
@@ -70,7 +87,7 @@ describe('Registration setting (integration)', () => {
     expect(res.status).toBe(401);
   });
 
-  it('rejects PUT without the association identity edit permission with 403', async () => {
+  it('rejects PUT from a non-platform administrator with 403', async () => {
     const cookie = await login(LIMITED_EMAIL);
     const res = await request(app)
       .put('/api/v1/settings/registration')
@@ -80,7 +97,17 @@ describe('Registration setting (integration)', () => {
     expect(res.body.error.code).toBe('FORBIDDEN');
   });
 
-  it('allows an authorized admin to enable registration, which then opens /auth/register', async () => {
+  it('rejects a content-only administrator without every permission with 403', async () => {
+    const cookie = await login(CONTENT_ONLY_EMAIL);
+    const res = await request(app)
+      .put('/api/v1/settings/registration')
+      .set('Cookie', cookie)
+      .send({ allowed: true });
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('FORBIDDEN');
+  });
+
+  it('allows a platform administrator to enable registration, which then opens /auth/register', async () => {
     const cookie = await login(ADMIN_EMAIL);
     const put = await request(app)
       .put('/api/v1/settings/registration')

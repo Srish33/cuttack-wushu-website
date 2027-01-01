@@ -16,7 +16,7 @@ const envSchema = z.object({
   DNS_SERVERS: z.string().optional().default(''),
   REGISTER_ALLOWED: z
     .enum(['true', 'false'])
-    .default('true')
+    .default('false')
     .transform((value) => value === 'true'),
   RESEND_API_KEY: z.string().optional().default(''),
   RESEND_FROM_EMAIL: z.string().optional().default(''),
