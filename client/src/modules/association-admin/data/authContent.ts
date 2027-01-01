@@ -14,7 +14,7 @@ export const AUTH_CONTENT = {
   },
   login: {
     eyebrow: 'Official Admin Portal',
-    title: 'Admin Login',
+    title: 'Admin Sign In',
     subtitle: 'Sign in with your authorized credentials to access your account.',
     emailLabel: 'Email address',
     emailPlaceholder: 'admin@example.com',
