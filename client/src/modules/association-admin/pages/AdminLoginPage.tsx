@@ -33,6 +33,25 @@ export default function AdminLoginPage() {
   const [errors, setErrors] = useState<LoginFormErrors>({});
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [registerAllowed, setRegisterAllowed] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadRegistration() {
+      try {
+        const res = await fetch('/api/v1/settings/registration');
+        if (!res.ok) return;
+        const data = (await res.json()) as { allowed: boolean };
+        if (!cancelled) setRegisterAllowed(data.allowed);
+      } catch {
+        if (!cancelled) setRegisterAllowed(false);
+      }
+    }
+    void loadRegistration();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const showExpiredNotice = Boolean(state?.expired || sessionExpired);
 
@@ -178,6 +197,18 @@ export default function AdminLoginPage() {
             copy.submitLabel
           )}
         </button>
+
+        {registerAllowed === true ? (
+          <div className="text-center font-body text-body-sm text-secondary">
+            <Link
+              to={ROUTES.ADMIN_REGISTER}
+              className="font-label text-label-md text-accent-label underline underline-offset-4 transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              {copy.registerLink}
+            </Link>
+            <p className="mt-1">{copy.registerLinkHint}</p>
+          </div>
+        ) : null}
       </form>
     </AuthCardLayout>
   );

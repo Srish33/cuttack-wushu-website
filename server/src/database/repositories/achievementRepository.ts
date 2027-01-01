@@ -42,6 +42,41 @@ export async function getMedalStats(): Promise<MedalStats> {
   return stats;
 }
 
+export async function createAchievement(
+  record: { slug: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const exists = await AchievementModel.exists({ slug: record.slug });
+  if (exists) return false;
+  const { slug, ...rest } = record;
+  await AchievementModel.updateOne(
+    { slug },
+    { $set: { ...rest, isActive: rest.isActive ?? true } },
+    { upsert: true },
+  );
+  return true;
+}
+
+export async function updateAchievement(
+  record: { slug: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const { slug, ...rest } = record;
+  const updated = await AchievementModel.findOneAndUpdate(
+    { slug },
+    { $set: rest },
+    { new: true },
+  ).lean();
+  return Boolean(updated);
+}
+
+export async function hideAchievement(slug: string): Promise<boolean> {
+  const updated = await AchievementModel.findOneAndUpdate(
+    { slug, isActive: { $ne: false } },
+    { $set: { isActive: false } },
+    { new: true },
+  ).lean();
+  return Boolean(updated);
+}
+
 /** Used by the seed script; idempotent by unique slug. */
 export async function upsertAchievement(
   record: { slug: string } & Record<string, unknown>,
@@ -52,4 +87,8 @@ export async function upsertAchievement(
     { $set: { ...rest, isActive: record.isActive ?? true } },
     { upsert: true },
   );
+}
+
+export async function deleteAchievement(slug: string): Promise<void> {
+  await AchievementModel.deleteOne({ slug });
 }

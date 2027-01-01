@@ -23,5 +23,5 @@ export const PALETTE_TOKENS = {
   darkNavyBorder: '#3b4b6c',
 } as const;
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark' | 'system';
 export const THEME_STORAGE_KEY = 'cdwa-theme';

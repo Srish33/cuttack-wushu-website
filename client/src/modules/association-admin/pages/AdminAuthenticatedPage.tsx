@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../../shared/constants/routes';
-import { AuthCardLayout } from '../components/AuthCardLayout';
+import { AdminLayout } from '../layouts/AdminLayout';
 import { ChangePasswordPanel } from '../components/ChangePasswordPanel';
 import { useAuth } from '../hooks/useAuth';
 import { getAuthContent } from '../services/authService';
@@ -13,7 +13,7 @@ import { getAuthContent } from '../services/authService';
 export default function AdminAuthenticatedPage() {
   const { user, session, logout } = useAuth();
   const navigate = useNavigate();
-  const { authenticated: copy, brand } = getAuthContent();
+  const { authenticated: copy } = getAuthContent();
   const [signingOut, setSigningOut] = useState(false);
 
   async function handleSignOut() {
@@ -37,20 +37,7 @@ export default function AdminAuthenticatedPage() {
   );
 
   return (
-    <AuthCardLayout
-      eyebrow={copy.eyebrow}
-      title={copy.title}
-      subtitle={copy.subtitle}
-      footer={
-        <Link
-          to={ROUTES.HOME}
-          className="inline-flex items-center gap-1.5 font-label text-label-md text-accent-label underline underline-offset-4 transition-colors hover:text-primary"
-        >
-          <span aria-hidden="true">←</span>
-          {brand.backToWebsite}
-        </Link>
-      }
-    >
+    <AdminLayout>
       <div className="space-y-5">
         <div className="rounded-md border border-default bg-background-primary p-4">
           <p className="font-label text-label-sm uppercase tracking-wider text-accent-label">
@@ -91,6 +78,6 @@ export default function AdminAuthenticatedPage() {
           {signingOut ? copy.signingOutLabel : copy.signOutLabel}
         </button>
       </div>
-    </AuthCardLayout>
+    </AdminLayout>
   );
 }

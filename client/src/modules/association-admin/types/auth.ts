@@ -5,6 +5,8 @@ export interface AdminUser {
   fullName: string;
   email: string;
   role: AdminRole;
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   lastLoginAt: string | null;
 }
@@ -23,6 +25,16 @@ export interface AuthMeResponse {
 export interface LoginPayload {
   email: string;
   password: string;
+}
+
+export interface RegisterPayload {
+  fullName: string;
+  email: string;
+  password: string;
+}
+
+export interface RegisterResponse {
+  admin: AdminUser;
 }
 
 export interface ForgotPasswordPayload {

@@ -8,6 +8,7 @@ import { ROUTES } from '../../shared/constants/routes';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import AdminAuthenticatedPage from './pages/AdminAuthenticatedPage';
 import AdminLoginPage from './pages/AdminLoginPage';
+import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import { AuthProvider } from './providers/AuthProvider';
@@ -55,6 +56,99 @@ function renderAuthRoutes(initialEntry: string) {
   );
 }
 
+describe('Admin registration UI', () => {
+  function renderRegisterPage() {
+    return render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={[ROUTES.ADMIN_REGISTER]}>
+          <AuthProvider>
+            <Routes>
+              <Route path={ROUTES.ADMIN_REGISTER} element={<RegisterPage />} />
+              <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLoginPage />} />
+            </Routes>
+          </AuthProvider>
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+  }
+
+  it('requires matching passwords before submitting', async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = String(input);
+      if (url.endsWith('/settings/registration')) return jsonResponse({ allowed: true }, 200);
+      if (url.endsWith('/auth/register')) return jsonResponse({}, 201);
+      return jsonResponse({}, 401);
+    });
+
+    renderRegisterPage();
+    await screen.findByRole('heading', { name: 'Register' });
+
+    await user.type(screen.getByLabelText('Full name'), 'New Admin');
+    await user.type(screen.getByLabelText('Email address'), 'new@cdwa-test.org');
+    await user.type(screen.getByLabelText('Create password'), 'StrongPassword!2027');
+    await user.type(screen.getByLabelText('Confirm password'), 'DifferentPassword!2027');
+    await user.click(screen.getByRole('button', { name: 'Create Account' }));
+
+    expect(screen.getByText('Passwords do not match.')).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalledWith(
+      expect.stringContaining('/auth/register'),
+      expect.anything(),
+    );
+  });
+
+  it('surfaces the server error message when registration fails', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = String(input);
+      if (url.endsWith('/settings/registration')) return jsonResponse({ allowed: true }, 200);
+      if (url.endsWith('/auth/register')) {
+        return jsonResponse(
+          { error: { code: 'EMAIL_TAKEN', message: 'An account with this email already exists.' } },
+          409,
+        );
+      }
+      return jsonResponse({}, 401);
+    });
+
+    renderRegisterPage();
+    await screen.findByRole('heading', { name: 'Register' });
+
+    await user.type(screen.getByLabelText('Full name'), 'New Admin');
+    await user.type(screen.getByLabelText('Email address'), 'taken@cdwa-test.org');
+    await user.type(screen.getByLabelText('Create password'), 'StrongPassword!2027');
+    await user.type(screen.getByLabelText('Confirm password'), 'StrongPassword!2027');
+    await user.click(screen.getByRole('button', { name: 'Create Account' }));
+
+    expect(
+      await screen.findByText('An account with this email already exists.'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows the success state after a successful registration', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = String(input);
+      if (url.endsWith('/settings/registration')) return jsonResponse({ allowed: true }, 200);
+      if (url.endsWith('/auth/register')) {
+        return jsonResponse({ admin: { id: 'new-1', email: 'new@cdwa-test.org' } }, 201);
+      }
+      return jsonResponse({}, 401);
+    });
+
+    renderRegisterPage();
+    await screen.findByRole('heading', { name: 'Register' });
+
+    await user.type(screen.getByLabelText('Full name'), 'New Admin');
+    await user.type(screen.getByLabelText('Email address'), 'new@cdwa-test.org');
+    await user.type(screen.getByLabelText('Create password'), 'StrongPassword!2027');
+    await user.type(screen.getByLabelText('Confirm password'), 'StrongPassword!2027');
+    await user.click(screen.getByRole('button', { name: 'Create Account' }));
+
+    expect(await screen.findByRole('heading', { name: 'Account Created' })).toBeInTheDocument();
+  });
+});
+
 describe('Admin authentication UI', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -71,6 +165,21 @@ describe('Admin authentication UI', () => {
     const adminLinks = screen.getAllByRole('link', { name: 'Admin Login' });
     expect(adminLinks.length).toBeGreaterThanOrEqual(1);
     expect(adminLinks[0]).toHaveAttribute('href', ROUTES.ADMIN_LOGIN);
+  });
+
+  it('shows a registration link when registration is enabled', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = String(input);
+      if (url.endsWith('/settings/registration')) return jsonResponse({ allowed: true }, 200);
+      if (url.endsWith('/auth/me')) return jsonResponse({}, 401);
+      return jsonResponse({}, 404);
+    });
+
+    renderAuthRoutes(ROUTES.ADMIN_LOGIN);
+    await screen.findByRole('heading', { name: 'Admin Sign In' });
+    expect(
+      await screen.findByRole('link', { name: 'Create a platform administrator account' }),
+    ).toHaveAttribute('href', ROUTES.ADMIN_REGISTER);
   });
 
   it('redirects unauthenticated users from /admin to /admin/login', async () => {
@@ -119,10 +228,8 @@ describe('Admin authentication UI', () => {
     await user.type(screen.getByLabelText('Email address'), mockUser.email);
     await user.click(screen.getByRole('button', { name: 'Sign In' }));
 
-    expect(
-      await screen.findByRole('heading', { name: 'Admin Account Active' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(mockUser.fullName)).toBeInTheDocument();
+    expect(await screen.findByText('Signed-in Administrator')).toBeInTheDocument();
+    expect(screen.getByText(mockUser.email)).toBeInTheDocument();
   });
 
   it('shows server error on invalid credentials', async () => {

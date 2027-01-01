@@ -4,7 +4,7 @@
 - **Task Title:** CMS-to-Public Integration Tests & M4 Review
 - **Related Milestone:** Milestone 4: Association Admin Dashboard & Content Management
 - **Related Requirement IDs:** REQ-M4-QA
-- **Completion Status:** Not Started
+- **Completion Status:** Complete
 
 ## Objective
 Verify all CRUD + hide/show flows reflect on Visitor routes and pass npm run ci + review.

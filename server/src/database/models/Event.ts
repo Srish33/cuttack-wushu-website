@@ -23,6 +23,7 @@ const eventSchema = new Schema(
     durationLabel: { type: String },
     placeholder: { type: Boolean, default: false },
     subEvents: [subEventSchema],
+    isActive: { type: Boolean, default: true, index: true },
   },
   { timestamps: true },
 );

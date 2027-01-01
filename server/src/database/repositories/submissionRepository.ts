@@ -43,3 +43,15 @@ export async function createDojoEnquiry(input: DojoEnquiryInput): Promise<Public
   const created = await DojoEnquiryModel.create({ ...input, status: 'new' });
   return toPublicRecord(created.toObject());
 }
+
+export async function listEnquiries(pagination: {
+  skip: number;
+  limit: number;
+}): Promise<PublicRecord[]> {
+  const documents = await EnquiryModel.find().skip(pagination.skip).limit(pagination.limit).lean();
+  return documents.map((document) => toPublicRecord(document));
+}
+
+export async function deleteEnquiry(id: string): Promise<void> {
+  await EnquiryModel.deleteOne({ _id: id });
+}

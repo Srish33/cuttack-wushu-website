@@ -19,6 +19,37 @@ export async function getDojoBySlug(slug: string): Promise<PublicRecord | null> 
   return document ? toPublicRecord(document) : null;
 }
 
+export async function createDojo(
+  record: { slug: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const exists = await DojoModel.exists({ slug: record.slug });
+  if (exists) return false;
+  const { slug, ...rest } = record;
+  await DojoModel.updateOne(
+    { slug },
+    { $set: { ...rest, isActive: rest.isActive ?? true } },
+    { upsert: true },
+  );
+  return true;
+}
+
+export async function updateDojo(
+  record: { slug: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const { slug, ...rest } = record;
+  const updated = await DojoModel.findOneAndUpdate({ slug }, { $set: rest }, { new: true }).lean();
+  return Boolean(updated);
+}
+
+export async function hideDojo(slug: string): Promise<boolean> {
+  const updated = await DojoModel.findOneAndUpdate(
+    { slug, isActive: { $ne: false } },
+    { $set: { isActive: false } },
+    { new: true },
+  ).lean();
+  return Boolean(updated);
+}
+
 /** Used by the seed script; idempotent by unique slug. */
 export async function upsertDojo(
   record: { slug: string } & Record<string, unknown>,
@@ -29,4 +60,8 @@ export async function upsertDojo(
     { $set: { ...rest, isActive: record.isActive ?? true } },
     { upsert: true },
   );
+}
+
+export async function deleteDojo(slug: string): Promise<void> {
+  await DojoModel.deleteOne({ slug });
 }

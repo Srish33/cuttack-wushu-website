@@ -1,6 +1,7 @@
 import { Router, type Request } from 'express';
 import { env } from '../../config/env.js';
 import { findSessionByTokenHash } from '../../database/repositories/adminAuthRepository.js';
+import { isRegistrationAllowed } from '../../services/settings/settingsService.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import { createRateLimiter } from '../../shared/middleware/rateLimit.js';
 import { requireAuth } from '../../shared/middleware/requireAuth.js';
@@ -11,6 +12,7 @@ import {
   changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
+  registerSchema,
   resetPasswordSchema,
   resetTokenQuerySchema,
 } from './auth.schemas.js';
@@ -18,6 +20,7 @@ import {
   changeAdminPassword,
   loginAdmin,
   logoutAdmin,
+  registerAdmin,
   requestPasswordReset,
   resetAdminPassword,
   sanitizeAdminUser,
@@ -41,7 +44,15 @@ export const forgotPasswordRateLimiter = createRateLimiter({
 export const resetPasswordRateLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   maxRequests: 20,
-  message: 'Too many password reset attempts. Please wait a moment and try again.',
+  message:
+    'Too many password reset attempts from this network. Please wait a moment and try again.',
+});
+
+export const registerRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 10,
+  message:
+    'Too many registration attempts from this network. Please wait 15 minutes and try again.',
 });
 
 function getRequestMeta(req: Request) {
@@ -72,6 +83,15 @@ router.post('/logout', async (req, res) => {
   await logoutAdmin(rawToken, getRequestMeta(req), adminId);
   clearSessionCookie(res);
   res.status(200).json({ message: 'Signed out successfully.' });
+});
+
+router.post('/register', registerRateLimiter.middleware, async (req, res) => {
+  if (!(await isRegistrationAllowed())) {
+    throw new AppError('Registration is disabled.', 403, 'REGISTRATION_DISABLED');
+  }
+  const credentials = parseBody(registerSchema, req.body);
+  const result = await registerAdmin(credentials);
+  res.status(201).json(result);
 });
 
 router.get('/me', requireAuth, (req, res) => {

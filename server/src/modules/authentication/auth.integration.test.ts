@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import express from 'express';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../../app.js';
 import { env } from '../../config/env.js';
 import { connectDB, disconnectDB } from '../../database/connection/connectDB.js';
@@ -19,6 +19,7 @@ import { hashToken } from '../../shared/utils/tokens.js';
 import {
   forgotPasswordRateLimiter,
   loginRateLimiter,
+  registerRateLimiter,
   resetPasswordRateLimiter,
 } from './auth.routes.js';
 
@@ -70,6 +71,8 @@ describe('Admin authentication & authorization (integration)', () => {
     loginRateLimiter.reset();
     forgotPasswordRateLimiter.reset();
     resetPasswordRateLimiter.reset();
+    registerRateLimiter.reset();
+    env.REGISTER_ALLOWED = false;
     env.RESEND_API_KEY = '';
     env.RESEND_FROM_EMAIL = '';
 
@@ -89,6 +92,10 @@ describe('Admin authentication & authorization (integration)', () => {
       isActive: true,
     });
     adminId = admin.id;
+  });
+
+  afterEach(() => {
+    env.REGISTER_ALLOWED = false;
   });
 
   it('rejects unauthenticated access to /api/v1/auth/me with 401', async () => {

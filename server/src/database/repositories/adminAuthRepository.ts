@@ -9,8 +9,15 @@ export interface AdminUserRecord {
   fullName: string;
   email: string;
   role: AdminUserRole;
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   isActive: boolean;
+  registrationStatus: 'pending' | 'approved' | 'rejected';
+  submittedAt: Date | null;
+  reviewedBy: string | null;
+  reviewedAt: Date | null;
+  rejectionReason: string | null;
   failedLoginAttempts: number;
   lockedUntil: Date | null;
   lastLoginAt: Date | null;
@@ -41,8 +48,15 @@ function toAdminUserRecord(doc: {
   fullName: string;
   email: string;
   role: string;
+  roleId?: Types.ObjectId | string | null;
+  roleName?: string | null;
   permissions: string[];
   isActive: boolean;
+  registrationStatus?: 'pending' | 'approved' | 'rejected';
+  submittedAt?: Date | null;
+  reviewedBy?: Types.ObjectId | string | null;
+  reviewedAt?: Date | null;
+  rejectionReason?: string | null;
   failedLoginAttempts: number;
   lockedUntil?: Date | null | undefined;
   lastLoginAt?: Date | null | undefined;
@@ -52,8 +66,15 @@ function toAdminUserRecord(doc: {
     fullName: doc.fullName,
     email: doc.email,
     role: 'association_admin',
+    roleId: doc.roleId ? String(doc.roleId) : null,
+    roleName: doc.roleName ?? '',
     permissions: [...doc.permissions],
     isActive: doc.isActive,
+    registrationStatus: doc.registrationStatus ?? 'approved',
+    submittedAt: doc.submittedAt ?? null,
+    reviewedBy: doc.reviewedBy ? String(doc.reviewedBy) : null,
+    reviewedAt: doc.reviewedAt ?? null,
+    rejectionReason: doc.rejectionReason ?? null,
     failedLoginAttempts: doc.failedLoginAttempts,
     lockedUntil: doc.lockedUntil ?? null,
     lastLoginAt: doc.lastLoginAt ?? null,
@@ -103,12 +124,31 @@ export async function upsertAdminByEmail(input: {
         role: 'association_admin',
         permissions: input.permissions,
         isActive: input.isActive ?? true,
+        registrationStatus: 'approved',
         failedLoginAttempts: 0,
         lockedUntil: null,
       },
     },
     { upsert: true, returnDocument: 'after' },
   ).lean();
+  return toAdminUserRecord(doc);
+}
+
+export async function createAdmin(input: {
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  permissions: string[];
+  isActive?: boolean;
+}): Promise<AdminUserRecord> {
+  const doc = await AdminUserModel.create({
+    fullName: input.fullName.trim(),
+    email: input.email.toLowerCase().trim(),
+    passwordHash: input.passwordHash,
+    role: 'association_admin',
+    permissions: input.permissions,
+    isActive: input.isActive ?? true,
+  });
   return toAdminUserRecord(doc);
 }
 

@@ -70,6 +70,44 @@ export function validateResetPasswordForm(values: {
   return errors;
 }
 
+export interface RegisterFormErrors {
+  fullName?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+}
+
+export function validateRegisterForm(values: {
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}): RegisterFormErrors {
+  const errors: RegisterFormErrors = {};
+
+  const fullName = values.fullName.trim();
+  if (!fullName) errors.fullName = 'Enter your full name.';
+  else if (fullName.length > 100) errors.fullName = 'Name is too long.';
+
+  const email = values.email.trim();
+  if (!email) errors.email = 'Enter your email address.';
+  else if (email.length > AUTH_FIELD_LIMITS.email)
+    errors.email = `Please keep your email to ${AUTH_FIELD_LIMITS.email} characters or fewer.`;
+  else if (!isValidEmail(email)) errors.email = 'Enter a valid email address.';
+
+  if (!values.password) errors.password = 'Enter your password.';
+  else if (values.password.length < AUTH_FIELD_LIMITS.passwordMin)
+    errors.password = `Password must be at least ${AUTH_FIELD_LIMITS.passwordMin} characters long.`;
+  else if (values.password.length > AUTH_FIELD_LIMITS.passwordMax)
+    errors.password = `Please keep your password to ${AUTH_FIELD_LIMITS.passwordMax} characters or fewer.`;
+
+  if (!values.confirmPassword) errors.confirmPassword = 'Confirm your password.';
+  else if (values.password !== values.confirmPassword)
+    errors.confirmPassword = 'Passwords do not match.';
+
+  return errors;
+}
+
 export function validateChangePasswordForm(values: {
   currentPassword: string;
   newPassword: string;
