@@ -2,6 +2,7 @@ import compression from 'compression';
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
+import administrationRouter from './modules/administration/administration.routes.js';
 import achievementsRouter from './modules/achievements/achievements.routes.js';
 import authRouter from './modules/authentication/auth.routes.js';
 import contactRouter from './modules/contact/contact.routes.js';
@@ -38,6 +39,7 @@ export function createApp({ clientOrigin }: AppConfig): Express {
   app.use('/api/v1/content', contentRouter);
   app.use('/api/v1/dojos', dojosRouter);
   app.use('/api/v1/dojo-enquiries', dojoEnquiryRouter);
+  app.use('/api/v1/admin', administrationRouter);
   app.use('/api/v1/achievements', achievementsRouter);
   app.use('/api/v1/news', newsRouter);
   app.use('/api/v1/announcements', announcementsRouter);

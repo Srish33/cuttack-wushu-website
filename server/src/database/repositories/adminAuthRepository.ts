@@ -10,6 +10,8 @@ export interface AdminUserRecord {
   fullName: string;
   email: string;
   role: UserRole;
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   isActive: boolean;
   failedLoginAttempts: number;
@@ -42,6 +44,8 @@ function toAdminUserRecord(doc: {
   fullName: string;
   email: string;
   role: string;
+  roleId?: Types.ObjectId | string | null;
+  roleName?: string | null;
   permissions: string[];
   isActive: boolean;
   failedLoginAttempts: number;
@@ -53,6 +57,8 @@ function toAdminUserRecord(doc: {
     fullName: doc.fullName,
     email: doc.email,
     role: 'association_admin',
+    roleId: doc.roleId ? String(doc.roleId) : null,
+    roleName: doc.roleName ?? '',
     permissions: [...doc.permissions],
     isActive: doc.isActive,
     failedLoginAttempts: doc.failedLoginAttempts,

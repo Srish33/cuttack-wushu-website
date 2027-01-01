@@ -10,6 +10,7 @@ import {
   upsertPageContent,
 } from '../../database/repositories/pageContentRepository.js';
 import { NotFoundError, ForbiddenError } from '../../shared/errors/AppError.js';
+import { writeActivityLog } from '../../database/repositories/administrationRepository.js';
 import { z } from 'zod';
 
 export const CONTENT_KEYS = [
@@ -94,6 +95,13 @@ async function handleContentUpdate(req: Request, res: Response, key: ContentKey)
   const bodySchema = z.object({ content: z.unknown() });
   const { content } = bodySchema.parse(req.body);
   await upsertPageContent(key, content);
+  await writeActivityLog({
+    actorAdminId: req.auth?.admin.id ?? null,
+    actorName: req.auth?.admin.fullName ?? 'Unknown admin',
+    action: 'CONTENT_UPDATED',
+    targetType: 'page_content',
+    targetId: key,
+  });
   res.json({ ok: true });
 }
 

@@ -50,6 +50,8 @@ export interface SanitizedAdminUser {
   fullName: string;
   email: string;
   role: AdminUserRecord['role'];
+  roleId: string | null;
+  roleName: string;
   permissions: string[];
   lastLoginAt: string | null;
 }
@@ -66,6 +68,8 @@ export function sanitizeAdminUser(admin: AdminUserRecord): SanitizedAdminUser {
     fullName: admin.fullName,
     email: admin.email,
     role: admin.role,
+    roleId: admin.roleId,
+    roleName: admin.roleName,
     permissions: admin.permissions,
     lastLoginAt: admin.lastLoginAt ? admin.lastLoginAt.toISOString() : null,
   };

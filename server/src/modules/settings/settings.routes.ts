@@ -3,6 +3,7 @@ import { requireAuth } from '../../shared/middleware/requireAuth.js';
 import { requirePermission } from '../../shared/middleware/requirePermission.js';
 import { PERMISSIONS } from '../../shared/permissions/permissions.js';
 import { parseBody } from '../../shared/validation/parseBody.js';
+import { writeActivityLog } from '../../database/repositories/administrationRepository.js';
 import {
   isRegistrationAllowed,
   setRegistrationAllowed,
@@ -23,6 +24,14 @@ router.put(
   async (req, res) => {
     const { allowed } = parseBody(registrationSettingSchema, req.body);
     await setRegistrationAllowed(allowed, req.auth?.admin.id);
+    await writeActivityLog({
+      actorAdminId: req.auth?.admin.id ?? null,
+      actorName: req.auth?.admin.fullName ?? 'Unknown admin',
+      action: 'SETTING_UPDATED',
+      targetType: 'setting',
+      targetId: 'registration',
+      details: { allowed },
+    });
     res.json({ allowed });
   },
 );

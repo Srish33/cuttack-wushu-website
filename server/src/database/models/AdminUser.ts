@@ -18,6 +18,8 @@ const adminUserSchema = new Schema(
     },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ['association_admin'], default: 'association_admin' },
+    roleId: { type: Schema.Types.ObjectId, ref: 'Role', default: null, index: true },
+    roleName: { type: String, trim: true, maxlength: 80, default: '' },
     permissions: { type: [String], default: [] },
     isActive: { type: Boolean, default: true, index: true },
     failedLoginAttempts: { type: Number, default: 0 },
