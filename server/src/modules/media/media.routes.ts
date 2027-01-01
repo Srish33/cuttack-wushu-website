@@ -3,7 +3,7 @@ import { requireAuth } from '../../shared/middleware/requireAuth.js';
 import { requirePermission } from '../../shared/middleware/requirePermission.js';
 import { PERMISSIONS } from '../../shared/permissions/permissions.js';
 import { parseBody } from '../../shared/validation/parseBody.js';
-import { validateImageUpload } from '../../services/media/mediaService.js';
+import { persistImageUpload } from '../../services/media/mediaService.js';
 import { recordMediaConsent } from '../../database/repositories/mediaConsentRepository.js';
 import { uploadImageSchema, recordConsentSchema } from '../../services/media/media.schemas.js';
 
@@ -15,7 +15,7 @@ router.post(
   requirePermission(PERMISSIONS.GALLERY_ALBUM_MEDIA_CREATE),
   async (req, res) => {
     const { image, category } = parseBody(uploadImageSchema, req.body);
-    const result = validateImageUpload({ dataUrl: image, category });
+    const result = await persistImageUpload({ dataUrl: image, category });
     res.status(200).json({ ok: true, ...result });
   },
 );

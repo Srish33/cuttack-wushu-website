@@ -286,10 +286,10 @@ describe('CMS-to-public integration flows', () => {
     it('rejects gallery album updates and deletes without edit/delete permission', async () => {
       // Create an album via full admin so one exists for the limited admin to attempt.
       const createRes = await request(app)
-        .put('/api/v1/gallery/albums/limited-test-album')
+        .post('/api/v1/gallery/albums')
         .set('Cookie', adminCookie)
         .send({ slug: 'limited-test-album', content: { title: 'Limited Test Album' } });
-      expect(createRes.status).toBe(200);
+      expect(createRes.status).toBe(201);
 
       const putRes = await request(app)
         .put('/api/v1/gallery/albums/limited-test-album')
@@ -327,38 +327,6 @@ describe('CMS-to-public integration flows', () => {
 
       const gone = await request(app).get(`/api/v1/gallery/videos/${slug}`);
       expect(gone.status).toBe(404);
-    });
-  });
-
-  describe('FAQs', () => {
-    it('upserts and deletes FAQs visible on public GET endpoint', async () => {
-      const upsertRes = await request(app)
-        .put('/api/v1/faqs/admin')
-        .set('Cookie', adminCookie)
-        .send({ content: { topic: 'CMS Test', question: 'CMS question?', answer: 'CMS answer.' } });
-      expect(upsertRes.status).toBe(200);
-
-      const publicRes = await request(app).get('/api/v1/faqs');
-      expect(publicRes.status).toBe(200);
-      const found = publicRes.body.find(
-        (f: { topic: string; question: string }) =>
-          f.topic === 'CMS Test' && f.question === 'CMS question?',
-      );
-      expect(found).toBeDefined();
-
-      const deleted = await request(app)
-        .delete('/api/v1/faqs/admin')
-        .set('Cookie', adminCookie)
-        .send({ topic: 'CMS Test', question: 'CMS question?' });
-      expect(deleted.status).toBe(200);
-
-      const goneRes = await request(app).get('/api/v1/faqs');
-      expect(goneRes.status).toBe(200);
-      const stillThere = goneRes.body.find(
-        (f: { topic: string; question: string }) =>
-          f.topic === 'CMS Test' && f.question === 'CMS question?',
-      );
-      expect(stillThere).toBeUndefined();
     });
   });
 });

@@ -1,8 +1,19 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, rename, unlink, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { AppError } from '../../shared/errors/AppError.js';
 import { IMAGE_CATEGORIES, type ImageCategory } from './media.schemas.js';
 
 export const MAX_PHOTO_BYTES = 150 * 1024;
 export const MAX_HERO_BYTES = 250 * 1024;
+
+const DEFAULT_UPLOAD_DIRECTORY = resolve(process.cwd(), '../client/public/assets/images/uploads');
+
+function getUploadDirectory(): string {
+  return process.env.MEDIA_UPLOAD_DIR
+    ? resolve(process.env.MEDIA_UPLOAD_DIR)
+    : DEFAULT_UPLOAD_DIRECTORY;
+}
 
 const WEBP_RIFF = 'RIFF';
 const WEBP_MARK = 'WEBP';
@@ -11,6 +22,7 @@ export interface ValidatedImage {
   imagePath: string;
   mimeType: string;
   sizeBytes: number;
+  buffer: Buffer;
 }
 
 export function maxBytesForCategory(category: ImageCategory): number {
@@ -82,6 +94,29 @@ export function validateImageUpload(input: {
     );
   }
 
-  const imagePath = `/assets/images/uploads/${Date.now()}-${category}.webp`;
-  return { imagePath, mimeType: `image/${mimeType}`, sizeBytes: buffer.length };
+  const imagePath = `/assets/images/uploads/${Date.now()}-${randomUUID()}.webp`;
+  return { imagePath, mimeType: `image/${mimeType}`, sizeBytes: buffer.length, buffer };
+}
+
+export async function persistImageUpload(input: {
+  dataUrl: string;
+  category?: ImageCategory;
+}): Promise<ValidatedImage> {
+  const validated = validateImageUpload(input);
+  const filename = `${Date.now()}-${randomUUID()}.webp`;
+  const uploadDirectory = getUploadDirectory();
+  const finalPath = resolve(uploadDirectory, filename);
+  const tempPath = resolve(uploadDirectory, `.${filename}.${randomUUID()}.tmp`);
+
+  await mkdir(uploadDirectory, { recursive: true });
+  try {
+    await writeFile(tempPath, validated.buffer);
+    await rename(tempPath, finalPath);
+  } catch {
+    await unlink(tempPath).catch(() => undefined);
+    await unlink(finalPath).catch(() => undefined);
+    throw new AppError('Failed to store the uploaded image.', 500, 'UPLOAD_STORAGE_FAILED');
+  }
+
+  return { ...validated, imagePath: `/assets/images/uploads/${filename}` };
 }

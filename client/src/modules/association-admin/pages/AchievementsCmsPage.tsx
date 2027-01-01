@@ -22,14 +22,42 @@ export default function AchievementsCmsPage() {
   }, [showToast]);
 
   async function save() {
-    const res = await fetch(`/api/v1/achievements/${slug}`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, content: { title } }),
-    });
+    const trimmedSlug = slug.trim();
+    const trimmedTitle = title.trim();
+    if (!trimmedSlug || !trimmedTitle) {
+      showToast('Slug and title are required.', 'error');
+      return;
+    }
+
+    const exists = records.some((record) => record.slug === trimmedSlug);
+    if (exists && !hasPermission('achievements_records.edit')) {
+      showToast('You do not have permission to edit achievements.', 'error');
+      return;
+    }
+    if (!exists && !hasPermission('achievements_records.create')) {
+      showToast('You do not have permission to create achievements.', 'error');
+      return;
+    }
+
+    const res = await fetch(
+      `/api/v1/achievements${exists ? `/${encodeURIComponent(trimmedSlug)}` : ''}`,
+      {
+        method: exists ? 'PUT' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: trimmedSlug, content: { title: trimmedTitle } }),
+      },
+    );
     if (res.ok) {
-      showToast('Achievement saved.');
+      showToast(exists ? 'Achievement updated.' : 'Achievement created.');
+      setRecords((prev) =>
+        exists
+          ? prev.map((record) =>
+              record.slug === trimmedSlug ? { ...record, title: trimmedTitle } : record,
+            )
+          : [...prev, { slug: trimmedSlug, title: trimmedTitle }],
+      );
+      setTitle('');
     } else {
       showToast('Save failed. Please try again.', 'error');
     }

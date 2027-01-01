@@ -22,14 +22,42 @@ export default function EventsCmsPage() {
   }, [showToast]);
 
   async function save() {
-    const res = await fetch(`/api/v1/events/${slug}`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, content: { title } }),
-    });
+    const trimmedSlug = slug.trim();
+    const trimmedTitle = title.trim();
+    if (!trimmedSlug || !trimmedTitle) {
+      showToast('Slug and title are required.', 'error');
+      return;
+    }
+
+    const exists = items.some((item) => item.slug === trimmedSlug);
+    if (exists && !hasPermission('events_records.edit')) {
+      showToast('You do not have permission to edit events.', 'error');
+      return;
+    }
+    if (!exists && !hasPermission('events_records.create')) {
+      showToast('You do not have permission to create events.', 'error');
+      return;
+    }
+
+    const res = await fetch(
+      `/api/v1/events${exists ? `/${encodeURIComponent(trimmedSlug)}` : ''}`,
+      {
+        method: exists ? 'PUT' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: trimmedSlug, content: { title: trimmedTitle } }),
+      },
+    );
     if (res.ok) {
-      showToast('Event saved.');
+      showToast(exists ? 'Event updated.' : 'Event created.');
+      setItems((prev) =>
+        exists
+          ? prev.map((item) =>
+              item.slug === trimmedSlug ? { ...item, title: trimmedTitle } : item,
+            )
+          : [...prev, { slug: trimmedSlug, title: trimmedTitle }],
+      );
+      setTitle('');
     } else {
       showToast('Save failed. Please try again.', 'error');
     }

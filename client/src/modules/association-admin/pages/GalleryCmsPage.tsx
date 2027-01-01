@@ -30,14 +30,42 @@ export default function GalleryCmsPage() {
   }, []);
 
   async function save() {
-    const res = await fetch(`/api/v1/gallery/albums/${slug}`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, content: { title } }),
-    });
+    const trimmedSlug = slug.trim();
+    const trimmedTitle = title.trim();
+    if (!trimmedSlug || !trimmedTitle) {
+      showToast('Slug and title are required.', 'error');
+      return;
+    }
+
+    const exists = items.some((item) => item.slug === trimmedSlug);
+    if (exists && !hasPermission('gallery_albums.edit')) {
+      showToast('You do not have permission to edit albums.', 'error');
+      return;
+    }
+    if (!exists && !hasPermission('gallery_albums.create')) {
+      showToast('You do not have permission to create albums.', 'error');
+      return;
+    }
+
+    const res = await fetch(
+      `/api/v1/gallery/albums${exists ? `/${encodeURIComponent(trimmedSlug)}` : ''}`,
+      {
+        method: exists ? 'PUT' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: trimmedSlug, content: { title: trimmedTitle } }),
+      },
+    );
     if (res.ok) {
-      showToast('Album saved.');
+      showToast(exists ? 'Album updated.' : 'Album created.');
+      setItems((prev) =>
+        exists
+          ? prev.map((item) =>
+              item.slug === trimmedSlug ? { ...item, title: trimmedTitle } : item,
+            )
+          : [...prev, { slug: trimmedSlug, title: trimmedTitle }],
+      );
+      setTitle('');
     } else {
       showToast('Save failed. Please try again.', 'error');
     }

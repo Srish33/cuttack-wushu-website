@@ -19,6 +19,7 @@ const albumSchema = new Schema(
     imageHeight: { type: Number },
     description: { type: String, required: true },
     photos: [albumPhotoSchema],
+    isActive: { type: Boolean, default: true, index: true },
   },
   { timestamps: true },
 );
@@ -30,6 +31,7 @@ const videoSchema = new Schema(
     description: { type: String, required: true },
     videoId: { type: String, default: null },
     placeholder: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true, index: true },
   },
   { timestamps: true },
 );

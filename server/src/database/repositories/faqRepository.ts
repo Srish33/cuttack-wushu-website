@@ -44,7 +44,41 @@ export async function createVisitorQuestion(input: VisitorQuestionInput): Promis
   return toPublicRecord(created.toObject());
 }
 
-/** Used by the seed script; idempotent by topic + question. */
+export async function createFaq(
+  record: { topic: string; question: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const exists = await FaqModel.exists({ topic: record.topic, question: record.question });
+  if (exists) return false;
+  const { topic, question, ...rest } = record;
+  await FaqModel.updateOne(
+    { topic, question },
+    { $set: { ...rest, isActive: rest.isActive ?? true } },
+    { upsert: true },
+  );
+  return true;
+}
+
+export async function updateFaq(
+  record: { topic: string; question: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const { topic, question, ...rest } = record;
+  const updated = await FaqModel.findOneAndUpdate(
+    { topic, question },
+    { $set: rest },
+    { new: true },
+  ).lean();
+  return Boolean(updated);
+}
+
+export async function hideFaq(record: { topic: string; question: string }): Promise<boolean> {
+  const updated = await FaqModel.findOneAndUpdate(
+    { topic: record.topic, question: record.question, isActive: { $ne: false } },
+    { $set: { isActive: false } },
+    { new: true },
+  ).lean();
+  return Boolean(updated);
+}
+
 export async function upsertFaq(
   record: { topic: string; question: string } & Record<string, unknown>,
 ): Promise<void> {

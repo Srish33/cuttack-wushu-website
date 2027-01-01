@@ -1,4 +1,7 @@
 import bcrypt from 'bcryptjs';
+import { mkdir, rm, access } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -7,6 +10,8 @@ import { connectDB, disconnectDB } from '../../database/connection/connectDB.js'
 import { upsertAdminByEmail } from '../../database/repositories/adminAuthRepository.js';
 import { PERMISSIONS } from '../../shared/permissions/permissions.js';
 import { MAX_PHOTO_BYTES } from '../../services/media/mediaService.js';
+
+const UPLOAD_DIRECTORY = join(tmpdir(), 'cdwa-media-uploads');
 
 const app = createApp({ clientOrigin: 'http://localhost:5173' });
 
@@ -45,6 +50,8 @@ describe('Media upload pipeline & consent (integration)', () => {
   let limitedCookie: string;
 
   beforeAll(async () => {
+    process.env.MEDIA_UPLOAD_DIR = UPLOAD_DIRECTORY;
+    await mkdir(UPLOAD_DIRECTORY, { recursive: true });
     mongod = await MongoMemoryServer.create();
     await connectDB(mongod.getUri());
 
@@ -71,6 +78,8 @@ describe('Media upload pipeline & consent (integration)', () => {
   }, 120000);
 
   afterAll(async () => {
+    await rm(UPLOAD_DIRECTORY, { recursive: true, force: true });
+    delete process.env.MEDIA_UPLOAD_DIR;
     await disconnectDB();
     await mongod.stop();
   });
@@ -132,6 +141,8 @@ describe('Media upload pipeline & consent (integration)', () => {
     expect(response.body.mimeType).toBe('image/webp');
     expect(response.body.sizeBytes).toBe(small.length);
     expect(response.body.imagePath).toMatch(/^\/assets\/images\/uploads\/.+\.webp$/);
+    const filename = response.body.imagePath.split('/').pop() as string;
+    await access(join(UPLOAD_DIRECTORY, filename));
   });
 
   it('accepts a hero image under the hero limit', async () => {
