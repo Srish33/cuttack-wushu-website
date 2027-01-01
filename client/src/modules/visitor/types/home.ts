@@ -58,6 +58,11 @@ export interface TestimonialItemContent {
   quote: string;
 }
 
+export interface PartnerItemContent {
+  name: string;
+  image: string;
+}
+
 export interface HomeDemoEventContent {
   title: string;
   dateLabel: string;
@@ -104,7 +109,7 @@ export interface HomeHighlightsContent {
   };
   partners: {
     heading: string;
-    image: { src: string; width: number; height: number; alt: string };
+    items: PartnerItemContent[];
   };
 }
 
